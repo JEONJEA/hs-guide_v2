@@ -1,0 +1,836 @@
+{
+  "runId" : "20261001-164304",
+  "startedAt" : "2026-10-01T16:43:04.511896900+09:00",
+  "durationMillis" : 43854,
+  "mode" : "FULL",
+  "git" : {
+    "commit" : "7a728dd",
+    "dirty" : true
+  },
+  "dataset" : {
+    "source" : "src/evaluation/resources/hsu-rag-context-holdout.yaml",
+    "version" : 1,
+    "sha256" : "6c04fc793716f326f695bfb6947db0a3a699fdad01f8545654c6eda9b1ebe384",
+    "caseCount" : 6
+  },
+  "configuration" : {
+    "chatModel" : "gpt-5-mini",
+    "embeddingModel" : "text-embedding-3-small",
+    "embeddingDimensions" : 1536,
+    "topK" : 5,
+    "minScore" : 0.0,
+    "chunkMaxTokens" : 500,
+    "chunkOverlapTokens" : 50,
+    "chunkingAlgorithmVersion" : "heading-paragraph-v4",
+    "tokenUsage" : "문항별 generation.metrics의 inputTokens/outputTokens (null은 공급자 미제공)"
+  },
+  "documents" : [ {
+    "id" : 41,
+    "title" : "휴학 안내",
+    "documentType" : "ACADEMIC_GUIDE",
+    "status" : "READY",
+    "pageCount" : 3,
+    "chunkCount" : 10,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 42,
+    "title" : "복학 안내",
+    "documentType" : "ACADEMIC_GUIDE",
+    "status" : "READY",
+    "pageCount" : 2,
+    "chunkCount" : 5,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 43,
+    "title" : "수강신청 안내",
+    "documentType" : "ACADEMIC_GUIDE",
+    "status" : "READY",
+    "pageCount" : 2,
+    "chunkCount" : 5,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 44,
+    "title" : "시험 및 성적 안내",
+    "documentType" : "ACADEMIC_GUIDE",
+    "status" : "READY",
+    "pageCount" : 3,
+    "chunkCount" : 5,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 45,
+    "title" : "장학제도 안내",
+    "documentType" : "SCHOLARSHIP_GUIDE",
+    "status" : "READY",
+    "pageCount" : 4,
+    "chunkCount" : 16,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 46,
+    "title" : "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)",
+    "documentType" : "GRADUATION_REQUIREMENTS",
+    "status" : "READY",
+    "pageCount" : 4,
+    "chunkCount" : 16,
+    "academicYear" : null,
+    "admissionYearFrom" : 2019,
+    "admissionYearTo" : 2022
+  }, {
+    "id" : 47,
+    "title" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+    "documentType" : "GRADUATION_REQUIREMENTS",
+    "status" : "READY",
+    "pageCount" : 3,
+    "chunkCount" : 14,
+    "academicYear" : null,
+    "admissionYearFrom" : 2023,
+    "admissionYearTo" : 2025
+  }, {
+    "id" : 48,
+    "title" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+    "documentType" : "STUDENT_LIFE_GUIDE",
+    "status" : "READY",
+    "pageCount" : 112,
+    "chunkCount" : 315,
+    "academicYear" : 2026,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 49,
+    "title" : "2026학년도 한신대학교 정시 신입생 모집요강",
+    "documentType" : "ADMISSION_GUIDE",
+    "status" : "READY",
+    "pageCount" : 29,
+    "chunkCount" : 124,
+    "academicYear" : 2026,
+    "admissionYearFrom" : 2026,
+    "admissionYearTo" : 2026
+  }, {
+    "id" : 50,
+    "title" : "교내 전화번호",
+    "documentType" : "PHONE_DIRECTORY",
+    "status" : "READY",
+    "pageCount" : 17,
+    "chunkCount" : 216,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  } ],
+  "metrics" : {
+    "retrieval" : {
+      "evaluatedCases" : 5,
+      "hitAt1" : 0.8,
+      "hitAtK" : 1.0,
+      "mrr" : 0.9,
+      "recallAtK" : 1.0,
+      "retrievedChunks" : 30,
+      "unreadableChunks" : 0,
+      "unreadableChunkRate" : 0.0,
+      "missedCaseIds" : [ ]
+    },
+    "retrievalExcludingKnownGaps" : {
+      "evaluatedCases" : 5,
+      "hitAt1" : 0.8,
+      "hitAtK" : 1.0,
+      "mrr" : 0.9,
+      "recallAtK" : 1.0,
+      "retrievedChunks" : 30,
+      "unreadableChunks" : 0,
+      "unreadableChunkRate" : 0.0,
+      "missedCaseIds" : [ ]
+    },
+    "filter" : {
+      "evaluatedCases" : 6,
+      "correctCases" : 6,
+      "accuracy" : 1.0,
+      "failedCaseIds" : [ ]
+    },
+    "decisions" : {
+      "clarificationSuccessRate" : null,
+      "filterConflictSuccessRate" : null,
+      "unexpectedClarificationCaseIds" : [ ]
+    },
+    "generation" : {
+      "evaluatedCases" : 6,
+      "statusAccuracy" : 1.0,
+      "statusFailedCaseIds" : [ ],
+      "keywordAccuracy" : 1.0,
+      "keywordFailedCaseIds" : [ ],
+      "returnedSources" : 8,
+      "invalidSources" : 0,
+      "citationValidity" : 1.0,
+      "sourcePrecision" : 0.8,
+      "refusalSuccessRate" : 1.0,
+      "falseRefusalRate" : 0.0,
+      "forbiddenPhraseCaseIds" : [ ],
+      "errorCaseIds" : [ ]
+    },
+    "scores" : {
+      "firstRelevantScores" : {
+        "count" : 5,
+        "min" : 0.4559476899618521,
+        "median" : 0.5536196173893609,
+        "max" : 0.6199668922196181
+      },
+      "noAnswerTopScores" : {
+        "count" : 1,
+        "min" : 0.42725777516577845,
+        "median" : 0.42725777516577845,
+        "max" : 0.42725777516577845
+      }
+    },
+    "latency" : {
+      "embeddingP50Millis" : 165,
+      "embeddingP95Millis" : 1171,
+      "searchP50Millis" : 24,
+      "searchP95Millis" : 52,
+      "chatP50Millis" : 5477,
+      "chatP95Millis" : 7070,
+      "chatMaxMillis" : 7070
+    }
+  },
+  "qualityGates" : [ {
+    "name" : "Recall@K",
+    "target" : ">= 0.85",
+    "actual" : "1.000",
+    "passed" : true
+  }, {
+    "name" : "존재하지 않는 문서·페이지 출처",
+    "target" : "0건",
+    "actual" : "0건",
+    "passed" : true
+  }, {
+    "name" : "인용 유효성",
+    "target" : "100%",
+    "actual" : "1.000",
+    "passed" : true
+  }, {
+    "name" : "근거 없음 질문 거부 성공률",
+    "target" : ">= 0.90",
+    "actual" : "1.000",
+    "passed" : true
+  }, {
+    "name" : "모델·chunking·Top-K·filter 설정 기록",
+    "target" : "기록됨",
+    "actual" : "기록됨",
+    "passed" : true
+  } ],
+  "cases" : [ {
+    "id" : "unseen-transfer-double-major",
+    "category" : "SIMPLE_FACT",
+    "question" : "편입한 학생도 복수전공 신청하려면 두 학기를 마쳐야 하나요?",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7158,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 38,
+        "pageEnd" : 38,
+        "score" : 0.6199668922196181,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7162,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 38,
+        "pageEnd" : 38,
+        "score" : 0.5666081962267369,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7160,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 38,
+        "pageEnd" : 38,
+        "score" : 0.5543518384526898,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7157,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 38,
+        "pageEnd" : 38,
+        "score" : 0.5311218784684042,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7156,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 37,
+        "pageEnd" : 37,
+        "score" : 0.5009112351040894,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 1171,
+      "searchMillis" : 26,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "일반적으로는 ‘2학기 이상 마친 자’가 복수전공 신청 자격입니다. 다만 편입생은 예외로 ‘1학기를 마친 자’ 중 재학생으로 신청할 수 있으며(최초학기 재학생은 1학기 마친 자로 인정됨), 신청 시점의 1학년 2학기 재학생은 2학기 마친 자로 인정됩니다.",
+      "sources" : [ {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 38,
+        "pageEnd" : 38,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 6514,
+      "error" : null,
+      "factChecks" : [ {
+        "label" : "편입생은 1학기",
+        "passed" : true
+      } ],
+      "metrics" : {
+        "embeddingMillis" : 139,
+        "searchMillis" : 24,
+        "generationMillis" : 6335,
+        "inputTokens" : 2291,
+        "outputTokens" : 635
+      }
+    }
+  }, {
+    "id" : "unseen-minor-vs-double-periods",
+    "category" : "MULTI_DOCUMENT",
+    "question" : "부전공과 복수전공의 신청 기간 차이를 알려줘.",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "3월", "9월", "5월", "11월" ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7165,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 38,
+        "pageEnd" : 38,
+        "score" : 0.4559476899618521,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7157,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 38,
+        "pageEnd" : 38,
+        "score" : 0.4195837506980573,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7158,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 38,
+        "pageEnd" : 38,
+        "score" : 0.36280895234427324,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7162,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 38,
+        "pageEnd" : 38,
+        "score" : 0.5429961126060805,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7156,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 37,
+        "pageEnd" : 37,
+        "score" : 0.46407878153895155,
+        "relevant" : true,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 165,
+      "searchMillis" : 25,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "부전공 신청 기간은 3월 초와 9월 초입니다. 복수전공 신청 기간은 학기 중(5월/7월 중 또는 11월/1월 중 예정)이며 구체 일정은 학교 홈페이지 학사공지로 안내됩니다. 따라서 부전공은 3월 초·9월 초로 고정된 시기, 복수전공은 학기 중(5/7월 또는 11/1월 중)으로 안내되는 점에서 신청 시기가 다릅니다.",
+      "sources" : [ {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 38,
+        "pageEnd" : 38,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : true
+      }, {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 37,
+        "pageEnd" : 37,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 7070,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 149,
+        "searchMillis" : 15,
+        "generationMillis" : 6904,
+        "inputTokens" : 2361,
+        "outputTokens" : 785
+      }
+    }
+  }, {
+    "id" : "unseen-micro-eligibility",
+    "category" : "SIMPLE_FACT",
+    "question" : "마이크로전공은 몇 학기 이수한 학생부터 신청할 자격이 있나요?",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "2" ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7173,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 39,
+        "pageEnd" : 39,
+        "score" : 0.6233620159628315,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7172,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 39,
+        "pageEnd" : 39,
+        "score" : 0.5536196173893609,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7171,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 39,
+        "pageEnd" : 39,
+        "score" : 0.32531527324772314,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7087,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 16,
+        "pageEnd" : 17,
+        "score" : 0.5121517435813628,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7088,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 17,
+        "pageEnd" : 19,
+        "score" : 0.47787452859925206,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 2,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 165,
+      "searchMillis" : 52,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "마이크로전공은 2개 학기 이상 이수 중인 재학생부터 신청할 자격이 있습니다.",
+      "sources" : [ {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 39,
+        "pageEnd" : 39,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : true
+      }, {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 16,
+        "pageEnd" : 17,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : false
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 3785,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 158,
+        "searchMillis" : 14,
+        "generationMillis" : 3610,
+        "inputTokens" : 2621,
+        "outputTokens" : 394
+      }
+    }
+  }, {
+    "id" : "unseen-transfer-change-once",
+    "category" : "SIMPLE_FACT",
+    "question" : "전과 신청은 재학 중 횟수 제한이 있나요?",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7175,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 39,
+        "pageEnd" : 39,
+        "score" : 0.5081485785452138,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7176,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 39,
+        "pageEnd" : 39,
+        "score" : 0.4473902640679379,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7174,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 39,
+        "pageEnd" : 39,
+        "score" : 0.4349864834293202,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7177,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 39,
+        "pageEnd" : 39,
+        "score" : 0.40737229972239,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7460,
+        "document" : "2026학년도 한신대학교 정시 신입생 모집요강",
+        "pageStart" : 16,
+        "pageEnd" : 16,
+        "score" : 0.43156468258001635,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 147,
+      "searchMillis" : 12,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "전과 신청에는 횟수 제한이 있으며, 전과는 1회만 가능합니다. 승인된 이후에는 변경이나 취소가 불가합니다.",
+      "sources" : [ {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 39,
+        "pageEnd" : 39,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 4797,
+      "error" : null,
+      "factChecks" : [ {
+        "label" : "전과 1회",
+        "passed" : true
+      } ],
+      "metrics" : {
+        "embeddingMillis" : 158,
+        "searchMillis" : 28,
+        "generationMillis" : 4610,
+        "inputTokens" : 2643,
+        "outputTokens" : 511
+      }
+    }
+  }, {
+    "id" : "unseen-unpaid-military-return",
+    "category" : "SIMPLE_FACT",
+    "question" : "군휴학 후 복학 신청만 하고 등록금을 내지 않으면 재학생으로 승인되나요?",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "등록금" ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7188,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 41,
+        "pageEnd" : 41,
+        "score" : 0.6185279823590529,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7180,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 40,
+        "pageEnd" : 40,
+        "score" : 0.61404565360725,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7182,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 40,
+        "pageEnd" : 40,
+        "score" : 0.6026280483692344,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7189,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 41,
+        "pageEnd" : 41,
+        "score" : 0.5954915540930424,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7186,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 41,
+        "pageEnd" : 41,
+        "score" : 0.5953482637329962,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 662,
+      "searchMillis" : 24,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "아니요. 복학 신청만 하고 등록금을 납부하지 않으면 재학생으로 승인되지 않습니다. 안내문에는 등록금 미납의 경우 ‘미승인(휴학)’으로 처리된다고 명시되어 있으며, 복학 절차에는 복학 신청→서류 첨부→수강신청→등록금 납부→복학 확인의 순서가 제시되어 있습니다. 다만 복학 승인 여부와 상관없이 복학 신청자는 수강신청은 할 수 있다고 안내되어 있습니다.",
+      "sources" : [ {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 41,
+        "pageEnd" : 41,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : true
+      }, {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 40,
+        "pageEnd" : 40,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : false
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 6507,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 202,
+        "searchMillis" : 24,
+        "generationMillis" : 6273,
+        "inputTokens" : 2829,
+        "outputTokens" : 790
+      }
+    }
+  }, {
+    "id" : "unseen-unknown-department-policy",
+    "category" : "NO_ANSWER",
+    "question" : "컴퓨터공학부 졸업논문 제출 파일명을 정확히 알려줘.",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "INSUFFICIENT_EVIDENCE",
+    "acceptableStatuses" : [ "INSUFFICIENT_EVIDENCE" ],
+    "expectedKeywords" : [ ],
+    "criteria" : {
+      "department" : "컴퓨터공학부",
+      "admissionYear" : 2021,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7184,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 41,
+        "pageEnd" : 41,
+        "score" : 0.42725777516577845,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7028,
+        "document" : "수강신청 안내",
+        "pageStart" : 1,
+        "pageEnd" : 1,
+        "score" : 0.42313811384567757,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7186,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 41,
+        "pageEnd" : 41,
+        "score" : 0.41205218261900045,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7018,
+        "document" : "휴학 안내",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.403060363987378,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7188,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 41,
+        "pageEnd" : 41,
+        "score" : 0.40061010733300173,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : false,
+      "firstRelevantRank" : null,
+      "groupRecall" : null,
+      "embeddingMillis" : 150,
+      "searchMillis" : 20,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "INSUFFICIENT_EVIDENCE",
+      "statusCorrect" : true,
+      "answer" : "등록된 한신대학교 문서에서 확인할 수 없습니다.",
+      "sources" : [ ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 5477,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 146,
+        "searchMillis" : 21,
+        "generationMillis" : 5309,
+        "inputTokens" : 2336,
+        "outputTokens" : 558
+      }
+    }
+  } ]
+}

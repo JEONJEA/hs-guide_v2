@@ -1,0 +1,672 @@
+{
+  "runId" : "20261001-170333",
+  "startedAt" : "2026-10-01T17:03:33.413769500+09:00",
+  "durationMillis" : 50226,
+  "mode" : "FULL",
+  "git" : {
+    "commit" : "7a728dd",
+    "dirty" : true
+  },
+  "dataset" : {
+    "source" : "src/evaluation/resources/hsu-rag-policy-start-year.yaml",
+    "version" : 1,
+    "sha256" : "0ada433f70cb96aa5be2ba121192869a2db4bb5be76ddd86f677529677bae56f",
+    "caseCount" : 4
+  },
+  "configuration" : {
+    "chatModel" : "gpt-5-mini",
+    "embeddingModel" : "text-embedding-3-small",
+    "embeddingDimensions" : 1536,
+    "topK" : 5,
+    "minScore" : 0.0,
+    "chunkMaxTokens" : 500,
+    "chunkOverlapTokens" : 50,
+    "chunkingAlgorithmVersion" : "heading-paragraph-v4",
+    "tokenUsage" : "문항별 generation.metrics의 inputTokens/outputTokens (null은 공급자 미제공)"
+  },
+  "documents" : [ {
+    "id" : 41,
+    "title" : "휴학 안내",
+    "documentType" : "ACADEMIC_GUIDE",
+    "status" : "READY",
+    "pageCount" : 3,
+    "chunkCount" : 10,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 42,
+    "title" : "복학 안내",
+    "documentType" : "ACADEMIC_GUIDE",
+    "status" : "READY",
+    "pageCount" : 2,
+    "chunkCount" : 5,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 43,
+    "title" : "수강신청 안내",
+    "documentType" : "ACADEMIC_GUIDE",
+    "status" : "READY",
+    "pageCount" : 2,
+    "chunkCount" : 5,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 44,
+    "title" : "시험 및 성적 안내",
+    "documentType" : "ACADEMIC_GUIDE",
+    "status" : "READY",
+    "pageCount" : 3,
+    "chunkCount" : 5,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 45,
+    "title" : "장학제도 안내",
+    "documentType" : "SCHOLARSHIP_GUIDE",
+    "status" : "READY",
+    "pageCount" : 4,
+    "chunkCount" : 16,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 46,
+    "title" : "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)",
+    "documentType" : "GRADUATION_REQUIREMENTS",
+    "status" : "READY",
+    "pageCount" : 4,
+    "chunkCount" : 16,
+    "academicYear" : null,
+    "admissionYearFrom" : 2019,
+    "admissionYearTo" : 2022
+  }, {
+    "id" : 47,
+    "title" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+    "documentType" : "GRADUATION_REQUIREMENTS",
+    "status" : "READY",
+    "pageCount" : 3,
+    "chunkCount" : 14,
+    "academicYear" : null,
+    "admissionYearFrom" : 2023,
+    "admissionYearTo" : 2025
+  }, {
+    "id" : 48,
+    "title" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+    "documentType" : "STUDENT_LIFE_GUIDE",
+    "status" : "READY",
+    "pageCount" : 112,
+    "chunkCount" : 315,
+    "academicYear" : 2026,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 49,
+    "title" : "2026학년도 한신대학교 정시 신입생 모집요강",
+    "documentType" : "ADMISSION_GUIDE",
+    "status" : "READY",
+    "pageCount" : 29,
+    "chunkCount" : 124,
+    "academicYear" : 2026,
+    "admissionYearFrom" : 2026,
+    "admissionYearTo" : 2026
+  }, {
+    "id" : 50,
+    "title" : "교내 전화번호",
+    "documentType" : "PHONE_DIRECTORY",
+    "status" : "READY",
+    "pageCount" : 17,
+    "chunkCount" : 216,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  } ],
+  "metrics" : {
+    "retrieval" : {
+      "evaluatedCases" : 4,
+      "hitAt1" : 0.75,
+      "hitAtK" : 1.0,
+      "mrr" : 0.875,
+      "recallAtK" : 1.0,
+      "retrievedChunks" : 20,
+      "unreadableChunks" : 0,
+      "unreadableChunkRate" : 0.0,
+      "missedCaseIds" : [ ]
+    },
+    "retrievalExcludingKnownGaps" : {
+      "evaluatedCases" : 4,
+      "hitAt1" : 0.75,
+      "hitAtK" : 1.0,
+      "mrr" : 0.875,
+      "recallAtK" : 1.0,
+      "retrievedChunks" : 20,
+      "unreadableChunks" : 0,
+      "unreadableChunkRate" : 0.0,
+      "missedCaseIds" : [ ]
+    },
+    "filter" : {
+      "evaluatedCases" : 4,
+      "correctCases" : 4,
+      "accuracy" : 1.0,
+      "failedCaseIds" : [ ]
+    },
+    "decisions" : {
+      "clarificationSuccessRate" : null,
+      "filterConflictSuccessRate" : null,
+      "unexpectedClarificationCaseIds" : [ ]
+    },
+    "generation" : {
+      "evaluatedCases" : 4,
+      "statusAccuracy" : 1.0,
+      "statusFailedCaseIds" : [ ],
+      "keywordAccuracy" : 1.0,
+      "keywordFailedCaseIds" : [ ],
+      "returnedSources" : 11,
+      "invalidSources" : 0,
+      "citationValidity" : 1.0,
+      "sourcePrecision" : 0.7083333333333333,
+      "refusalSuccessRate" : null,
+      "falseRefusalRate" : 0.0,
+      "forbiddenPhraseCaseIds" : [ ],
+      "errorCaseIds" : [ ]
+    },
+    "scores" : {
+      "firstRelevantScores" : {
+        "count" : 4,
+        "min" : 0.39886551224367595,
+        "median" : 0.4462770397384248,
+        "max" : 0.48634502812533764
+      },
+      "noAnswerTopScores" : {
+        "count" : 0,
+        "min" : null,
+        "median" : null,
+        "max" : null
+      }
+    },
+    "latency" : {
+      "embeddingP50Millis" : 201,
+      "embeddingP95Millis" : 2423,
+      "searchP50Millis" : 46,
+      "searchP95Millis" : 79,
+      "chatP50Millis" : 7830,
+      "chatP95Millis" : 11151,
+      "chatMaxMillis" : 11151
+    }
+  },
+  "qualityGates" : [ {
+    "name" : "Recall@K",
+    "target" : ">= 0.85",
+    "actual" : "1.000",
+    "passed" : true
+  }, {
+    "name" : "존재하지 않는 문서·페이지 출처",
+    "target" : "0건",
+    "actual" : "0건",
+    "passed" : true
+  }, {
+    "name" : "인용 유효성",
+    "target" : "100%",
+    "actual" : "1.000",
+    "passed" : true
+  }, {
+    "name" : "근거 없음 질문 거부 성공률",
+    "target" : ">= 0.90",
+    "actual" : "-",
+    "passed" : null
+  }, {
+    "name" : "모델·chunking·Top-K·filter 설정 기록",
+    "target" : "기록됨",
+    "actual" : "기록됨",
+    "passed" : true
+  } ],
+  "cases" : [ {
+    "id" : "policy-mandatory-applies-to-2026",
+    "category" : "FILTER",
+    "question" : "2026학번 사회복지학 졸업요건에 다전공이 꼭 포함돼?",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "필수" ],
+    "criteria" : {
+      "department" : "사회복지학",
+      "admissionYear" : 2026,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7507,
+        "document" : "2026학년도 한신대학교 정시 신입생 모집요강",
+        "pageStart" : 26,
+        "pageEnd" : 27,
+        "score" : 0.45445038731451204,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7087,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 16,
+        "pageEnd" : 17,
+        "score" : 0.39886551224367595,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7100,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 23,
+        "pageEnd" : 23,
+        "score" : 0.4557411974047514,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7086,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 16,
+        "pageEnd" : 16,
+        "score" : 0.44919673833216334,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7376,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 93,
+        "pageEnd" : 93,
+        "score" : 0.4454484929438096,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 2,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 2423,
+      "searchMillis" : 79,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "사회복지학 2026학번 기준으로, 다전공 이수는 필수입니다. 2026학년도 신입생은 복수전공·융합전공·부전공·특화전공·마이크로전공 등 최소 1개 이상의 다전공을 이수해야 졸업 요건을 충족합니다. (단, 정원외 외국인 유학생은 의무화 대상에서 제외된다는 예외가 문서에 명시되어 있습니다.)",
+      "sources" : [ {
+        "document" : "2026학년도 한신대학교 정시 신입생 모집요강",
+        "pageStart" : 26,
+        "pageEnd" : 27,
+        "sourceUrl" : "https://ent.hs.ac.kr/upload_data/mojib/RF(0)_250910101242.pdf",
+        "exists" : true,
+        "relevant" : false
+      }, {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 23,
+        "pageEnd" : 23,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : false
+      }, {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 16,
+        "pageEnd" : 16,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : true
+      }, {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 16,
+        "pageEnd" : 17,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 9365,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 152,
+        "searchMillis" : 34,
+        "generationMillis" : 9145,
+        "inputTokens" : 2969,
+        "outputTokens" : 981
+      }
+    }
+  }, {
+    "id" : "policy-mandatory-start-year",
+    "category" : "SIMPLE_FACT",
+    "question" : "다전공 의무화는 언제부터 적용됐어?",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7087,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 16,
+        "pageEnd" : 17,
+        "score" : 0.40935851741865936,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7507,
+        "document" : "2026학년도 한신대학교 정시 신입생 모집요강",
+        "pageStart" : 26,
+        "pageEnd" : 27,
+        "score" : 0.39236865258232423,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7085,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 12,
+        "pageEnd" : 16,
+        "score" : 0.38187632301719354,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7078,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.3376792307829771,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7068,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 1,
+        "pageEnd" : 1,
+        "score" : 0.32942370348265126,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 266,
+      "searchMillis" : 62,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "제공된 문서에 따르면 다전공 의무화는 2025학년도 신입생부터 적용되었습니다. 또한 2026학년도 안내문에서도 2026학번 신입생에게도 다전공 이수가 필수임을 명시하고 있습니다.",
+      "sources" : [ {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 16,
+        "pageEnd" : 17,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : true
+      }, {
+        "document" : "2026학년도 한신대학교 정시 신입생 모집요강",
+        "pageStart" : 26,
+        "pageEnd" : 27,
+        "sourceUrl" : "https://ent.hs.ac.kr/upload_data/mojib/RF(0)_250910101242.pdf",
+        "exists" : true,
+        "relevant" : false
+      }, {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 12,
+        "pageEnd" : 16,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 7513,
+      "error" : null,
+      "factChecks" : [ {
+        "label" : "시작 연도 2025",
+        "passed" : true
+      } ],
+      "metrics" : {
+        "embeddingMillis" : 212,
+        "searchMillis" : 52,
+        "generationMillis" : 7245,
+        "inputTokens" : 3680,
+        "outputTokens" : 927
+      }
+    }
+  }, {
+    "id" : "policy-mandatory-applies-to-2025",
+    "category" : "FILTER",
+    "question" : "2025학번 사회복지학도 다전공 이수가 필수야?",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "2025", "필수" ],
+    "criteria" : {
+      "department" : "사회복지학",
+      "admissionYear" : 2025,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7087,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 16,
+        "pageEnd" : 17,
+        "score" : 0.48319556205819025,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7078,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.4456638672625498,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7169,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 39,
+        "pageEnd" : 39,
+        "score" : 0.4543772486134703,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7163,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 38,
+        "pageEnd" : 38,
+        "score" : 0.4514388199380941,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7166,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 38,
+        "pageEnd" : 38,
+        "score" : 0.44936697438243534,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 201,
+      "searchMillis" : 46,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "네. 2025학년도 신입생부터 다전공 이수가 필수로 변경되어, 2025학번 사회복지학도는 복수전공·융합전공·부전공·마이크로전공·특화전공 중 최소 1개 이상의 전공을 이수해야 졸업이 가능합니다. (단, 동일전공 내 세부전공 이수는 다전공으로 인정되며, 정원외 외국인 유학생은 의무화 대상에서 제외됩니다.) 또한 다전공 신청 자격은 2개 학기 이상 재학생입니다.",
+      "sources" : [ {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 16,
+        "pageEnd" : 17,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 7830,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 191,
+        "searchMillis" : 36,
+        "generationMillis" : 7601,
+        "inputTokens" : 3127,
+        "outputTokens" : 930
+      }
+    }
+  }, {
+    "id" : "policy-mandatory-general-explanation",
+    "category" : "SIMPLE_FACT",
+    "question" : "다전공 의무화가 뭐야? 꼭 해야 돼?",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "2025", "외국인" ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7087,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 16,
+        "pageEnd" : 17,
+        "score" : 0.48634502812533764,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7507,
+        "document" : "2026학년도 한신대학교 정시 신입생 모집요강",
+        "pageStart" : 26,
+        "pageEnd" : 27,
+        "score" : 0.46757201421515715,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7085,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 12,
+        "pageEnd" : 16,
+        "score" : 0.4251385613821187,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7086,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 16,
+        "pageEnd" : 16,
+        "score" : 0.3809014243237121,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7078,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.3794297302043419,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 199,
+      "searchMillis" : 25,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "다전공 의무화는 졸업을 위해 주전공 외에 추가로 다른 전공을 반드시 이수해야 하는 제도입니다. 대학 문서에 따르면 2025학년도 신입생부터 다전공 이수가 필수로 변경되었고(따라서 2026학번 등 이후 신입생도 적용됨), 졸업하려면 복수전공·융합전공·부전공·특화전공·마이크로전공 중 최소 1개를 이수해야 합니다. 동일전공 내 세부전공을 2개 이상 이수할 경우 다전공으로 인정되며, 정원외 외국인 유학생은 의무화 대상에서 제외됩니다. 다전공 유형별 최소 이수학점 기준 예시는 부전공·특화전공은 21학점 이상, 마이크로전공은 9학점 이상으로 규정되어 있습니다. 다전공 신청 자격은 2개 학기 이상 재학생으로 안내되어 있습니다. 위 내용은 한신대학교 신·편입생 대학생활 가이드북 및 2026학년도 모집요강에 근거한 안내입니다.",
+      "sources" : [ {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 16,
+        "pageEnd" : 17,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : true
+      }, {
+        "document" : "2026학년도 한신대학교 정시 신입생 모집요강",
+        "pageStart" : 26,
+        "pageEnd" : 27,
+        "sourceUrl" : "https://ent.hs.ac.kr/upload_data/mojib/RF(0)_250910101242.pdf",
+        "exists" : true,
+        "relevant" : false
+      }, {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 16,
+        "pageEnd" : 16,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 11151,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 140,
+        "searchMillis" : 30,
+        "generationMillis" : 10980,
+        "inputTokens" : 3519,
+        "outputTokens" : 1443
+      }
+    }
+  } ]
+}

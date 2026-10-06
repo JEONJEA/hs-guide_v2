@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hsu-guide-v2"
+version = "0.1.0"
+description = "HSU Guide Python backend with LangChain and LangGraph"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  "fastapi>=0.118,<1", "uvicorn>=0.35,<1", "python-multipart>=0.0.20,<1",
+  "pydantic>=2.11,<3", "python-dotenv>=1.1,<2", "PyYAML>=6,<7",
+  "langchain>=1,<2", "langchain-openai>=1,<2", "langgraph>=1,<2",
+  "psycopg[binary]>=3.2,<4", "psycopg-pool>=3.2,<4", "pgvector>=0.4,<1",
+  "pdfplumber>=0.11,<1", "pypdfium2>=5,<6", "tiktoken>=0.11,<1",
+  "alembic>=1.16,<2", "SQLAlchemy>=2,<3",
+]
+[project.scripts]
+hsu-guide = "hsu_guide.cli:main"
+[dependency-groups]
+dev = ["pytest>=8,<10", "httpx>=0.28,<1", "ruff>=0.12,<1"]
+[tool.hatch.build.targets.wheel]
+packages = ["src/hsu_guide"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: requires the isolated v2 PostgreSQL database"]
+[tool.ruff]
+line-length = 110
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

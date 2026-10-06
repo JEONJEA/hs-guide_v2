@@ -1,0 +1,126 @@
+# Initial ingestion manifest verified on 2026-09-30.
+# null means the source does not state a reliable value, or the document is not
+# limited to one department. Do not replace null values with inferred dates.
+
+- title: 휴학 안내
+  originalFileName: 휴학.pdf
+  documentType: ACADEMIC_GUIDE
+  category: 학적
+  department: null
+  academicYear: null
+  admissionYearFrom: null
+  admissionYearTo: null
+  effectiveFrom: null
+  effectiveTo: null
+  sourceUrl: https://www.hs.ac.kr/kor/4929/subview.do
+
+- title: 복학 안내
+  originalFileName: 복학.pdf
+  documentType: ACADEMIC_GUIDE
+  category: 학적
+  department: null
+  academicYear: null
+  admissionYearFrom: null
+  admissionYearTo: null
+  effectiveFrom: null
+  effectiveTo: null
+  sourceUrl: https://www.hs.ac.kr/kor/4930/subview.do
+
+- title: 수강신청 안내
+  originalFileName: 수강신청.pdf
+  documentType: ACADEMIC_GUIDE
+  category: 수업
+  department: null
+  academicYear: null
+  admissionYearFrom: null
+  admissionYearTo: null
+  effectiveFrom: null
+  effectiveTo: null
+  sourceUrl: https://www.hs.ac.kr/kor/4914/subview.do
+
+- title: 시험 및 성적 안내
+  originalFileName: 시험 및 성적.pdf
+  documentType: ACADEMIC_GUIDE
+  category: 수업
+  department: null
+  academicYear: null
+  admissionYearFrom: null
+  admissionYearTo: null
+  effectiveFrom: null
+  effectiveTo: null
+  sourceUrl: https://www.hs.ac.kr/kor/4919/subview.do
+
+- title: 장학제도 안내
+  originalFileName: 장학제도.pdf
+  documentType: SCHOLARSHIP_GUIDE
+  category: 장학
+  department: null
+  academicYear: null
+  admissionYearFrom: null
+  admissionYearTo: null
+  effectiveFrom: null
+  effectiveTo: null
+  sourceUrl: https://www.hs.ac.kr/kor/4946/subview.do
+
+- title: 학부·전공별 최소 전공 이수학점 현황(2019~2022학번)
+  originalFileName: graduateCredit(졸업학점2019~2022학번).pdf
+  documentType: GRADUATION_REQUIREMENTS
+  category: 졸업
+  department: null
+  academicYear: null
+  admissionYearFrom: 2019
+  admissionYearTo: 2022
+  effectiveFrom: null
+  effectiveTo: null
+  sourceUrl: "https://portal.hs.ac.kr/sites/kor/files/graduateCredit%28%EC%A1%B8%EC%97%85%ED%95%99%EC%A0%902019~2022%ED%95%99%EB%B2%88%29.pdf"
+
+- title: 계열·전공별 최소 전공 이수학점 현황(2023~2025학번)
+  originalFileName: graduateCredit(졸업학점2023~2025학번).pdf
+  documentType: GRADUATION_REQUIREMENTS
+  category: 졸업
+  department: null
+  academicYear: null
+  admissionYearFrom: 2023
+  admissionYearTo: 2025
+  effectiveFrom: null
+  effectiveTo: null
+  sourceUrl: "https://www.hs.ac.kr/sites/kor/files/graduateCredit%28%EC%A1%B8%EC%97%85%ED%95%99%EC%A0%902023~2025%ED%95%99%EB%B2%88%29.pdf"
+
+- title: 2026 한신대학교 신·편입생 대학생활 가이드북
+  originalFileName: 2026 신편입생 대학생활 가이드북 - 내지(최종) 게시.pdf
+  documentType: STUDENT_LIFE_GUIDE
+  category: 대학생활
+  department: null
+  academicYear: 2026
+  admissionYearFrom: null
+  admissionYearTo: null
+  effectiveFrom: null
+  effectiveTo: null
+  sourceUrl: https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do
+
+# The local file is byte-identical (SHA-256) to the PDF published by the admissions office.
+- title: 2026학년도 한신대학교 정시 신입생 모집요강
+  originalFileName: 2026_한신대_정시신입생_모집요강.pdf
+  documentType: ADMISSION_GUIDE
+  category: 입학
+  department: null
+  academicYear: 2026
+  admissionYearFrom: 2026
+  admissionYearTo: 2026
+  effectiveFrom: null
+  effectiveTo: null
+  sourceUrl: "https://ent.hs.ac.kr/upload_data/mojib/RF(0)_250910101242.pdf"
+
+# Registered from the document screen as GUIDE (id 50) and reindexed as PHONE_DIRECTORY on 2026-10-01.
+# The utm_source=chatgpt.com query string it was registered with was removed by migration V7.
+- title: 교내 전화번호
+  originalFileName: 교내 전화번호.pdf
+  documentType: PHONE_DIRECTORY
+  category: 전화번호
+  department: null
+  academicYear: null
+  admissionYearFrom: null
+  admissionYearTo: null
+  effectiveFrom: null
+  effectiveTo: null
+  sourceUrl: https://www.hs.ac.kr/kor/4986/subview.do

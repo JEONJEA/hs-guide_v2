@@ -1,0 +1,19 @@
+name: hsu-guide-v2
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.6-pg18
+    environment:
+      POSTGRES_DB: ${HSU_DB_NAME:-hsu_guide_v2}
+      POSTGRES_USER: ${HSU_DB_USERNAME:-hsu_guide}
+      POSTGRES_PASSWORD: ${HSU_DB_PASSWORD:-hsu_guide}
+    ports:
+      - "127.0.0.1:${HSU_DB_PORT:-5433}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  postgres-data:

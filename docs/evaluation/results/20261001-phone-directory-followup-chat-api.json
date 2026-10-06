@@ -1,0 +1,247 @@
+[
+  {
+    "question": "인권센터 전화번호 알려줘",
+    "answer": "인권센터 인권센터_담당 전화번호는 031-379-0807이고, 실번호는 6125입니다. 같은 소속의 다른 전화번호는 031-379-0825이고, 실번호는 6125입니다.",
+    "status": "ANSWERED",
+    "sources": [
+      {
+        "document": "교내 전화번호",
+        "pageStart": 2,
+        "pageEnd": 2,
+        "sourceUrl": "https://www.hs.ac.kr/kor/4986/subview.do"
+      }
+    ],
+    "retrieval": {
+      "topK": 5,
+      "returnedChunkCount": 5
+    },
+    "clarification": null
+  },
+  {
+    "question": "보건실 어디야?",
+    "answer": "학생지원처 학생복지팀_보건실의 전화번호는 031-379-0775이고, 실번호는 17106입니다. 제공된 문서에는 건물·층·호실 등 위치 정보는 기재되어 있지 않습니다.",
+    "status": "ANSWERED",
+    "sources": [
+      {
+        "document": "교내 전화번호",
+        "pageStart": 6,
+        "pageEnd": 6,
+        "sourceUrl": "https://www.hs.ac.kr/kor/4986/subview.do"
+      }
+    ],
+    "retrieval": {
+      "topK": 5,
+      "returnedChunkCount": 5
+    },
+    "clarification": null
+  },
+  {
+    "question": "보건실 위치 알려줘",
+    "answer": "학생지원처 학생복지팀_보건실의 전화번호는 031-379-0775이고, 실번호는 17106입니다. 건물·층·호실 등 보건실의 구체적인 위치는 제공된 문서에서 확인되지 않습니다.",
+    "status": "ANSWERED",
+    "sources": [
+      {
+        "document": "교내 전화번호",
+        "pageStart": 6,
+        "pageEnd": 6,
+        "sourceUrl": "https://www.hs.ac.kr/kor/4986/subview.do"
+      }
+    ],
+    "retrieval": {
+      "topK": 5,
+      "returnedChunkCount": 5
+    },
+    "clarification": null
+  },
+  {
+    "question": "보건실 실번호 알려줘",
+    "answer": "학생지원처 학생복지팀_보건실 담당 전화번호는 031-379-0775이고, 실번호는 17106입니다.",
+    "status": "ANSWERED",
+    "sources": [
+      {
+        "document": "교내 전화번호",
+        "pageStart": 6,
+        "pageEnd": 6,
+        "sourceUrl": "https://www.hs.ac.kr/kor/4986/subview.do"
+      }
+    ],
+    "retrieval": {
+      "topK": 5,
+      "returnedChunkCount": 5
+    },
+    "clarification": null
+  },
+  {
+    "question": "보건실 전화번호 알려줘",
+    "answer": "학생지원처 학생복지팀_보건실 담당 전화번호는 031-379-0775이고, 실번호는 17106입니다.",
+    "status": "ANSWERED",
+    "sources": [
+      {
+        "document": "교내 전화번호",
+        "pageStart": 6,
+        "pageEnd": 6,
+        "sourceUrl": "https://www.hs.ac.kr/kor/4986/subview.do"
+      }
+    ],
+    "retrieval": {
+      "topK": 5,
+      "returnedChunkCount": 5
+    },
+    "clarification": null
+  },
+  {
+    "question": "학생복지팀 위치 알려줘",
+    "answer": "학생복지팀은 경삼관 2층에 위치합니다.",
+    "status": "ANSWERED",
+    "sources": [
+      {
+        "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart": 76,
+        "pageEnd": 77,
+        "sourceUrl": "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do"
+      },
+      {
+        "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart": 54,
+        "pageEnd": 54,
+        "sourceUrl": "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do"
+      },
+      {
+        "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart": 61,
+        "pageEnd": 61,
+        "sourceUrl": "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do"
+      },
+      {
+        "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart": 50,
+        "pageEnd": 53,
+        "sourceUrl": "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do"
+      }
+    ],
+    "retrieval": {
+      "topK": 5,
+      "returnedChunkCount": 5
+    },
+    "clarification": null
+  },
+  {
+    "question": "교내 수영장 위치 알려줘",
+    "answer": "등록된 한신대학교 문서에서 확인할 수 없습니다.",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "sources": [],
+    "retrieval": {
+      "topK": 5,
+      "returnedChunkCount": 5
+    },
+    "clarification": null
+  },
+  {
+    "question": "장학금 담당 전화번호 알려줘",
+    "answer": "다음 항목들이 문서에 확인된 ‘장학(관련) 담당’ 연락처입니다.\n\n- 학생지원처 학생복지팀_국가장학금 담당 전화번호는 031-379-0042이고, 실번호는 6204-2입니다.\n\n- 학생지원처 학생복지팀_장학 담당 전화번호는 031-379-0044이고, 실번호는 6204-2입니다.\n\n- 대학원(경기) 교학팀_입학, 등록, 장학, 수업 전화번호는 031-379-0133이고, 실번호는 2108입니다.\n\n- 문서: 장학제도 안내\n  담당부서: 학생복지팀\n전화번호는 031-379-0049입니다.\n\n원하시는 장학 구분(예: 국가장학금 / 일반 장학)이나 소속(학부·대학원)을 알려주시면 해당 담당을 더 정확히 안내해드리겠습니다.",
+    "status": "ANSWERED",
+    "sources": [
+      {
+        "document": "교내 전화번호",
+        "pageStart": 6,
+        "pageEnd": 6,
+        "sourceUrl": "https://www.hs.ac.kr/kor/4986/subview.do"
+      },
+      {
+        "document": "교내 전화번호",
+        "pageStart": 11,
+        "pageEnd": 11,
+        "sourceUrl": "https://www.hs.ac.kr/kor/4986/subview.do"
+      },
+      {
+        "document": "장학제도 안내",
+        "pageStart": 3,
+        "pageEnd": 4,
+        "sourceUrl": "https://www.hs.ac.kr/kor/4946/subview.do"
+      }
+    ],
+    "retrieval": {
+      "topK": 5,
+      "returnedChunkCount": 5
+    },
+    "clarification": null
+  },
+  {
+    "question": "교무팀 수강 담당 연락처 알려줘",
+    "answer": "교무혁신처 소속의 수업(수강) 관련 담당 연락처는 다음과 같습니다.\n\n- 교무혁신처 교무팀_수업담당 전화번호는 031-379-0025이고, 실번호는 6204-1입니다.\n\n- 교무혁신처 교무팀_수업담당 전화번호는 031-379-0024이고, 실번호는 6204-1입니다.\n\n- 교무혁신처 수업담당: 경영, 종교문화, 경영·미디어계열 전화번호는 031-379-0570이고, 실번호는 6204입니다.\n\n전공(계열)을 알려주시면 해당 계열 담당 번호로 좁혀 안내해드리겠습니다.",
+    "status": "ANSWERED",
+    "sources": [
+      {
+        "document": "교내 전화번호",
+        "pageStart": 3,
+        "pageEnd": 3,
+        "sourceUrl": "https://www.hs.ac.kr/kor/4986/subview.do"
+      },
+      {
+        "document": "교내 전화번호",
+        "pageStart": 4,
+        "pageEnd": 4,
+        "sourceUrl": "https://www.hs.ac.kr/kor/4986/subview.do"
+      }
+    ],
+    "retrieval": {
+      "topK": 5,
+      "returnedChunkCount": 5
+    },
+    "clarification": null
+  },
+  {
+    "question": "수강신청 방법 알려줘",
+    "answer": "수강신청 방법 요약입니다.\n\n1) 접속 및 경로\n- 한신종합정보(HOME) 로그인 후: 학사행정안내 > 수업 > 수강신청로 접속하여 신청합니다.\n- 수강신청 시스템 URL: http://sugang.hs.ac.kr\n\n2) 예비수강과 본수강\n- 예비수강: 본 수강 1주일 전 일정기간에 수강 희망 강좌를 미리 담아 둘 수 있습니다.\n- 본수강: 학년별 여석이 허용되면 예비수강에 담긴 동일 학년 강좌는 본수강으로 자동 이관됩니다. 다만 타 학년 예비수강은 자동 이관되지 않으므로 전체 학년 기간에 직접 신청해야 합니다.\n\n3) 수강신청 변경(기간 및 유의사항)\n- 변경기간 예시(문서 기준): 2026.03.03 10:00 ~ 2026.03.09 12:00\n- 변경기간에 최초 신청을 못했거나 교과목을 변경할 수 있습니다. 변경 후 첫 주의 ‘첫’ 수업부터 출석 여부를 체크하므로 주의해야 합니다. 전자출결 또는 출석부에 기재되지 않으면 교수님께 구두로 출석 체크를 요청해야 합니다.\n- 변경은 강의실 수용인원 범위 내에서만 가능하며, 폐강·분반·시간변경 등은 수강신청시스템 공지사항을 통해 확인하십시오.\n\n4) 수강과목 포기(취소)\n- 포기(취소) 기간 예시(문서 기준): 2026.03.10 10:00 ~ 2026.03.11 12:00\n- 취소는 수강신청시스템(PC)에서만 가능(모바일 앱으로는 취소 불가). 취소 후 최소 잔여학점이 12학점은 되어야 합니다.\n\n5) 결과확인 및 문의\n- 반드시 수강신청 결과를 조회해야 하며, 미조회로 인한 오류는 본인 책임입니다.\n- 문의: 교무팀 031-379-0024 ~ 0025\n\n6) 추가 자료\n- 수강신청 매뉴얼은 학교 홈페이지의 학사공지(수강신청 안내)에서 다운로드할 수 있습니다.",
+    "status": "ANSWERED",
+    "sources": [
+      {
+        "document": "수강신청 안내",
+        "pageStart": 1,
+        "pageEnd": 1,
+        "sourceUrl": "https://www.hs.ac.kr/kor/4914/subview.do"
+      },
+      {
+        "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart": 32,
+        "pageEnd": 33,
+        "sourceUrl": "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do"
+      },
+      {
+        "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart": 32,
+        "pageEnd": 32,
+        "sourceUrl": "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do"
+      },
+      {
+        "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart": 33,
+        "pageEnd": 35,
+        "sourceUrl": "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do"
+      }
+    ],
+    "retrieval": {
+      "topK": 5,
+      "returnedChunkCount": 5
+    },
+    "clarification": null
+  },
+  {
+    "question": "23학번 사복 졸업요건 알려줘",
+    "answer": "사회복지학(2023학번) 졸업요건(학점 기준)은 다음과 같습니다.\n\n- 단일전공 전공학점: 48\n- 단일전공 합계(전공 관련 합계): 57\n- 다전공(제1전공) 계열공통학점: 6\n- 다전공(제1전공) 전공학점: 33\n- 다전공(제2전공) 전공학점: 36\n- 졸업총학점: 130\n\n위 수치는 제공된 문서의 「계열·전공별 최소 전공 이수학점 현황(2023학번부터 적용)」 표에 따른 학점 기준입니다. 논문·인증 등 학점 외 다른 졸업요건은 본 자료에 명시되어 있지 않아 확인되지 않았습니다.",
+    "status": "ANSWERED",
+    "sources": [
+      {
+        "document": "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart": 1,
+        "pageEnd": 1,
+        "sourceUrl": "https://www.hs.ac.kr/sites/kor/files/graduateCredit%28%EC%A1%B8%EC%97%85%ED%95%99%EC%A0%902023~2025%ED%95%99%EB%B2%88%29.pdf"
+      }
+    ],
+    "retrieval": {
+      "topK": 5,
+      "returnedChunkCount": 5
+    },
+    "clarification": null
+  }
+]

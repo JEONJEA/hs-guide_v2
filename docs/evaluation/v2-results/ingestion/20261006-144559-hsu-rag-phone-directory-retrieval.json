@@ -1,0 +1,1388 @@
+{
+  "createdAt": "2026-10-06T05:45:59.596845+00:00",
+  "dataset": "hsu-rag-phone-directory.yaml",
+  "datasetSha256": "9bd83e0347571dc09da768c572087bfd55b8b6ead4857e01b8dc32842796cd66",
+  "mode": "retrieval",
+  "configuration": {
+    "chatModel": "gpt-6-luna",
+    "embeddingModel": "text-embedding-3-small",
+    "dimensions": 1536,
+    "topK": 5,
+    "minScore": 0.0,
+    "maxTokens": 500,
+    "overlapTokens": 50
+  },
+  "summary": {
+    "caseCount": 21,
+    "passedCount": 20,
+    "errorCount": 0,
+    "criteriaAccuracy": 1.0,
+    "statusAccuracy": null,
+    "recallAtK": 0.9473684210526315,
+    "citationValidity": null,
+    "factPassedCount": 0
+  },
+  "cases": [
+    {
+      "id": "phone-national-scholarship",
+      "question": "국가장학금 담당 부서 전화번호 알려줘",
+      "expectedStatus": "ANSWERED",
+      "status": "RETRIEVED",
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": null,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "교내 전화번호",
+          "pageStart": 6,
+          "pageEnd": 6,
+          "heading": "학생지원처 > 학생복지팀_국가장학금 담당",
+          "content": "소속: 학생지원처\n업무명: 학생복지팀_국가장학금 담당\n전화번호: 031-379-0042 | 실번호: 6204-2",
+          "score": 0.6046867927382503,
+          "chunkId": 8616
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 2,
+          "pageEnd": 2,
+          "heading": "대외협력센터 > 대외협력센터_기부금, 예산 담당",
+          "content": "소속: 대외협력센터\n업무명: 대외협력센터_기부금, 예산 담당\n전화번호: 031-379-0890 | 실번호: 1317",
+          "score": 0.540612810395542,
+          "chunkId": 8562
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 4,
+          "pageEnd": 4,
+          "heading": "교무혁신처 > 학적담당: 경제금융학, 경영 ,IT경영, 글비, 융합전공, 경영·미디어계열",
+          "content": "소속: 교무혁신처\n업무명: 학적담당: 경제금융학, 경영 ,IT경영, 글비, 융합전공, 경영·미디어계열\n전화번호: 031-379-0460 | 실번호: 6204",
+          "score": 0.5204768368969044,
+          "chunkId": 8591
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "heading": "교무혁신처 > 수업담당: 일본, 동아시아통상,경제금융, 자유전공학부",
+          "content": "소속: 교무혁신처\n업무명: 수업담당: 일본, 동아시아통상,경제금융, 자유전공학부\n전화번호: 031-379-0560 | 실번호: 6204",
+          "score": 0.5156934201602474,
+          "chunkId": 8582
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 5,
+          "pageEnd": 5,
+          "heading": "교무혁신처 > 학적담당: 종문,철학,한국사,사회학,사복,재활,심아,특체,휴먼서비스계열",
+          "content": "소속: 교무혁신처\n업무명: 학적담당: 종문,철학,한국사,사회학,사복,재활,심아,특체,휴먼서비스계열\n전화번호: 031-379-0500 | 실번호: 6204",
+          "score": 0.5154267739050221,
+          "chunkId": 8599
+        }
+      ],
+      "firstRelevantRank": 1,
+      "recallAtK": 1.0,
+      "millis": 239,
+      "passed": true
+    },
+    {
+      "id": "phone-health-room",
+      "question": "교내 보건실 전화번호가 뭐야?",
+      "expectedStatus": "ANSWERED",
+      "status": "RETRIEVED",
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": null,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "교내 전화번호",
+          "pageStart": 6,
+          "pageEnd": 6,
+          "heading": "학생지원처 > 학생복지팀_보건실",
+          "content": "소속: 학생지원처\n업무명: 학생복지팀_보건실\n전화번호: 031-379-0775 | 실번호: 17106",
+          "score": 0.47436342675348153,
+          "chunkId": 8619
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 15,
+          "pageEnd": 15,
+          "heading": "부설기관 > 임상심리연구센터_실습조교",
+          "content": "소속: 부설기관\n업무명: 임상심리연구센터_실습조교\n- 전화번호: 031-379-0201 | 실번호: 5006-1\n- 전화번호: 031-379-0201 | 실번호: 5006-1\n- 전화번호: 031-379-0202 | 실번호: 5006-1\n- 전화번호: 031-379-0202 | 실번호: 5006-1",
+          "score": 0.5137884709098356,
+          "chunkId": 8752
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 8,
+          "pageEnd": 8,
+          "heading": "사무처 > 총무팀_4대보험, 개인정보보호",
+          "content": "소속: 사무처\n업무명: 총무팀_4대보험, 개인정보보호\n전화번호: 031-379-0063 | 실번호: 1101",
+          "score": 0.4717331143444703,
+          "chunkId": 8634
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 1,
+          "pageEnd": 1,
+          "heading": "교목실 > 조교수",
+          "content": "소속: 교목실\n업무명: 조교수\n- 전화번호: 031-379-0779 | 실번호: 17303\n- 전화번호: 031-379-0781 | 실번호: 17309\n- 전화번호: 031-379-0381 | 실번호: 4103",
+          "score": 0.4601458853550535,
+          "chunkId": 8555
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 8,
+          "pageEnd": 9,
+          "heading": "사무처 > 시설자산팀_시설물 관리",
+          "content": "소속: 사무처\n업무명: 시설자산팀_시설물 관리\n- 전화번호: 031-379-0093 | 실번호: 3102\n- 전화번호: 031-379-0094 | 실번호: 3102",
+          "score": 0.45632742767040035,
+          "chunkId": 8642
+        }
+      ],
+      "firstRelevantRank": 1,
+      "recallAtK": 1.0,
+      "millis": 212,
+      "passed": true
+    },
+    {
+      "id": "phone-social-welfare-class",
+      "question": "사회복지학과 수업 담당 전화번호 알려줘",
+      "expectedStatus": "ANSWERED",
+      "status": "RETRIEVED",
+      "criteria": {
+        "department": "사회복지학",
+        "admissionYear": null,
+        "academicYear": null,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "교내 전화번호",
+          "pageStart": 5,
+          "pageEnd": 5,
+          "heading": "교무혁신처 > 수업담당: 사복, 재활, 특체, AI시니어(융), 휴먼서비스계열,재활학과(대)",
+          "content": "소속: 교무혁신처\n업무명: 수업담당: 사복, 재활, 특체, AI시니어(융), 휴먼서비스계열,재활학과(대)\n전화번호: 031-379-0510 | 실번호: 6204",
+          "score": 0.5838445079713557,
+          "chunkId": 8597
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 4,
+          "pageEnd": 4,
+          "heading": "교무혁신처 > 수업담당: 경영, 종교문화, 경영·미디어계열",
+          "content": "소속: 교무혁신처\n업무명: 수업담당: 경영, 종교문화, 경영·미디어계열\n전화번호: 031-379-0570 | 실번호: 6204",
+          "score": 0.5473176991338057,
+          "chunkId": 8592
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "heading": "교무혁신처 > 수업담당: 사회, 심아, AI장애인(융)",
+          "content": "소속: 교무혁신처\n업무명: 수업담당: 사회, 심아, AI장애인(융)\n전화번호: 031-379-0550 | 실번호: 8106",
+          "score": 0.5440759350830914,
+          "chunkId": 8583
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 5,
+          "pageEnd": 5,
+          "heading": "교무혁신처 > 수업담당: 신학, 금융공학, 빅데이터융합학, 첨단융합계열",
+          "content": "소속: 교무혁신처\n업무명: 수업담당: 신학, 금융공학, 빅데이터융합학, 첨단융합계열\n전화번호: 031-379-0607 | 실번호: 6204",
+          "score": 0.540282331196604,
+          "chunkId": 8598
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 4,
+          "pageEnd": 4,
+          "heading": "교무혁신처 > 수업담당: 신학, 금융공학, 빅데이터융합학, 첨단융합계열",
+          "content": "소속: 교무혁신처\n업무명: 수업담당: 신학, 금융공학, 빅데이터융합학, 첨단융합계열\n전화번호: 031-379-0607 | 실번호: 6204",
+          "score": 0.5386043681090045,
+          "chunkId": 8587
+        }
+      ],
+      "firstRelevantRank": 1,
+      "recallAtK": 1.0,
+      "millis": 221,
+      "passed": true
+    },
+    {
+      "id": "phone-academic-affairs-records",
+      "question": "교무팀 학적 담당 전화번호 알려줘",
+      "expectedStatus": "ANSWERED",
+      "status": "RETRIEVED",
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": null,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "교내 전화번호",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "heading": "교무혁신처 > 교무팀_학적담당",
+          "content": "소속: 교무혁신처\n업무명: 교무팀_학적담당\n전화번호: 031-379-0022 | 실번호: 6204-1",
+          "score": 0.6556040016171878,
+          "chunkId": 8579
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "heading": "교무혁신처 > 교무팀_수업담당",
+          "content": "소속: 교무혁신처\n업무명: 교무팀_수업담당\n전화번호: 031-379-0024 | 실번호: 6204-1",
+          "score": 0.6240978543101716,
+          "chunkId": 8577
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "heading": "교무혁신처 > 교무팀_수업담당",
+          "content": "소속: 교무혁신처\n업무명: 교무팀_수업담당\n전화번호: 031-379-0025 | 실번호: 6204-1",
+          "score": 0.6232582298473017,
+          "chunkId": 8580
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "heading": "교무혁신처 > 교무팀_담당",
+          "content": "소속: 교무혁신처\n업무명: 교무팀_담당\n전화번호: 031-379-0023 | 실번호: 6204-1",
+          "score": 0.5906606510224415,
+          "chunkId": 8578
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 13,
+          "pageEnd": 13,
+          "heading": "대학원(서울) > 교학행정팀_학적, 수업 담당",
+          "content": "소속: 대학원(서울)\n업무명: 교학행정팀_학적, 수업 담당\n전화번호: 02-2125-0111 | 실번호: 2201",
+          "score": 0.5791909468414277,
+          "chunkId": 8709
+        }
+      ],
+      "firstRelevantRank": 1,
+      "recallAtK": 1.0,
+      "millis": 219,
+      "passed": true
+    },
+    {
+      "id": "phone-human-rights-center",
+      "question": "인권센터 전화번호 알려줘",
+      "expectedStatus": "ANSWERED",
+      "status": "RETRIEVED",
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": null,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "교내 전화번호",
+          "pageStart": 2,
+          "pageEnd": 2,
+          "heading": "인권센터 > 인권센터_담당",
+          "content": "소속: 인권센터\n업무명: 인권센터_담당\n- 전화번호: 031-379-0807 | 실번호: 6125\n- 전화번호: 031-379-0825 | 실번호: 6125",
+          "score": 0.6918740908086763,
+          "chunkId": 8563
+        },
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 87,
+          "pageEnd": 87,
+          "heading": "4. 인권서포터즈 운영 > 2) 대상 : 전체 학년",
+          "content": "4. 인권서포터즈 운영 > 2) 대상 : 전체 학년\n\n인권센터\n전화 번호: 031)379-0807, 0825\n위치: 경삼관 1층\n장애학생지원센터는 장애학생의 교수학습지원서비스 및 대학 생활에 필요한 다양한 서비스를 제공하는 곳입니다.",
+          "score": 0.5460179844449781,
+          "chunkId": 8394
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 10,
+          "pageEnd": 10,
+          "heading": "AI디지털본부 > IR센터_담당",
+          "content": "소속: AI디지털본부\n업무명: IR센터_담당\n전화번호: 031-379-0261 | 실번호: 18306-2",
+          "score": 0.4772361899702289,
+          "chunkId": 8659
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 1,
+          "pageEnd": 1,
+          "heading": null,
+          "content": "한신종합정보 HOME 로그인 회원가입 LANGUAGE\n교내 전화번호\nHOME > 한신소개 > 캠퍼스안내 > 전화번호 안내 > 교내 전화번호\n교내 전화번호 교수 전화번호\n※ 찾고자 하는 기관을 선택하세요 . 선택한 해당기관의 전화번호정보를 알려드립니다.\n한신대학교 교목실 비서팀 대외협력센터 인권센터 감사실\n미래혁신본부 대학본부 기획처 교무혁신처 학생지원처 사무처\n입학·홍보본부 AI디지털본부 서울캠퍼스행정처 대학원(경기) 일반대학원(경기) 교육대학원\n정신분석대학원 대학원(서울) 부속기관 부설기관 전노조한신대지부 교수협의회\n직장예비군대대(오산) 한신학원(법인) 총동문회 학생기구 명예교수실 우편취급국\n강사휴게실 복지시설 통합상황실\n이름 소속 업무명 전화번호 실번호 검색",
+          "score": 0.47081680075435717,
+          "chunkId": 8553
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 6,
+          "pageEnd": 6,
+          "heading": "학생지원처 > 학생상담센터_담당",
+          "content": "소속: 학생지원처\n업무명: 학생상담센터_담당\n전화번호: 031-379-0769 | 실번호: 6223",
+          "score": 0.4614517820595012,
+          "chunkId": 8620
+        }
+      ],
+      "firstRelevantRank": 1,
+      "recallAtK": 1.0,
+      "millis": 189,
+      "passed": true
+    },
+    {
+      "id": "phone-health-room-room-number",
+      "question": "보건실 실번호 알려줘",
+      "expectedStatus": "ANSWERED",
+      "status": "RETRIEVED",
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": null,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "교내 전화번호",
+          "pageStart": 6,
+          "pageEnd": 6,
+          "heading": "학생지원처 > 학생복지팀_보건실",
+          "content": "소속: 학생지원처\n업무명: 학생복지팀_보건실\n전화번호: 031-379-0775 | 실번호: 17106",
+          "score": 0.4513832260295366,
+          "chunkId": 8619
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 8,
+          "pageEnd": 9,
+          "heading": "사무처 > 시설자산팀_시설물 관리",
+          "content": "소속: 사무처\n업무명: 시설자산팀_시설물 관리\n- 전화번호: 031-379-0093 | 실번호: 3102\n- 전화번호: 031-379-0094 | 실번호: 3102",
+          "score": 0.46290050864869836,
+          "chunkId": 8642
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 15,
+          "pageEnd": 15,
+          "heading": "부설기관 > 임상심리연구센터_실습조교",
+          "content": "소속: 부설기관\n업무명: 임상심리연구센터_실습조교\n- 전화번호: 031-379-0201 | 실번호: 5006-1\n- 전화번호: 031-379-0201 | 실번호: 5006-1\n- 전화번호: 031-379-0202 | 실번호: 5006-1\n- 전화번호: 031-379-0202 | 실번호: 5006-1",
+          "score": 0.4594985376340701,
+          "chunkId": 8752
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 9,
+          "pageEnd": 9,
+          "heading": "사무처 > 시설자산팀_시설, 설비 관리담당",
+          "content": "소속: 사무처\n업무명: 시설자산팀_시설, 설비 관리담당\n- 전화번호: 031-379-0097 | 실번호: 2004\n- 전화번호: 031-379-0086 | 실번호: 2004",
+          "score": 0.44838927724508437,
+          "chunkId": 8645
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 9,
+          "pageEnd": 9,
+          "heading": "사무처 > 시설자산팀_시설, 안전, 주차담당",
+          "content": "소속: 사무처\n업무명: 시설자산팀_시설, 안전, 주차담당\n전화번호: 031-379-0083 | 실번호: 6424",
+          "score": 0.44488333452424,
+          "chunkId": 8648
+        }
+      ],
+      "firstRelevantRank": 1,
+      "recallAtK": 1.0,
+      "millis": 206,
+      "passed": true
+    },
+    {
+      "id": "phone-academic-affairs-class-two-rows",
+      "question": "교무팀 수업 담당 전화번호 알려줘",
+      "expectedStatus": "ANSWERED",
+      "status": "RETRIEVED",
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": null,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "교내 전화번호",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "heading": "교무혁신처 > 교무팀_수업담당",
+          "content": "소속: 교무혁신처\n업무명: 교무팀_수업담당\n전화번호: 031-379-0024 | 실번호: 6204-1",
+          "score": 0.6505583940200733,
+          "chunkId": 8577
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "heading": "교무혁신처 > 교무팀_수업담당",
+          "content": "소속: 교무혁신처\n업무명: 교무팀_수업담당\n전화번호: 031-379-0025 | 실번호: 6204-1",
+          "score": 0.6491632294555414,
+          "chunkId": 8580
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "heading": "교무혁신처 > 교무팀_학적담당",
+          "content": "소속: 교무혁신처\n업무명: 교무팀_학적담당\n전화번호: 031-379-0022 | 실번호: 6204-1",
+          "score": 0.6152725688795895,
+          "chunkId": 8579
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 4,
+          "pageEnd": 4,
+          "heading": "교무혁신처 > 수업담당: 경영, 종교문화, 경영·미디어계열",
+          "content": "소속: 교무혁신처\n업무명: 수업담당: 경영, 종교문화, 경영·미디어계열\n전화번호: 031-379-0570 | 실번호: 6204",
+          "score": 0.6135575395772102,
+          "chunkId": 8592
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 5,
+          "pageEnd": 5,
+          "heading": "교무혁신처 > 수업담당: 사복, 재활, 특체, AI시니어(융), 휴먼서비스계열,재활학과(대)",
+          "content": "소속: 교무혁신처\n업무명: 수업담당: 사복, 재활, 특체, AI시니어(융), 휴먼서비스계열,재활학과(대)\n전화번호: 031-379-0510 | 실번호: 6204",
+          "score": 0.6019839342365438,
+          "chunkId": 8597
+        }
+      ],
+      "firstRelevantRank": 1,
+      "recallAtK": 1.0,
+      "millis": 192,
+      "passed": true
+    },
+    {
+      "id": "phone-social-welfare-records",
+      "question": "사회복지학과 학적 담당 전화번호 알려줘",
+      "expectedStatus": "ANSWERED",
+      "status": "RETRIEVED",
+      "criteria": {
+        "department": "사회복지학",
+        "admissionYear": null,
+        "academicYear": null,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "교내 전화번호",
+          "pageStart": 5,
+          "pageEnd": 5,
+          "heading": "교무혁신처 > 학적담당: 종문,철학,한국사,사회학,사복,재활,심아,특체,휴먼서비스계열",
+          "content": "소속: 교무혁신처\n업무명: 학적담당: 종문,철학,한국사,사회학,사복,재활,심아,특체,휴먼서비스계열\n전화번호: 031-379-0500 | 실번호: 6204",
+          "score": 0.5181868515826918,
+          "chunkId": 8599
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 5,
+          "pageEnd": 5,
+          "heading": "교무혁신처 > 수업담당: 사복, 재활, 특체, AI시니어(융), 휴먼서비스계열,재활학과(대)",
+          "content": "소속: 교무혁신처\n업무명: 수업담당: 사복, 재활, 특체, AI시니어(융), 휴먼서비스계열,재활학과(대)\n전화번호: 031-379-0510 | 실번호: 6204",
+          "score": 0.5298112153423216,
+          "chunkId": 8597
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 13,
+          "pageEnd": 13,
+          "heading": "대학원(서울) > 교학행정팀_학적, 수업 담당",
+          "content": "소속: 대학원(서울)\n업무명: 교학행정팀_학적, 수업 담당\n전화번호: 02-2125-0111 | 실번호: 2201",
+          "score": 0.5005587633379012,
+          "chunkId": 8709
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "heading": "교무혁신처 > 교무팀_학적담당",
+          "content": "소속: 교무혁신처\n업무명: 교무팀_학적담당\n전화번호: 031-379-0022 | 실번호: 6204-1",
+          "score": 0.5002019285665557,
+          "chunkId": 8579
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 10,
+          "pageEnd": 10,
+          "heading": "대학원(경기) > 교학팀_학적, 성적, 연구윤리",
+          "content": "소속: 대학원(경기)\n업무명: 교학팀_학적, 성적, 연구윤리\n전화번호: 031-379-0137 | 실번호: 2108",
+          "score": 0.4994066623561634,
+          "chunkId": 8669
+        }
+      ],
+      "firstRelevantRank": 1,
+      "recallAtK": 1.0,
+      "millis": 199,
+      "passed": true
+    },
+    {
+      "id": "phone-records-ambiguous",
+      "question": "학적 담당 전화번호 알려줘",
+      "expectedStatus": "ANSWERED",
+      "status": "RETRIEVED",
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": null,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "교내 전화번호",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "heading": "교무혁신처 > 교무팀_학적담당",
+          "content": "소속: 교무혁신처\n업무명: 교무팀_학적담당\n전화번호: 031-379-0022 | 실번호: 6204-1",
+          "score": 0.6004204362381504,
+          "chunkId": 8579
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 13,
+          "pageEnd": 13,
+          "heading": "대학원(서울) > 교학행정팀_학적, 수업 담당",
+          "content": "소속: 대학원(서울)\n업무명: 교학행정팀_학적, 수업 담당\n전화번호: 02-2125-0111 | 실번호: 2201",
+          "score": 0.5867728443615348,
+          "chunkId": 8709
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 10,
+          "pageEnd": 10,
+          "heading": "대학원(경기) > 교학팀_학적, 성적, 연구윤리",
+          "content": "소속: 대학원(경기)\n업무명: 교학팀_학적, 성적, 연구윤리\n전화번호: 031-379-0137 | 실번호: 2108",
+          "score": 0.5679366362272933,
+          "chunkId": 8669
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 5,
+          "pageEnd": 5,
+          "heading": "교무혁신처 > 학적담당: 종문,철학,한국사,사회학,사복,재활,심아,특체,휴먼서비스계열",
+          "content": "소속: 교무혁신처\n업무명: 학적담당: 종문,철학,한국사,사회학,사복,재활,심아,특체,휴먼서비스계열\n전화번호: 031-379-0500 | 실번호: 6204",
+          "score": 0.556309282130181,
+          "chunkId": 8599
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 5,
+          "pageEnd": 5,
+          "heading": "교무혁신처 > 학적담당: 독일어, 영미, 한국어, 미영광홍, 신학·인문융합계열",
+          "content": "소속: 교무혁신처\n업무명: 학적담당: 독일어, 영미, 한국어, 미영광홍, 신학·인문융합계열\n전화번호: 031-379-0440 | 실번호: 6204",
+          "score": 0.548913122069987,
+          "chunkId": 8596
+        }
+      ],
+      "firstRelevantRank": 1,
+      "recallAtK": 1.0,
+      "millis": 186,
+      "passed": true
+    },
+    {
+      "id": "phone-unknown-facility",
+      "question": "교내 수영장 전화번호 알려줘",
+      "expectedStatus": "INSUFFICIENT_EVIDENCE",
+      "status": "RETRIEVED",
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": null,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "교내 전화번호",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "heading": "교무혁신처 > 교무팀_수업담당",
+          "content": "소속: 교무혁신처\n업무명: 교무팀_수업담당\n전화번호: 031-379-0025 | 실번호: 6204-1",
+          "score": 0.5234902799077347,
+          "chunkId": 8580
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "heading": "교무혁신처 > 교무팀_수업담당",
+          "content": "소속: 교무혁신처\n업무명: 교무팀_수업담당\n전화번호: 031-379-0024 | 실번호: 6204-1",
+          "score": 0.5219604087119382,
+          "chunkId": 8577
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 8,
+          "pageEnd": 9,
+          "heading": "사무처 > 시설자산팀_시설물 관리",
+          "content": "소속: 사무처\n업무명: 시설자산팀_시설물 관리\n- 전화번호: 031-379-0093 | 실번호: 3102\n- 전화번호: 031-379-0094 | 실번호: 3102",
+          "score": 0.5209522257110676,
+          "chunkId": 8642
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 1,
+          "pageEnd": 1,
+          "heading": "교목실 > 조교수",
+          "content": "소속: 교목실\n업무명: 조교수\n- 전화번호: 031-379-0779 | 실번호: 17303\n- 전화번호: 031-379-0781 | 실번호: 17309\n- 전화번호: 031-379-0381 | 실번호: 4103",
+          "score": 0.5204632483594308,
+          "chunkId": 8555
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 15,
+          "pageEnd": 15,
+          "heading": "부설기관 > 부교수",
+          "content": "소속: 부설기관\n업무명: 부교수\n- 전화번호: 031-379-0519 | 실번호: 8229\n- 전화번호: 031-379-0524 | 실번호: 3401",
+          "score": 0.5052287064799231,
+          "chunkId": 8751
+        }
+      ],
+      "millis": 180,
+      "passed": true
+    },
+    {
+      "id": "phone-location-health-room-where",
+      "question": "보건실 어디야?",
+      "expectedStatus": "ANSWERED",
+      "status": "RETRIEVED",
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": null,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "교내 전화번호",
+          "pageStart": 6,
+          "pageEnd": 6,
+          "heading": "학생지원처 > 학생복지팀_보건실",
+          "content": "소속: 학생지원처\n업무명: 학생복지팀_보건실\n전화번호: 031-379-0775 | 실번호: 17106",
+          "score": 0.33101504359123535,
+          "chunkId": 8619
+        },
+        {
+          "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+          "pageStart": 21,
+          "pageEnd": 21,
+          "heading": "2. 본교 유의사항",
+          "content": "2. 본교 유의사항\n\n[실기고사 유의사항]\n§ 예비소집은 실시하지 않습니다.\n\n전형기간 중 수험생에게 알리는 ‘공지사항’과 ‘실기고사 일정’은 본교 입학안내 홈페이지\n(http://ent.hs.ac.kr)를 통해 확인하며, 미확인에 따른 불이익은 수험생 본인의 책임입니다. § 수험생은 고사시간을 엄수해야 하며, 사진이 함께 인쇄된 수험표를 고사 당일 신분증과 함께 지참해야 합니다. ▸ 수험표는 원서접수 사이트(www.jinhakapply.com)에 로그인하여 출력하면 됩니다. ▸ 시험당일 규정된 신분증(각종 자격증 포함-사진 부착)을 지참하지 않은 지원자는 시험에 응시할 수 없습니다. § 입학원서 및 수험표에 인쇄된 사진은 반드시 원서 접수 시작일 기준 최근 3개월 이내 촬영한 사진이어야 하며, 증명사진이 아닌 배\n경이 있는 사진이나 스냅사진은 사용이 불가합니다. § 휴대전화 등 전자기기 일체를 가지고 입실할 수 없습니다. § 합격 또는 입학 이후라도 부정행위 사실이 확인될 경우 합격 또는 입학을 취소합니다.",
+          "score": 0.30184312746020325,
+          "chunkId": 8516
+        },
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 69,
+          "pageEnd": 69,
+          "heading": "5. 층별 안내",
+          "content": "5. 층별 안내\n\n※ 열람실 이용할 경우 서관 3층 복도 좌석발급키오스크에서 좌석 발권 필수\n※ 휴관일 : 토, 일요일, 공휴일, 개교기념일 및 기타 관장이 필요하다고 인정한 날\n구분 대출 책 수 기간\n도서자료 10권 14일간\n비도서 자료 2점 7일간\n건물 층별 실 명칭 이용시간\n동관\n4 수서정리실 / 멀티미디어실 / 북카페(소극장, 메이커스페이스, 휴게공간) / 팀플존 / PC존\n09:00~19:00\n(학기중)\n09:00~17:30\n(방학 중)\n3 기술과학, 예술, 문학, 역사 /\n정기간행물실 / 그룹스터디실 / 장애인스터디실 / 특수자료실\n2 총류, 철학, 종교, 사회과학, 언어, 순수과학 /\n대출실 / 그룹스터디실 / 고서자료실 / 지정도서자료실\n1 꼼지락라운지 / 콘텐츠편집실 / 밀집서고\n서관 3\n좌석발급기 / 열람실 3 24시간\n노트북전용열람실 1, 2 이용자 수용에\n따라 개방\n세미나실 1~4 .",
+          "score": 0.288327149379742,
+          "chunkId": 8321
+        },
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 71,
+          "pageEnd": 71,
+          "heading": "7. 대출/반납/열람실 좌석발급 장비/세미나실 사용안내 > 3) 열람실(노트북실) 좌석발급키오스크 이용안내(서관 3층 복도에 위치)",
+          "content": "7. 대출/반납/열람실 좌석발급 장비/세미나실 사용안내 > 3) 열람실(노트북실) 좌석발급키오스크 이용안내(서관 3층 복도에 위치)\n\n- 69 -",
+          "score": 0.2863692062223704,
+          "chunkId": 8327
+        },
+        {
+          "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+          "pageStart": 21,
+          "pageEnd": 21,
+          "heading": "2. 본교 유의사항",
+          "content": "2. 본교 유의사항\n\n[복수지원 유의사항]\n§ 동일 모집군 내의 복수지원은 허용하지 않습니다. 단, 모집군이 다른 경우에는 복수지원이 가능합니다. [대학수학능력시험 및 학교생활기록부 관련 유의사항]\n§ 모든 전형에서 대학수학능력시험 최저학력기준이 없습니다. § 대학수학능력시험 응시계열에 관계없이 계열 간 교차지원이 가능합니다. § 본교에 지원하는 모든 수험생은 대학수학능력시험 성적 및 학교생활기록부의 온라인 제공에 동의한 것으로 간주합니다. § 대학수학능력시험 성적 온라인 제공에 동의하지 않을 경우 서류제출 기한 내에 대학수학능력시험 성적표 원본(학교장 직인이 날인된\n경우 사본 인정)을 제출해야 하며, 제출하지 않을 시 불합격 처리합니다. § 학교생활기록부 온라인 제공에 동의하지 않을 경우 서류제출 기한 내에 학교장 직인이 날인된 학교생활기록부 출력물 사본을 제출해\n야 하며, 제출하지 않을 시 불합격 처리합니다. [실기고사 유의사항]\n§ 예비소집은 실시하지 않습니다.",
+          "score": 0.2811929480874449,
+          "chunkId": 8515
+        }
+      ],
+      "firstRelevantRank": 1,
+      "recallAtK": 1.0,
+      "millis": 203,
+      "passed": true
+    },
+    {
+      "id": "phone-location-health-room",
+      "question": "보건실 위치 알려줘",
+      "expectedStatus": "ANSWERED",
+      "status": "RETRIEVED",
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": null,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "교내 전화번호",
+          "pageStart": 6,
+          "pageEnd": 6,
+          "heading": "학생지원처 > 학생복지팀_보건실",
+          "content": "소속: 학생지원처\n업무명: 학생복지팀_보건실\n전화번호: 031-379-0775 | 실번호: 17106",
+          "score": 0.36366621364714,
+          "chunkId": 8619
+        },
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 74,
+          "pageEnd": 74,
+          "heading": "5. 합격자 발표 : 2026.02.13.(금) 14:00 > 5) 입사비 미납자는 불합격 처리",
+          "content": "5. 합격자 발표 : 2026.02.13.(금) 14:00 > 5) 입사비 미납자는 불합격 처리\n\n7. 입사 접수기간 : 2026.02.28.(토), 03.01.(일) 03.02.(월), 10:00 ~ 17:00 [ 점심시간: 12:00~13:00 ]\n전화 번호: 031)379-0172~0174\n팩스 번호: 031-379-0176\n위치: 생활관(성빈학사) 1층(11204)\n생활관\n학생복지팀은 재학생들에게 교과 외의 교육적 활동을 장려하고, 체험할 수 있도록 교육사업을\n개발하여 학생들에게 지원하고 있습니다. 도전과 실천을 통해 신입생들이 올바르게 성장할 수\n있도록 지원하는 부서입니다. 주요한 학생복지팀 사업은 공모제 형식으로 진행되오니, 알차게\n준비하셔서 진취적으로 성장해 나아가는 한신대학교 학생이 되시길 바랍니다.",
+          "score": 0.32697555864740335,
+          "chunkId": 8336
+        },
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 76,
+          "pageEnd": 76,
+          "heading": "4. [한신 평화 뿌리찾기] 역사문화탐방단 모집 > 5) 탐방 지역 : 동북 3성 및 백두산",
+          "content": "4. [한신 평화 뿌리찾기] 역사문화탐방단 모집 > 5) 탐방 지역 : 동북 3성 및 백두산\n\n6) 세부 답사 장소 : 대성중학교, 은진중학교터, 윤동주생가터, 명동학교터, 명동교회, 서전서숙터,\n백두산천지, 봉오동전투지, 고구려유적지, 김약연목사비문, 압록강단교\n※ 위 사업은 예정 사항으로 변경이 될 수 있습니다.",
+          "score": 0.31771943341578346,
+          "chunkId": 8357
+        },
+        {
+          "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+          "pageStart": 21,
+          "pageEnd": 21,
+          "heading": "2. 본교 유의사항",
+          "content": "2. 본교 유의사항\n\n[실기고사 유의사항]\n§ 예비소집은 실시하지 않습니다.\n\n전형기간 중 수험생에게 알리는 ‘공지사항’과 ‘실기고사 일정’은 본교 입학안내 홈페이지\n(http://ent.hs.ac.kr)를 통해 확인하며, 미확인에 따른 불이익은 수험생 본인의 책임입니다. § 수험생은 고사시간을 엄수해야 하며, 사진이 함께 인쇄된 수험표를 고사 당일 신분증과 함께 지참해야 합니다. ▸ 수험표는 원서접수 사이트(www.jinhakapply.com)에 로그인하여 출력하면 됩니다. ▸ 시험당일 규정된 신분증(각종 자격증 포함-사진 부착)을 지참하지 않은 지원자는 시험에 응시할 수 없습니다. § 입학원서 및 수험표에 인쇄된 사진은 반드시 원서 접수 시작일 기준 최근 3개월 이내 촬영한 사진이어야 하며, 증명사진이 아닌 배\n경이 있는 사진이나 스냅사진은 사용이 불가합니다. § 휴대전화 등 전자기기 일체를 가지고 입실할 수 없습니다. § 합격 또는 입학 이후라도 부정행위 사실이 확인될 경우 합격 또는 입학을 취소합니다.",
+          "score": 0.31624133304859436,
+          "chunkId": 8516
+        },
+        {
+          "document": "휴학 안내",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "heading": "2. 군입대 휴학",
+          "content": "2. 군입대 휴학\n\nAll Rights Reserved.\n\n개인정보처리방침 이메일무단수집거부 예산정보 결산정보 대학자체평가 대학정보공시\n전화번호안내 캠퍼스안내 사이버보안점검 오시는길\n한신대학교[경기캠퍼스] 경기도 오산시 한신대길 137 (양산동) (우) 18101 TEL : 031)379-0114\n신학대학원[서울캠퍼스] 서울특별시 강북구 인수봉로 159 (우) 01025 TEL : 02)2125-0114",
+          "score": 0.31572822231781916,
+          "chunkId": 8075
+        }
+      ],
+      "firstRelevantRank": 1,
+      "recallAtK": 1.0,
+      "millis": 213,
+      "passed": true
+    },
+    {
+      "id": "phone-health-room-phone",
+      "question": "보건실 전화번호 알려줘",
+      "expectedStatus": "ANSWERED",
+      "status": "RETRIEVED",
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": null,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "교내 전화번호",
+          "pageStart": 6,
+          "pageEnd": 6,
+          "heading": "학생지원처 > 학생복지팀_보건실",
+          "content": "소속: 학생지원처\n업무명: 학생복지팀_보건실\n전화번호: 031-379-0775 | 실번호: 17106",
+          "score": 0.5291049505961927,
+          "chunkId": 8619
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 8,
+          "pageEnd": 9,
+          "heading": "사무처 > 시설자산팀_시설물 관리",
+          "content": "소속: 사무처\n업무명: 시설자산팀_시설물 관리\n- 전화번호: 031-379-0093 | 실번호: 3102\n- 전화번호: 031-379-0094 | 실번호: 3102",
+          "score": 0.5318813329848593,
+          "chunkId": 8642
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 9,
+          "pageEnd": 9,
+          "heading": "사무처 > 시설자산팀_시설, 설비 관리담당",
+          "content": "소속: 사무처\n업무명: 시설자산팀_시설, 설비 관리담당\n- 전화번호: 031-379-0097 | 실번호: 2004\n- 전화번호: 031-379-0086 | 실번호: 2004",
+          "score": 0.5171629832892546,
+          "chunkId": 8645
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 16,
+          "pageEnd": 16,
+          "heading": "강사휴게실 > 강사휴게실",
+          "content": "소속: 강사휴게실\n업무명: 강사휴게실\n- 전화번호: 031-379-0282 | 실번호: 3421\n- 실번호: 18518-1",
+          "score": 0.5157621462460763,
+          "chunkId": 8762
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 2,
+          "pageEnd": 2,
+          "heading": "감사실 > 감사실_담당",
+          "content": "소속: 감사실\n업무명: 감사실_담당\n전화번호: 031-379-0111 | 실번호: 1301",
+          "score": 0.5119585994683832,
+          "chunkId": 8564
+        }
+      ],
+      "firstRelevantRank": 1,
+      "recallAtK": 1.0,
+      "millis": 207,
+      "passed": true
+    },
+    {
+      "id": "phone-location-student-welfare",
+      "question": "학생복지팀 위치 알려줘",
+      "expectedStatus": "ANSWERED",
+      "status": "RETRIEVED",
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": null,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 76,
+          "pageEnd": 77,
+          "heading": "5. 글로벌 프론티어 해외탐방단 > 5) 탐방 내용 : 탐방 국가의 연구소, 기업, 대학, 정부 기관 등",
+          "content": "5. 글로벌 프론티어 해외탐방단 > 5) 탐방 내용 : 탐방 국가의 연구소, 기업, 대학, 정부 기관 등\n\n- 74 -\n\n※ 위 사업은 예정 사항으로 변경될 수 있습니다.\n전화 번호: 031)379-0046, 0047\n팩스 번호: 031-379-0048\n위치: 경삼관 2층\n학생복지팀\n대학일자리플러스센터(진로취업팀)는 한신대학교의 진로, 취업 원스톱서비스 Hub기관으로서 학생들의 진로\n및 취업 역량강화와 경쟁력 향상을 위해 학년별, 단계별 진로교육 및 상담, 취업 교과목 및 비교과\n프로그램 운영, 일경험 및 취업매칭 지원, 청년고용지원정책 안내 등 체계적인 서비스 제공하고 있습니다.",
+          "score": 0.43970236807929597,
+          "chunkId": 8362
+        },
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 61,
+          "pageEnd": 61,
+          "heading": "2. 교외 장학금",
+          "content": "2. 교외 장학금\n\n해보험협회)장학금, 푸른등대(현대홈쇼핑),\n하계대사협해외봉사(\n\n삼성카드), 하나장학금, 하이트진로장학금, 한국우편사업진흥원 IT육성장학금,\n한신노조장학금, 형애장학회장학금 등\n전화번호: 031)379-0049, 0799\n팩스 번호: 031-379-0048\n위치: 경삼관 2층\n학생복지팀\n교수학습지원센터는 한신대학교의 인재상과 핵심역량에 부합하는 비교과 교육을 연구하고 운영 관리합니다. 재학생들의 학습 역량 강화를 위하여 다양한 학습지원 프로그램을 연구·개발하여 제공하고 있습니다. 비교과 과정",
+          "score": 0.37803863338081567,
+          "chunkId": 8288
+        },
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 54,
+          "pageEnd": 54,
+          "heading": "2. 국제학생증의 발급안내 > 3) 발급방법",
+          "content": "2. 국제학생증의 발급안내 > 3) 발급방법\n\n전화 번호: 031)379-0046, 0047\n팩스 번호: 031-379-0048\n위치: 경삼관 2층\n학생복지팀\n\n전자출결은 학생들의 출결처리에 이용할 수 있는 서비스\n한신대학교 전자출결홈페이지(http://ucheck.hs.ac.kr)에서 확인 가능\n※ 사용 전 주의사항\n1) 출석체크를 위해 반드시 데이터 네트워크(LTE/3G)를 기본으로 사용\n- 1회 출석에 사용하는 데이터 용량은 3KB 이내(2.6KB ~ 2.9KB 사용)\n2) 블루투스 4.0을 지원하지 않는 핸드폰 및 2G폰 사용자는 교수님에게 출석 체크를 요청\n- 블루투스 4.0 미지원 기종 : 갤럭시S3 이전 출시 된 스마트폰, 베가레이서2, 아이폰3G, 아이폰3GS 모델 등",
+          "score": 0.3735568594412254,
+          "chunkId": 8277
+        },
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 50,
+          "pageEnd": 53,
+          "heading": "2. 스마트카드 학생증 분실신고 및 재발급 절차 > 2) 재발급 절차",
+          "content": "2. 스마트카드 학생증 분실신고 및 재발급 절차 > 2) 재발급 절차\n\n국민카드 고객센터(1588-1688)로 분실 신고 후 스타뱅킹 앱을 통해 재발급\n3. 2026학년도 신입생 학생증 발급 공지\n\n1) 이미지 필수 : 한신대학교 포털 로그인 -> 회원정보수정 -> 변경할 이미지 파일 선택 후 업로드\n* 이미지 사진은 JPG 확장자만 가능합니다.\n* 학생증(신분증) 사진은 셀카 및 신원 확인이 불가능한 사진은 사용할 수 없습니다.\n2) 사진 변경 안할 경우는 학적부 사진으로 학생증에 적용됩니다.\n※ 자세한 내용은 3월 중순 공지사항 참고\n전화 번호: 031)379-0046, 0047\n팩스 번호: 031-379-0048\n위치: 경삼관 2층\n학생복지팀\n- 48 -\n\n- 49 -\n\n- 50 -\n\n국제학생증(ISIC)이란?\n세계 유일의 유네스코로부터 인증받은 국제 학생 신분증입니다.\n세계 어디에서나 학생 신분을 증명할 수 있으며 세계 각국의 다양한 학생 혜택을 경험할 수 있습니다.",
+          "score": 0.31416557569749526,
+          "chunkId": 8273
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 6,
+          "pageEnd": 6,
+          "heading": "학생지원처 > 학생복지팀_학생복지 담당",
+          "content": "소속: 학생지원처\n업무명: 학생복지팀_학생복지 담당\n전화번호: 031-379-0043 | 실번호: 6204-2",
+          "score": 0.6113680591742815,
+          "chunkId": 8618
+        }
+      ],
+      "firstRelevantRank": null,
+      "recallAtK": 0.0,
+      "millis": 218,
+      "passed": false
+    },
+    {
+      "id": "phone-location-unknown-facility",
+      "question": "교내 수영장 위치 알려줘",
+      "expectedStatus": "INSUFFICIENT_EVIDENCE",
+      "status": "RETRIEVED",
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": null,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 76,
+          "pageEnd": 76,
+          "heading": "4. [한신 평화 뿌리찾기] 역사문화탐방단 모집 > 5) 탐방 지역 : 동북 3성 및 백두산",
+          "content": "4. [한신 평화 뿌리찾기] 역사문화탐방단 모집 > 5) 탐방 지역 : 동북 3성 및 백두산\n\n6) 세부 답사 장소 : 대성중학교, 은진중학교터, 윤동주생가터, 명동학교터, 명동교회, 서전서숙터,\n백두산천지, 봉오동전투지, 고구려유적지, 김약연목사비문, 압록강단교\n※ 위 사업은 예정 사항으로 변경이 될 수 있습니다.",
+          "score": 0.351530153833874,
+          "chunkId": 8357
+        },
+        {
+          "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+          "pageStart": 29,
+          "pageEnd": 29,
+          "heading": "4. 학사운영의 특징 > 바. 조기졸업제도 운영",
+          "content": "4. 학사운영의 특징 > 바. 조기졸업제도 운영\n\n2026학년도 정시 신입생 모집요강\n27\n2026학년도 한신대학교 정시모집 특성화고교졸업자전형 지원자용\n특성화고교졸업자 동일계열 학교장 확인서\n수험번호 지원 모집단위\n성 명 생년월일\n출신고교 고교 졸업(예정) 년 월\n이수학과 ( ) ※ 지원자 고등학교에서 실제 재학한(이수한) 학과 기재\n동일계열 여부\n□ 동일계열\n※ 본교가 지정한 지원 가능 모집단위에 해당하는 고교 학과별\n기준학과를 이수한 경우\n□ 비동일계열\n※ 본교가 지정한 기준학과 비이수자중\n해당 모집단위와 관련된 전문교과를 30단위 이상 이수한 경우\n※ 전문교과 관련여부는 대학입학전형관리위원회 심의에 의하여 결정\n모집단위별\n기준학과\n모집단위 지원가능한 기준학과\n인\n문\n계\n열\n디지털영상문화콘텐츠학\n미디어영상광고홍보학\n디자인과,문화콘텐츠과,방송통신과,인쇄출판과\n경영학\n수산양식과,",
+          "score": 0.3197637161295609,
+          "chunkId": 8551
+        },
+        {
+          "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+          "pageStart": 25,
+          "pageEnd": 25,
+          "heading": "1. 장학제도 안내 > 라. 교외 장학금",
+          "content": "1. 장학제도 안내 > 라. 교외 장학금\n\n강영선교수장학금, 강제장학금, 경기남노회장학금, 경기노회장학금, 경기북노회장학금, 경북노회장학금, 곽현정장학금, 광주노회장\n학금, 광주신흥교회장학금, 교목실장학금, 군산노회장학금, 기쁨의작은손장학금, 낙원새마을금고장학금, 난곡인문학장학금, 농어촌\n희망재단장학금, 대전노회장학금, 문숙장학재단장학금, 문안과장학금, 방정환장학금, 사랑장학금(신학과), 사생회장학금, 삼송장학\n재단장학금, 상천장학금, 서울노회장학금, 서울동노회장학금, 서울북노회장학금, 서울북노회장학금(일반학과), 서울희망대학장학금,\n성남시장학회장학금, 소공연장학금, 수원교회장학금, 시흥시청소년재단장학금, 신라문화장학금, 신라문화장학재단, 신학과동문회\n장학금, ",
+          "score": 0.31967745391734026,
+          "chunkId": 8531
+        },
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 31,
+          "pageEnd": 31,
+          "heading": "1. 강좌별 세부정보 확인 > 1) 수강신청화면 : http://sugang.hs.ac.kr",
+          "content": "1. 강좌별 세부정보 확인 > 1) 수강신청화면 : http://sugang.hs.ac.kr\n\n가. 전공교과목조회 : 학과별, 학년별, 이수구분별(교양필수, 전공필수, 전공선택) 교과목 조회 가능\n나. 교양교과목조회 : 학과를 교양과정으로 하여 교양필수, 교양선택 구분하여 조회 가능",
+          "score": 0.31755191029100904,
+          "chunkId": 8187
+        },
+        {
+          "document": "장학제도 안내",
+          "pageStart": 2,
+          "pageEnd": 2,
+          "heading": null,
+          "content": "교외 장학금\n강영선교수장학금, 강제장학금, 경기남노회장학금, 경기노회장학금, 경기북노회장학금, 경북노회장학금, 곽현정장학\n금, 광주노회장학금, 광주신흥교회장학금, 교목실장학금, 군산노회장학금, 글로벌인재학부지정장학금, 기쁨의작은손\n장학금, 난곡인문학장학금, 농어촌희망재단장학금, 대전노회장학금, 문동환장학금, 문숙장학재단장학금, 문안과장학\n금, 박태순추모장학금, 방정환장학금, 사랑장학금(신학과), 사생회장학금, 삼송장학재단장학금, 상천장학금, 서울노회\n장학금, 서울동노회장학금, 서울북노회장학금, 서울북노회장학금(일반학과), 서울희망대학장학금, 성남시장학회장학\n금, 소공연장학금, 수원교회장학금, 시흥시청소년재단장학금, 신라문화장학금, 신라문화장학재단, 신",
+          "score": 0.31324078182596704,
+          "chunkId": 8098
+        }
+      ],
+      "millis": 192,
+      "passed": true
+    },
+    {
+      "id": "phone-synonym-scholarship",
+      "question": "장학금 담당 전화번호 알려줘",
+      "expectedStatus": "ANSWERED",
+      "status": "RETRIEVED",
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": null,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "교내 전화번호",
+          "pageStart": 6,
+          "pageEnd": 6,
+          "heading": "학생지원처 > 학생복지팀_국가장학금 담당",
+          "content": "소속: 학생지원처\n업무명: 학생복지팀_국가장학금 담당\n전화번호: 031-379-0042 | 실번호: 6204-2",
+          "score": 0.5586239932538362,
+          "chunkId": 8616
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 6,
+          "pageEnd": 6,
+          "heading": "학생지원처 > 학생복지팀_장학 담당",
+          "content": "소속: 학생지원처\n업무명: 학생복지팀_장학 담당\n전화번호: 031-379-0044 | 실번호: 6204-2",
+          "score": 0.49843946712704534,
+          "chunkId": 8617
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 11,
+          "pageEnd": 11,
+          "heading": "대학원(경기) > 교학팀_입학, 등록, 장학, 수업",
+          "content": "소속: 대학원(경기)\n업무명: 교학팀_입학, 등록, 장학, 수업\n전화번호: 031-379-0133 | 실번호: 2108",
+          "score": 0.4342226578761338,
+          "chunkId": 8671
+        },
+        {
+          "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+          "pageStart": 25,
+          "pageEnd": 25,
+          "heading": "1. 장학제도 안내 > 마. 문의처",
+          "content": "1. 장학제도 안내 > 마. 문의처\n\n• 문의전화 및 팩스번호 : TEL 031-379-0049, 0799 / FAX 031-379-0048",
+          "score": 0.5677618118425095,
+          "chunkId": 8534
+        },
+        {
+          "document": "장학제도 안내",
+          "pageStart": 3,
+          "pageEnd": 4,
+          "heading": null,
+          "content": "장학금은 임기만료 때까지 지급, 포인트장학금, 근로장학금은 신청 및 지급 가능\n\n해당학기 미등록자(분납자의 경우, 신청가능하나 완납후 환불신청 가능 및 장학금 지급됨)\n직전학기 취득학점이 12학점 미만인 경우\n직전학기 장학금별 성적기준 미달자\n직전학기 징계처분(유기정학 이상)받은 자\n기타 장학위원회에서 장학금 지급을 제한한 경우\n담당부서 : 학생복지팀 전화번호 : 031-379-0049 e-mail: aidcenter@hs.ac.kr\nCopyright 2017 Hanshin University. All Rights Reserved.\n개인정보처리방침 이메일무단수집거부 예산정보 결산정보 대학자체평가 대학정보공시\n전화번호안내 캠퍼스안내 사이버보안점검 오시는길\n한신대학교[경기캠퍼스] 경기도 오산시 한신대길 137 (양산동) (우) 18101 TEL : 031)379-0114\n신학대학원[서울캠퍼스] 서울특별시 강북구 인수봉로 159 (우) 01025 TEL : 02)2125-0114",
+          "score": 0.56263238054676,
+          "chunkId": 8105
+        }
+      ],
+      "firstRelevantRank": 2,
+      "recallAtK": 1.0,
+      "millis": 178,
+      "passed": true
+    },
+    {
+      "id": "phone-synonym-national-scholarship",
+      "question": "국가장학 담당 연락처 알려줘",
+      "expectedStatus": "ANSWERED",
+      "status": "RETRIEVED",
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": null,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "교내 전화번호",
+          "pageStart": 6,
+          "pageEnd": 6,
+          "heading": "학생지원처 > 학생복지팀_국가장학금 담당",
+          "content": "소속: 학생지원처\n업무명: 학생복지팀_국가장학금 담당\n전화번호: 031-379-0042 | 실번호: 6204-2",
+          "score": 0.4948603389411297,
+          "chunkId": 8616
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 15,
+          "pageEnd": 15,
+          "heading": "부설기관 > 산학협력사업팀_담당",
+          "content": "소속: 부설기관\n업무명: 산학협력사업팀_담당\n- 전화번호: 031-379-0285 | 실번호: 우체국\n- 전화번호: 031-379-0248 | 실번호: 6323\n- 전화번호: 031-379-0244 | 실번호: 6323",
+          "score": 0.48906754912936856,
+          "chunkId": 8743
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 5,
+          "pageEnd": 5,
+          "heading": "교무혁신처 > 학적담당: 종문,철학,한국사,사회학,사복,재활,심아,특체,휴먼서비스계열",
+          "content": "소속: 교무혁신처\n업무명: 학적담당: 종문,철학,한국사,사회학,사복,재활,심아,특체,휴먼서비스계열\n전화번호: 031-379-0500 | 실번호: 6204",
+          "score": 0.4861352047991627,
+          "chunkId": 8599
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 11,
+          "pageEnd": 11,
+          "heading": "일반대학원(경기) > 한국사학과_담당",
+          "content": "소속: 일반대학원(경기)\n업무명: 한국사학과_담당\n전화번호: 031-379-0509 | 실번호: 6204",
+          "score": 0.4781214328291674,
+          "chunkId": 8674
+        },
+        {
+          "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+          "pageStart": 25,
+          "pageEnd": 25,
+          "heading": "1. 장학제도 안내 > 마. 문의처",
+          "content": "1. 장학제도 안내 > 마. 문의처\n\n• 문의전화 및 팩스번호 : TEL 031-379-0049, 0799 / FAX 031-379-0048",
+          "score": 0.47403647313312947,
+          "chunkId": 8534
+        }
+      ],
+      "firstRelevantRank": 1,
+      "recallAtK": 1.0,
+      "millis": 186,
+      "passed": true
+    },
+    {
+      "id": "phone-synonym-course-registration",
+      "question": "수강신청 담당 전화번호 알려줘",
+      "expectedStatus": "ANSWERED",
+      "status": "RETRIEVED",
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": null,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "교내 전화번호",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "heading": "교무혁신처 > 교무팀_수업담당",
+          "content": "소속: 교무혁신처\n업무명: 교무팀_수업담당\n전화번호: 031-379-0025 | 실번호: 6204-1",
+          "score": 0.5354655791719938,
+          "chunkId": 8580
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "heading": "교무혁신처 > 교무팀_수업담당",
+          "content": "소속: 교무혁신처\n업무명: 교무팀_수업담당\n전화번호: 031-379-0024 | 실번호: 6204-1",
+          "score": 0.532180565721416,
+          "chunkId": 8577
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 13,
+          "pageEnd": 13,
+          "heading": "대학원(서울) > 교학행정팀_학적, 수업 담당",
+          "content": "소속: 대학원(서울)\n업무명: 교학행정팀_학적, 수업 담당\n전화번호: 02-2125-0111 | 실번호: 2201",
+          "score": 0.4925749807671145,
+          "chunkId": 8709
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 4,
+          "pageEnd": 4,
+          "heading": "교무혁신처 > 수업담당: 경영, 종교문화, 경영·미디어계열",
+          "content": "소속: 교무혁신처\n업무명: 수업담당: 경영, 종교문화, 경영·미디어계열\n전화번호: 031-379-0570 | 실번호: 6204",
+          "score": 0.4802425770577283,
+          "chunkId": 8592
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 10,
+          "pageEnd": 10,
+          "heading": "서울캠퍼스행정처 > 사무행정팀_학적, 수업 담당",
+          "content": "소속: 서울캠퍼스행정처\n업무명: 사무행정팀_학적, 수업 담당\n전화번호: 02-2125-0111 | 실번호: 2201",
+          "score": 0.4798982356408754,
+          "chunkId": 8662
+        }
+      ],
+      "firstRelevantRank": 2,
+      "recallAtK": 1.0,
+      "millis": 174,
+      "passed": true
+    },
+    {
+      "id": "phone-synonym-academic-affairs-course",
+      "question": "교무팀 수강 담당 연락처 알려줘",
+      "expectedStatus": "ANSWERED",
+      "status": "RETRIEVED",
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": null,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "교내 전화번호",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "heading": "교무혁신처 > 교무팀_수업담당",
+          "content": "소속: 교무혁신처\n업무명: 교무팀_수업담당\n전화번호: 031-379-0025 | 실번호: 6204-1",
+          "score": 0.5444902198938566,
+          "chunkId": 8580
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "heading": "교무혁신처 > 교무팀_수업담당",
+          "content": "소속: 교무혁신처\n업무명: 교무팀_수업담당\n전화번호: 031-379-0024 | 실번호: 6204-1",
+          "score": 0.5439674374435659,
+          "chunkId": 8577
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "heading": "교무혁신처 > 교무팀_학적담당",
+          "content": "소속: 교무혁신처\n업무명: 교무팀_학적담당\n전화번호: 031-379-0022 | 실번호: 6204-1",
+          "score": 0.5475494232768598,
+          "chunkId": 8579
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "heading": "교무혁신처 > 교무팀_담당",
+          "content": "소속: 교무혁신처\n업무명: 교무팀_담당\n전화번호: 031-379-0023 | 실번호: 6204-1",
+          "score": 0.5439148190060492,
+          "chunkId": 8578
+        },
+        {
+          "document": "교내 전화번호",
+          "pageStart": 4,
+          "pageEnd": 4,
+          "heading": "교무혁신처 > 수업담당: 경영, 종교문화, 경영·미디어계열",
+          "content": "소속: 교무혁신처\n업무명: 수업담당: 경영, 종교문화, 경영·미디어계열\n전화번호: 031-379-0570 | 실번호: 6204",
+          "score": 0.4835307820732364,
+          "chunkId": 8592
+        }
+      ],
+      "firstRelevantRank": 2,
+      "recallAtK": 1.0,
+      "millis": 199,
+      "passed": true
+    },
+    {
+      "id": "phone-guard-course-registration-method",
+      "question": "수강신청 방법 알려줘",
+      "expectedStatus": "ANSWERED",
+      "status": "RETRIEVED",
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": null,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "출결",
+          "pageStart": 1,
+          "pageEnd": 2,
+          "heading": null,
+          "content": "도 수강신청 한 교과목의 결석은 수강신청시점 전의 결석기간에 한하여 출석으로 인정할\n수 있다.\n\n개별출석인정(공결)\n학사안내 > 수업 > 개별출석인정(공결) 확인\n출결 확인\n전자출결 앱에서도 출결 확인 가능(전자출결 앱 로그인 > 왼쪽 상단 메뉴버튼 > 출결조회/시간표 > 교과목 선택 > 출결\n확인)\n출석, 지각, 결석, 공결(개별출석포함) 확인 가능\n\n관련규정\n한신대학교 학칙 제49조\n학사에 관한 내규 제23조, 제24조, 제25조\nCopyright 2017 Hanshin University. All Rights Reserved.\n개인정보처리방침 이메일무단수집거부 예산정보 결산정보 대학자체평가 대학정보공시\n전화번호안내 캠퍼스안내 사이버보안점검 오시는길\n한신대학교[경기캠퍼스] 경기도 오산시 한신대길 137 (양산동) (우) 18101 TEL : 031)379-0114\n신학대학원[서울캠퍼스] 서울특별시 강북구 인수봉로 159 (우) 01025 TEL : 02)2125-0114",
+          "score": 0.5339329731034206,
+          "chunkId": 8770
+        },
+        {
+          "document": "수강신청 안내",
+          "pageStart": 1,
+          "pageEnd": 1,
+          "heading": null,
+          "content": "한신종합정보 HOME 로그인 회원가입 LANGUAGE\n수강신청\nHOME > 학사행정안내 > 수업 > 수강신청\n문의사항\n담당부서 : 교무팀 전화번호 : 031-379-0024 ~ 0025\n수강신청기간\n학사일정에 정해진 기간\n수강신청시스템\n예비수강 : 본 수강신청 1주일 전 일정기간 정하여 수강 희망 강좌를 미리 담아 놓을 수 있는 시스템\n본 수강 : 학년별 수강 신청 가능 인원 여석이 허용되는 예비수강 희망 강좌는 본 수강신청에 자동 이관 됨,\n이관되지 않는 과목은 직접 본 수강신청 해야 함. 단, 타 학년 예비수강 과목의 경우 자동이관 되지 않으므로 전체 학년기간에 직접 수강신청 해야 함.",
+          "score": 0.507228478404249,
+          "chunkId": 8081
+        },
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 32,
+          "pageEnd": 32,
+          "heading": "3. 수강신청 변경",
+          "content": "3. 수강신청 변경\n\n※ 수강신청 변경기간 : 2026. 03. 03(화) 10:00 ~ 03. 09(월) 12:00\n수강신청 변경기간에는 최초 수강신청기간에 수강신청을 하지 못하거나, 최초 수강 신청한 교과목을 변경할 수 있음. - 개강 첫 주 “수강신청 변경기간”의 “첫” 수업부터 출석여부 체크함. - 첫 주 변경된 교과목 수업시간에 출석하지 못하면 결석으로 처리되니 신중을 기하여야 함. - 수강신청 변경기간에 수강 신청한 학생은 전자출결시스템 또는 출석부에 기재되어 있지 않으면\n교수님께 구두로 출석체크를 요청해야 함. - 수강과목 변경은 강의실 수용인원 범위 내(인원제한)에서만 변경이 가능하므로 제한이 있을 수 있습니다. ※ 수강인원은 강의실 수용인원 범위 내에서 교과목 특성에 따라 정원이 조정될 수 있습니다. - 수강과목 변동 발생(폐강, 분반, 시간변경 등)시에는 수강신청시스템 공지사항을 통해 게시하므로 수시로\n확인하시기 바랍니다. 4. 수강신청 과목 포기(취소) 기간 : 2026. 03. 10(화) 10:00 ~ 03.",
+          "score": 0.48386376969100375,
+          "chunkId": 8195
+        },
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 32,
+          "pageEnd": 33,
+          "heading": "3. 수강신청 변경",
+          "content": "3. 수강신청 변경\n\n4. 수강신청 과목 포기(취소) 기간 : 2026. 03. 10(화) 10:00 ~ 03.\n\n11(수) 12:00\n- 수강신청시스템(http://sugang.hs.ac.kr) 접속하여 ʻ수강신청’에서 수강신청과목 삭제\n- 수업을 들으면서 부득이한 사유로 교과목을 듣지 못할 경우 수강과목을 취소할 수 있습니다. - 취소 후 남은 학점이 최소한 12학점은 되어야 함. ※ 취소만 가능하고 변경은 불가함. - 수강취소는 반드시 PC를 통한 수강신청시스템 접속으로만 가능(모바일 수강신청 앱은 수강취소 불가함)\n- 30 -\n\n※ 수강신청 매뉴얼은 학교홈페이지 ‒ 커뮤니티 - 학사공지 ‒ 수강신청 안내에서 다운로드 가능",
+          "score": 0.48252893374856276,
+          "chunkId": 8196
+        },
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 33,
+          "pageEnd": 35,
+          "heading": "2. 인터넷으로 수강하기 > 4) 수강내역조회 메뉴-결과확인",
+          "content": "2. 인터넷으로 수강하기 > 4) 수강내역조회 메뉴-결과확인\n\n※ 반드시 수강신청 결과를 조회하시기 바랍니다. 미조회로 인한 수강신청 오류는 본인의 책임입니다.\n- 31 -\n\n- 32 -\n\n- 33 -",
+          "score": 0.47867630302789776,
+          "chunkId": 8200
+        }
+      ],
+      "firstRelevantRank": 2,
+      "recallAtK": 1.0,
+      "millis": 178,
+      "passed": true
+    },
+    {
+      "id": "phone-guard-leave-where",
+      "question": "휴학 신청은 어디서 해?",
+      "expectedStatus": "ANSWERED",
+      "status": "RETRIEVED",
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": null,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "휴학 안내",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "heading": "2. 군입대 휴학",
+          "content": "2. 군입대 휴학\n\nAll Rights Reserved.\n\n개인정보처리방침 이메일무단수집거부 예산정보 결산정보 대학자체평가 대학정보공시\n전화번호안내 캠퍼스안내 사이버보안점검 오시는길\n한신대학교[경기캠퍼스] 경기도 오산시 한신대길 137 (양산동) (우) 18101 TEL : 031)379-0114\n신학대학원[서울캠퍼스] 서울특별시 강북구 인수봉로 159 (우) 01025 TEL : 02)2125-0114",
+          "score": 0.46616066637826514,
+          "chunkId": 8075
+        },
+        {
+          "document": "복학 안내",
+          "pageStart": 2,
+          "pageEnd": 2,
+          "heading": "2. 군입대 휴학",
+          "content": "2. 군입대 휴학\n\n※ 전역증(주민등록초본:병역사항 기재) 첨부시 다른 문서가 첨부되었거나, 식별이 안되는 경우 복학처리가 불가합니다. 반\n드시 해당 문서가 제대로 업로드되었는지 확인하시기 바랍니다.\n※ 복학신청기간이 전역일 이전인 경우 전역예정증명서를 첨부하여 복학신청할 수 있습니다. 단 등록금을 납부하더라도 최\n종 전역증으로 변경하여 첨부해야만 복학이 승인됩니다.\n전역일이 수업일수 1/4선 이후 복학 증빙서류\n증빙서류 양식\n다운로드\n관련규정\n한신대학교 학칙 제24조\n학사에 관한 내규 제33조\nCopyright 2017 Hanshin University. All Rights Reserved.\n개인정보처리방침 이메일무단수집거부 예산정보 결산정보 대학자체평가 대학정보공시\n전화번호안내 캠퍼스안내 사이버보안점검 오시는길\n한신대학교[경기캠퍼스] 경기도 오산시 한신대길 137 (양산동) (우) 18101 TEL : 031)379-0114\n신학대학원[서울캠퍼스] 서울특별시 강북구 인수봉로 159 (우) 01025 TEL : 02)2125-0114",
+          "score": 0.4634606357296718,
+          "chunkId": 8080
+        },
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 43,
+          "pageEnd": 43,
+          "heading": "5. 개별출석 인정(공결)",
+          "content": "5. 개별출석 인정(공결)\n\n 기간\n재직증명서,\n4대보험\n\n가입내역확인서\n연수확인서 (해당자만)\n여학생 생리에 의한 경우 매월 1회(일),\n시험기간 제외 -\n공결\n학생지원처장, 대학장 및 학과(부)에서 승인하는\n학술답사 및 학술조사 (신앙수련회 포함)\n학기당\n학과(부)별\n3일 이내\n해당부서 공문(공결신청서)\n학생지원처장이 승인하는 정부기관 행사 등에\n참여로 인한 결석\n학생지원처장\n승인기간 정부기관 초청 공문\n총장이 승인하는 학교 행사 참여 승인기간 이내 해당부서 공문\n교무팀\n구분 세부업무 전화 번호 팩스 위치\n학적\n복수전공, 마이크로전공, 성적, 졸업 사정, 교직 등 031)379-0022\n031)\n372-\n2253\n경상관\n2층\n휴학, 복학, 전과, 자퇴, 전공배정, 학적 정정, 학사경고 등 031)379-0023\n증명서 031)379-0264\n수업 교육과정, 강의 개설, 수강신청, 폐강 등 031)379-0024\n계절학기, 학점교류, 공결, 강의평가, 휴보강 등 031)379-0025\n- 41 -\n(P. 53)",
+          "score": 0.45810951789695364,
+          "chunkId": 8250
+        },
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 49,
+          "pageEnd": 49,
+          "heading": "2. 학교 증명서 발급 > 4) 발급 비용",
+          "content": "2. 학교 증명서 발급 > 4) 발급 비용\n\n구분\n자동증명발급기 인터넷증명발급\n팩스민원 국문 영문 출력 전자파일\n국문 영문 국문 영문\n재학생 / 휴학생 500원 700원 1,500원 1,700원 3,500원 3,700원 1,000원 졸업생 / 제적생 1,000원 2,000원 4,000원\n발급 시간 24시간 교내행정부서\n근무시간 내*\n* 방학 등 교내 행정부서 근무시간 조정될 경우 학교 홈페이지 별도 공지 예정\n교무팀\n구분 세부업무 전화 번호 팩스 위치\n학적\n복수전공, 마이크로전공, 성적, 졸업 사정, 교직 등 031)379-0022\n031)\n372-\n2253\n경삼관\n2층\n휴학, 복학, 전과, 자퇴, 전공배정, 학적 정정, 학사경고 등 031)379-0023\n증명서 031)379-0264\n수업 교육과정, 강의 개설, 수강신청, 폐강 등 031)379-0024\n계절학기, 학점교류, 공결, 강의평가, 휴보강 등 031)379-0025",
+          "score": 0.4434877045571428,
+          "chunkId": 8269
+        },
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 40,
+          "pageEnd": 40,
+          "heading": "8. 휴학 > 1) 휴학 신청 안내",
+          "content": "8. 휴학 > 1) 휴학 신청 안내\n\n① 신청 기간 : 1월, 3월, 7월, 9월 초(자세한 기간은 학교 홈페이지 학사공지에 안내됩니다.)\n② 일반휴학은 1년 또는 1학기 단위로 실시하되 재학 기간 중 통산 6학기(신입학 6학기/편입학 3학기)를 초과하\n지 못합니다. 휴학 연장을 원할 경우 다시 신청해야 합니다. ③ 창업휴학 및 임신·출산·육아휴학은 최대 2년까지 가능하며, 일반휴학 학기에 합산하지 않습니다. ④ 창업휴학 및 임신·출산·육아휴학은 신청서 외에 증빙서류를 제출하셔야 합니다. (창업 : 사업자등록증 ‒ 기업대표인 경우에 한함, 창업휴학계획서, 필요시 기타 증빙자료\n/임신· 출산· 육아 휴학 : 병원진단서 및 가족관계증명서)\n⑤ 창업휴학은 창업 교육 운영위원회 심의(약 1개월 소요) 후 휴학 승인을 결정하며, 심의 결과 휴학이 거부될\n수 있습니다.",
+          "score": 0.6015643068386349,
+          "chunkId": 8231
+        }
+      ],
+      "firstRelevantRank": 1,
+      "recallAtK": 1.0,
+      "millis": 300,
+      "passed": true
+    }
+  ]
+}

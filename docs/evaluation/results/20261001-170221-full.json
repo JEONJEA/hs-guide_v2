@@ -1,0 +1,807 @@
+{
+  "runId" : "20261001-170221",
+  "startedAt" : "2026-10-01T17:02:21.573305100+09:00",
+  "durationMillis" : 65714,
+  "mode" : "FULL",
+  "git" : {
+    "commit" : "7a728dd",
+    "dirty" : true
+  },
+  "dataset" : {
+    "source" : "src/evaluation/resources/hsu-rag-answer-presentation.yaml",
+    "version" : 2,
+    "sha256" : "fc31a0868ef0d73ca90416b1fefbe21d103cf997d9675f1260aca99b35375327",
+    "caseCount" : 6
+  },
+  "configuration" : {
+    "chatModel" : "gpt-5-mini",
+    "embeddingModel" : "text-embedding-3-small",
+    "embeddingDimensions" : 1536,
+    "topK" : 5,
+    "minScore" : 0.0,
+    "chunkMaxTokens" : 500,
+    "chunkOverlapTokens" : 50,
+    "chunkingAlgorithmVersion" : "heading-paragraph-v4",
+    "tokenUsage" : "문항별 generation.metrics의 inputTokens/outputTokens (null은 공급자 미제공)"
+  },
+  "documents" : [ {
+    "id" : 41,
+    "title" : "휴학 안내",
+    "documentType" : "ACADEMIC_GUIDE",
+    "status" : "READY",
+    "pageCount" : 3,
+    "chunkCount" : 10,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 42,
+    "title" : "복학 안내",
+    "documentType" : "ACADEMIC_GUIDE",
+    "status" : "READY",
+    "pageCount" : 2,
+    "chunkCount" : 5,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 43,
+    "title" : "수강신청 안내",
+    "documentType" : "ACADEMIC_GUIDE",
+    "status" : "READY",
+    "pageCount" : 2,
+    "chunkCount" : 5,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 44,
+    "title" : "시험 및 성적 안내",
+    "documentType" : "ACADEMIC_GUIDE",
+    "status" : "READY",
+    "pageCount" : 3,
+    "chunkCount" : 5,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 45,
+    "title" : "장학제도 안내",
+    "documentType" : "SCHOLARSHIP_GUIDE",
+    "status" : "READY",
+    "pageCount" : 4,
+    "chunkCount" : 16,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 46,
+    "title" : "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)",
+    "documentType" : "GRADUATION_REQUIREMENTS",
+    "status" : "READY",
+    "pageCount" : 4,
+    "chunkCount" : 16,
+    "academicYear" : null,
+    "admissionYearFrom" : 2019,
+    "admissionYearTo" : 2022
+  }, {
+    "id" : 47,
+    "title" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+    "documentType" : "GRADUATION_REQUIREMENTS",
+    "status" : "READY",
+    "pageCount" : 3,
+    "chunkCount" : 14,
+    "academicYear" : null,
+    "admissionYearFrom" : 2023,
+    "admissionYearTo" : 2025
+  }, {
+    "id" : 48,
+    "title" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+    "documentType" : "STUDENT_LIFE_GUIDE",
+    "status" : "READY",
+    "pageCount" : 112,
+    "chunkCount" : 315,
+    "academicYear" : 2026,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 49,
+    "title" : "2026학년도 한신대학교 정시 신입생 모집요강",
+    "documentType" : "ADMISSION_GUIDE",
+    "status" : "READY",
+    "pageCount" : 29,
+    "chunkCount" : 124,
+    "academicYear" : 2026,
+    "admissionYearFrom" : 2026,
+    "admissionYearTo" : 2026
+  }, {
+    "id" : 50,
+    "title" : "교내 전화번호",
+    "documentType" : "PHONE_DIRECTORY",
+    "status" : "READY",
+    "pageCount" : 17,
+    "chunkCount" : 216,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  } ],
+  "metrics" : {
+    "retrieval" : {
+      "evaluatedCases" : 6,
+      "hitAt1" : 1.0,
+      "hitAtK" : 1.0,
+      "mrr" : 1.0,
+      "recallAtK" : 1.0,
+      "retrievedChunks" : 28,
+      "unreadableChunks" : 0,
+      "unreadableChunkRate" : 0.0,
+      "missedCaseIds" : [ ]
+    },
+    "retrievalExcludingKnownGaps" : {
+      "evaluatedCases" : 6,
+      "hitAt1" : 1.0,
+      "hitAtK" : 1.0,
+      "mrr" : 1.0,
+      "recallAtK" : 1.0,
+      "retrievedChunks" : 28,
+      "unreadableChunks" : 0,
+      "unreadableChunkRate" : 0.0,
+      "missedCaseIds" : [ ]
+    },
+    "filter" : {
+      "evaluatedCases" : 6,
+      "correctCases" : 6,
+      "accuracy" : 1.0,
+      "failedCaseIds" : [ ]
+    },
+    "decisions" : {
+      "clarificationSuccessRate" : null,
+      "filterConflictSuccessRate" : null,
+      "unexpectedClarificationCaseIds" : [ ]
+    },
+    "generation" : {
+      "evaluatedCases" : 6,
+      "statusAccuracy" : 1.0,
+      "statusFailedCaseIds" : [ ],
+      "keywordAccuracy" : 1.0,
+      "keywordFailedCaseIds" : [ ],
+      "returnedSources" : 6,
+      "invalidSources" : 0,
+      "citationValidity" : 1.0,
+      "sourcePrecision" : 1.0,
+      "refusalSuccessRate" : null,
+      "falseRefusalRate" : 0.0,
+      "forbiddenPhraseCaseIds" : [ ],
+      "errorCaseIds" : [ ]
+    },
+    "scores" : {
+      "firstRelevantScores" : {
+        "count" : 6,
+        "min" : 0.43089805039577267,
+        "median" : 0.4847960390130493,
+        "max" : 0.5641595928455471
+      },
+      "noAnswerTopScores" : {
+        "count" : 0,
+        "min" : null,
+        "median" : null,
+        "max" : null
+      }
+    },
+    "latency" : {
+      "embeddingP50Millis" : 190,
+      "embeddingP95Millis" : 1963,
+      "searchP50Millis" : 14,
+      "searchP95Millis" : 53,
+      "chatP50Millis" : 5645,
+      "chatP95Millis" : 14455,
+      "chatMaxMillis" : 14455
+    }
+  },
+  "qualityGates" : [ {
+    "name" : "Recall@K",
+    "target" : ">= 0.85",
+    "actual" : "1.000",
+    "passed" : true
+  }, {
+    "name" : "존재하지 않는 문서·페이지 출처",
+    "target" : "0건",
+    "actual" : "0건",
+    "passed" : true
+  }, {
+    "name" : "인용 유효성",
+    "target" : "100%",
+    "actual" : "1.000",
+    "passed" : true
+  }, {
+    "name" : "근거 없음 질문 거부 성공률",
+    "target" : ">= 0.90",
+    "actual" : "-",
+    "passed" : null
+  }, {
+    "name" : "모델·chunking·Top-K·filter 설정 기록",
+    "target" : "기록됨",
+    "actual" : "기록됨",
+    "passed" : true
+  } ],
+  "cases" : [ {
+    "id" : "presentation-track-credit-composition",
+    "category" : "FILTER",
+    "question" : "2024학번 AI·SW계열 졸업학점 구성 알려줘",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "AI·SW학", "AI시스템반도체학", "24", "48", "130" ],
+    "criteria" : {
+      "department" : "AI·SW계열",
+      "admissionYear" : 2024,
+      "academicYear" : null,
+      "documentTypes" : [ "GRADUATION_REQUIREMENTS" ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7075,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.5320373357722259,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7074,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.4480714799616211,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7072,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.4440970479226001,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7076,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.43000650890649594,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7073,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.41574550696164514,
+        "relevant" : true,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 1963,
+      "searchMillis" : 53,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "AI·SW계열(2024학번 기준) 졸업학점 구성은 아래와 같습니다.\n\nAI·SW학 (세부전공 공통 행: 소프트웨어·인공지능·데이터사이언스·XR콘텐츠·지능형IoT·휴먼머신인터랙션):\n- 단일전공 계열공통학점: 36학점\n- 단일전공 전공학점: 24학점\n- 단일전공 합계: 60학점\n- 다전공 제1전공 계열공통학점: 15학점\n- 다전공 제1전공 전공학점: 24학점\n- 다전공 제2전공 전공학점: 36학점\n- 졸업학점: 130학점\n\nAI시스템반도체학 (별도 행):\n- 단일전공 계열공통학점: 12학점\n- 단일전공 전공학점: 48학점\n- 단일전공 합계: 60학점\n- 다전공 제1전공 계열공통학점: 6학점\n- 다전공 제1전공 전공학점: 33학점\n- 다전공 제2전공 전공학점: 36학점\n- 졸업학점: 130학점",
+      "sources" : [ {
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "sourceUrl" : "https://www.hs.ac.kr/sites/kor/files/graduateCredit%28%EC%A1%B8%EC%97%85%ED%95%99%EC%A0%902023~2025%ED%95%99%EB%B2%88%29.pdf",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 11417,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 215,
+        "searchMillis" : 13,
+        "generationMillis" : 11160,
+        "inputTokens" : 4439,
+        "outputTokens" : 1240
+      }
+    }
+  }, {
+    "id" : "presentation-track-general-requirements",
+    "category" : "VERSION_CONFLICT",
+    "question" : "2024학번 AI·SW계열 졸업요건을 알려줘.",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "AI·SW학", "AI시스템반도체학", "24", "48", "130" ],
+    "criteria" : {
+      "department" : "AI·SW계열",
+      "admissionYear" : 2024,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7075,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.49620679024808834,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7074,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.41595545839022896,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7076,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.37920152118418526,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7073,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.3702671432380802,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7018,
+        "document" : "휴학 안내",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.3603941337191583,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 190,
+      "searchMillis" : 53,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "2024학번 AI·SW계열의 졸업요건(제공 문서의 학점 기준만 안내, 2024학번부터 적용)은 다음과 같습니다.\n\n1) AI·SW학 (세부전공 공통 행: 소프트웨어·인공지능·데이터사이언스·XR콘텐츠·지능형IoT·휴먼머신인터랙션)\n- 단일전공 계열공통학점: 36학점\n- 단일전공 전공학점: 24학점\n- 단일전공 합계: 60학점\n- 다전공(제1전공) 계열공통학점: 15학점\n- 다전공(제1전공) 전공학점: 24학점\n- 다전공(제2전공) 전공학점: 36학점\n- 졸업학점(총): 130학점\n\n2) AI시스템반도체학 (별도 행)\n- 단일전공 계열공통학점: 12학점\n- 단일전공 전공학점: 48학점\n- 단일전공 합계: 60학점\n- 다전공(제1전공) 계열공통학점: 6학점\n- 다전공(제1전공) 전공학점: 33학점\n- 다전공(제2전공) 전공학점: 36학점\n- 졸업학점(총): 130학점\n\n위 내용은 제출하신 문서의 ‘계열·전공별 최소 전공 이수학점 현황(2024학번부터 적용)’ 표에 기재된 학점 기준만을 근거로 안내한 것입니다. 논문, 영어, 비교과 인증 등 그 밖의 졸업요건은 본 자료에 명시되어 있지 않아 확인되지 않았습니다.",
+      "sources" : [ {
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "sourceUrl" : "https://www.hs.ac.kr/sites/kor/files/graduateCredit%28%EC%A1%B8%EC%97%85%ED%95%99%EC%A0%902023~2025%ED%95%99%EB%B2%88%29.pdf",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 14455,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 426,
+        "searchMillis" : 28,
+        "generationMillis" : 13997,
+        "inputTokens" : 4118,
+        "outputTokens" : 1869
+      }
+    }
+  }, {
+    "id" : "presentation-specific-semiconductor",
+    "category" : "FILTER",
+    "question" : "24학번 AI시스템반도체학의 단일전공 전공학점은 몇 학점이야?",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ ],
+    "criteria" : {
+      "department" : "AI시스템반도체학",
+      "admissionYear" : 2024,
+      "academicYear" : null,
+      "documentTypes" : [ "GRADUATION_REQUIREMENTS" ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7075,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.45822091796797226,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7072,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.4508010654169181,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7073,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.39888153958909456,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7076,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.3969940334772337,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7074,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.36484204097325346,
+        "relevant" : true,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 197,
+      "searchMillis" : 19,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "AI시스템반도체학(2024학번 기준)의 단일전공 전공학점은 48학점입니다.",
+      "sources" : [ {
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "sourceUrl" : "https://www.hs.ac.kr/sites/kor/files/graduateCredit%28%EC%A1%B8%EC%97%85%ED%95%99%EC%A0%902023~2025%ED%95%99%EB%B2%88%29.pdf",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 4627,
+      "error" : null,
+      "factChecks" : [ {
+        "label" : "반도체 전공학점 48",
+        "passed" : true
+      } ],
+      "metrics" : {
+        "embeddingMillis" : 188,
+        "searchMillis" : 16,
+        "generationMillis" : 4419,
+        "inputTokens" : 4450,
+        "outputTokens" : 507
+      }
+    }
+  }, {
+    "id" : "presentation-specific-data-science",
+    "category" : "ABBREVIATION",
+    "question" : "24학번 데이터사이언스의 단일전공 전공학점은 몇 학점이야?",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ ],
+    "criteria" : {
+      "department" : "AI·SW계열",
+      "admissionYear" : 2024,
+      "academicYear" : null,
+      "documentTypes" : [ "GRADUATION_REQUIREMENTS" ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7072,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.5641595928455471,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7075,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.4996494401241618,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7073,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.4805723028005211,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7076,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.4731013979421006,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7074,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.44217266657259546,
+        "relevant" : true,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 138,
+      "searchMillis" : 14,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "AI·SW계열 데이터사이언스 2024학번 기준으로 단일전공 전공학점은 24학점입니다.",
+      "sources" : [ {
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "sourceUrl" : "https://www.hs.ac.kr/sites/kor/files/graduateCredit%28%EC%A1%B8%EC%97%85%ED%95%99%EC%A0%902023~2025%ED%95%99%EB%B2%88%29.pdf",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 5645,
+      "error" : null,
+      "factChecks" : [ {
+        "label" : "데이터사이언스 전공학점 24",
+        "passed" : true
+      } ],
+      "metrics" : {
+        "embeddingMillis" : 208,
+        "searchMillis" : 8,
+        "generationMillis" : 5427,
+        "inputTokens" : 4446,
+        "outputTokens" : 651
+      }
+    }
+  }, {
+    "id" : "presentation-corrected-three-turns",
+    "category" : "CLARIFICATION",
+    "question" : "컴공 졸업학점 알려줘 → 아니 사복이요 → 23학번",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "사회복지", "2023", "130" ],
+    "criteria" : {
+      "department" : "사회복지학",
+      "admissionYear" : 2023,
+      "academicYear" : null,
+      "documentTypes" : [ "GRADUATION_REQUIREMENTS" ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7071,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 1,
+        "pageEnd" : 1,
+        "score" : 0.43089805039577267,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7069,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 1,
+        "pageEnd" : 1,
+        "score" : 0.4095351826320912,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7068,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 1,
+        "pageEnd" : 1,
+        "score" : 0.36726606110111937,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7070,
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 1,
+        "pageEnd" : 1,
+        "score" : 0.3649698881127168,
+        "relevant" : true,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 164,
+      "searchMillis" : 12,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "사회복지학 2023학번 기준으로 다음과 같습니다.\n- 단일전공 전공학점: 48학점\n- 단일전공 합계: 57학점\n- 다전공(제1전공) 계열공통학점: 6학점\n- 다전공(제1전공) 전공학점: 33학점\n- 다전공(제2전공) 전공학점: 36학점\n- 졸업학점: 130학점\n\n기타 졸업요건(논문·인증 등)은 본 자료에 명시되어 있지 않아 확인되지 않습니다.",
+      "sources" : [ {
+        "document" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart" : 1,
+        "pageEnd" : 1,
+        "sourceUrl" : "https://www.hs.ac.kr/sites/kor/files/graduateCredit%28%EC%A1%B8%EC%97%85%ED%95%99%EC%A0%902023~2025%ED%95%99%EB%B2%88%29.pdf",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 11683,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 138,
+        "searchMillis" : 8,
+        "generationMillis" : 11533,
+        "inputTokens" : 3844,
+        "outputTokens" : 1457
+      }
+    }
+  }, {
+    "id" : "presentation-explicit-conditions",
+    "category" : "FILTER",
+    "question" : "단일전공 전공학점은 얼마인가요?",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ ],
+    "criteria" : {
+      "department" : "컴퓨터공학부",
+      "admissionYear" : 2021,
+      "academicYear" : null,
+      "documentTypes" : [ "GRADUATION_REQUIREMENTS" ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7060,
+        "document" : "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.47338528777801026,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7061,
+        "document" : "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.451631704415125,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7062,
+        "document" : "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.4278146328759391,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7063,
+        "document" : "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.41586175809811476,
+        "relevant" : true,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 205,
+      "searchMillis" : 14,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "컴퓨터공학부(컴퓨터공학전공) 2021학번 기준으로 단일전공 전공학점은 72학점입니다.",
+      "sources" : [ {
+        "document" : "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "sourceUrl" : "https://portal.hs.ac.kr/sites/kor/files/graduateCredit%28%EC%A1%B8%EC%97%85%ED%95%99%EC%A0%902019~2022%ED%95%99%EB%B2%88%29.pdf",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 4184,
+      "error" : null,
+      "factChecks" : [ {
+        "label" : "컴퓨터공학부 단일전공 72",
+        "passed" : true
+      } ],
+      "metrics" : {
+        "embeddingMillis" : 190,
+        "searchMillis" : 32,
+        "generationMillis" : 3961,
+        "inputTokens" : 3208,
+        "outputTokens" : 449
+      }
+    }
+  } ]
+}

@@ -1,0 +1,168 @@
+[
+  {
+    "question": "국가장학금 담당 부서 전화번호 알려줘",
+    "answer": "학생지원처 학생복지팀 국가장학금 담당 전화번호는 031-379-0042이고, 실번호는 6204-2입니다.",
+    "status": "ANSWERED",
+    "sources": [
+      {
+        "document": "교내 전화번호",
+        "pageStart": 6,
+        "pageEnd": 6,
+        "sourceUrl": "https://www.hs.ac.kr/kor/4986/subview.do?utm_source=chatgpt.com"
+      }
+    ],
+    "retrieval": {
+      "topK": 5,
+      "returnedChunkCount": 5
+    },
+    "clarification": null
+  },
+  {
+    "question": "교내 보건실 전화번호가 뭐야?",
+    "answer": "학생지원처 학생복지팀_보건실 담당 전화번호는 031-379-0775이고, 실번호는 17106입니다.",
+    "status": "ANSWERED",
+    "sources": [
+      {
+        "document": "교내 전화번호",
+        "pageStart": 6,
+        "pageEnd": 6,
+        "sourceUrl": "https://www.hs.ac.kr/kor/4986/subview.do?utm_source=chatgpt.com"
+      }
+    ],
+    "retrieval": {
+      "topK": 5,
+      "returnedChunkCount": 5
+    },
+    "clarification": null
+  },
+  {
+    "question": "사회복지학과 수업 담당 전화번호 알려줘",
+    "answer": "소속: 교무혁신처\n업무명: 수업담당: 사복, 재활, 특체, AI시니어(융), 휴먼서비스계열,재활학과(대)\n전화번호: 031-379-0510\n실번호: 6204",
+    "status": "ANSWERED",
+    "sources": [
+      {
+        "document": "교내 전화번호",
+        "pageStart": 5,
+        "pageEnd": 5,
+        "sourceUrl": "https://www.hs.ac.kr/kor/4986/subview.do?utm_source=chatgpt.com"
+      }
+    ],
+    "retrieval": {
+      "topK": 5,
+      "returnedChunkCount": 5
+    },
+    "clarification": null
+  },
+  {
+    "question": "교무팀 학적 담당 전화번호 알려줘",
+    "answer": "교무혁신처 교무팀 학적담당 전화번호는 031-379-0022이고, 실번호는 6204-1입니다.",
+    "status": "ANSWERED",
+    "sources": [
+      {
+        "document": "교내 전화번호",
+        "pageStart": 3,
+        "pageEnd": 3,
+        "sourceUrl": "https://www.hs.ac.kr/kor/4986/subview.do?utm_source=chatgpt.com"
+      }
+    ],
+    "retrieval": {
+      "topK": 5,
+      "returnedChunkCount": 5
+    },
+    "clarification": null
+  },
+  {
+    "question": "인권센터 전화번호 알려줘",
+    "answer": "소속: 인권센터\n업무명: 인권센터_담당\n전화번호: 031-379-0807, 031-379-0825\n실번호: 6125",
+    "status": "ANSWERED",
+    "sources": [
+      {
+        "document": "교내 전화번호",
+        "pageStart": 2,
+        "pageEnd": 2,
+        "sourceUrl": "https://www.hs.ac.kr/kor/4986/subview.do?utm_source=chatgpt.com"
+      }
+    ],
+    "retrieval": {
+      "topK": 5,
+      "returnedChunkCount": 5
+    },
+    "clarification": null
+  },
+  {
+    "question": "보건실 실번호 알려줘",
+    "answer": "학생지원처 학생복지팀의 보건실 담당 전화번호는 031-379-0775이고, 실번호는 17106입니다.",
+    "status": "ANSWERED",
+    "sources": [
+      {
+        "document": "교내 전화번호",
+        "pageStart": 6,
+        "pageEnd": 6,
+        "sourceUrl": "https://www.hs.ac.kr/kor/4986/subview.do?utm_source=chatgpt.com"
+      }
+    ],
+    "retrieval": {
+      "topK": 5,
+      "returnedChunkCount": 5
+    },
+    "clarification": null
+  },
+  {
+    "question": "교내 수영장 전화번호 알려줘",
+    "answer": "등록된 한신대학교 문서에서 확인할 수 없습니다.",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "sources": [],
+    "retrieval": {
+      "topK": 5,
+      "returnedChunkCount": 5
+    },
+    "clarification": null
+  },
+  {
+    "question": "한신대 치과 진료실 연락처 알려줘",
+    "answer": "등록된 한신대학교 문서에서 확인할 수 없습니다.",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "sources": [],
+    "retrieval": {
+      "topK": 5,
+      "returnedChunkCount": 5
+    },
+    "clarification": null
+  },
+  {
+    "question": "국가장학금 담당 부서가 어디야?",
+    "answer": "국가장학금 담당 부서는 학생지원처 학생복지팀입니다. 학생지원처 학생복지팀 국가장학금 담당 전화번호는 031-379-0042이고, 실번호는 6204-2입니다.",
+    "status": "ANSWERED",
+    "sources": [
+      {
+        "document": "교내 전화번호",
+        "pageStart": 6,
+        "pageEnd": 6,
+        "sourceUrl": "https://www.hs.ac.kr/kor/4986/subview.do?utm_source=chatgpt.com"
+      }
+    ],
+    "retrieval": {
+      "topK": 5,
+      "returnedChunkCount": 5
+    },
+    "clarification": null
+  },
+  {
+    "question": "23학번 사복 졸업요건 알려줘",
+    "answer": "사회복지학 2023학번 기준(문서: 계열·전공별 최소 전공 이수학점 현황)에 따르면 다음과 같습니다.\n\n- 단일전공 전공학점: 48\n- 단일전공 합계: 57\n- 다전공(제1전공) 계열공통학점: 6\n- 다전공(제1전공) 전공학점: 33\n- 다전공(제2전공) 전공학점: 36\n- 졸업학점: 130",
+    "status": "ANSWERED",
+    "sources": [
+      {
+        "document": "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+        "pageStart": 1,
+        "pageEnd": 1,
+        "sourceUrl": "https://www.hs.ac.kr/sites/kor/files/graduateCredit%28%EC%A1%B8%EC%97%85%ED%95%99%EC%A0%902023~2025%ED%95%99%EB%B2%88%29.pdf"
+      }
+    ],
+    "retrieval": {
+      "topK": 5,
+      "returnedChunkCount": 5
+    },
+    "clarification": null
+  }
+]

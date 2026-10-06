@@ -1,0 +1,93 @@
+[
+  {
+    "id": 41,
+    "title": "휴학 안내",
+    "status": "READY",
+    "pageCount": 3,
+    "chunkCount": 9
+  },
+  {
+    "id": 42,
+    "title": "복학 안내",
+    "status": "READY",
+    "pageCount": 2,
+    "chunkCount": 5
+  },
+  {
+    "id": 43,
+    "title": "수강신청 안내",
+    "status": "READY",
+    "pageCount": 2,
+    "chunkCount": 5
+  },
+  {
+    "id": 44,
+    "title": "시험 및 성적 안내",
+    "status": "READY",
+    "pageCount": 3,
+    "chunkCount": 5
+  },
+  {
+    "id": 45,
+    "title": "장학제도 안내",
+    "status": "READY",
+    "pageCount": 4,
+    "chunkCount": 15
+  },
+  {
+    "id": 46,
+    "title": "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)",
+    "status": "READY",
+    "pageCount": 4,
+    "chunkCount": 16
+  },
+  {
+    "id": 47,
+    "title": "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+    "status": "READY",
+    "pageCount": 3,
+    "chunkCount": 14
+  },
+  {
+    "id": 48,
+    "title": "2026 한신대학교 신·편입생 대학생활 가이드북",
+    "status": "READY",
+    "pageCount": 112,
+    "chunkCount": 304
+  },
+  {
+    "id": 49,
+    "title": "2026학년도 한신대학교 정시 신입생 모집요강",
+    "status": "READY",
+    "pageCount": 29,
+    "chunkCount": 113
+  },
+  {
+    "id": 50,
+    "title": "교내 전화번호",
+    "status": "READY",
+    "pageCount": 17,
+    "chunkCount": 216
+  },
+  {
+    "id": 51,
+    "title": "출결",
+    "status": "READY",
+    "pageCount": 2,
+    "chunkCount": 2
+  },
+  {
+    "id": 52,
+    "title": "2026년 학사일정",
+    "status": "READY",
+    "pageCount": 5,
+    "chunkCount": 57
+  },
+  {
+    "id": 56,
+    "title": "2027년 학사일",
+    "status": "READY",
+    "pageCount": 2,
+    "chunkCount": 11
+  }
+]

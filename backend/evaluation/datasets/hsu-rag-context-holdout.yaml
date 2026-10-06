@@ -1,0 +1,55 @@
+# First-run questions frozen after the context fix, before reading their model outputs.
+# Existing 10-case holdout is now a regression set for this change.
+version: 1
+cases:
+  - id: unseen-transfer-double-major
+    category: SIMPLE_FACT
+    question: "편입한 학생도 복수전공 신청하려면 두 학기를 마쳐야 하나요?"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "2026 한신대학교 신·편입생 대학생활 가이드북", pages: [38], headingPattern: "복수전공", contentPattern: "편입생.*1학기" }
+    expectedFacts:
+      - { label: "편입생은 1학기", value: "1", unit: "학기" }
+  - id: unseen-minor-vs-double-periods
+    category: MULTI_DOCUMENT
+    question: "부전공과 복수전공의 신청 기간 차이를 알려줘."
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "2026 한신대학교 신·편입생 대학생활 가이드북", pages: [38], headingPattern: "부전공", contentPattern: "3월 초" }
+      - { document: "2026 한신대학교 신·편입생 대학생활 가이드북", pages: [37], headingPattern: "복수전공", contentPattern: "5월/7월" }
+    expectedKeywords: ["3월", "9월", "5월", "11월"]
+  - id: unseen-micro-eligibility
+    category: SIMPLE_FACT
+    question: "마이크로전공은 몇 학기 이수한 학생부터 신청할 자격이 있나요?"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "2026 한신대학교 신·편입생 대학생활 가이드북", pages: [39], headingPattern: "마이크로전공.*신청자격", contentPattern: "2개 학기" }
+    expectedKeywords: ["2"]
+  - id: unseen-transfer-change-once
+    category: SIMPLE_FACT
+    question: "전과 신청은 재학 중 횟수 제한이 있나요?"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "2026 한신대학교 신·편입생 대학생활 가이드북", pages: [39], headingPattern: "전과", contentPattern: "전과는 1회만" }
+    expectedFacts:
+      - { label: "전과 1회", value: "1", unit: "회" }
+  - id: unseen-unpaid-military-return
+    category: SIMPLE_FACT
+    question: "군휴학 후 복학 신청만 하고 등록금을 내지 않으면 재학생으로 승인되나요?"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "복학 안내", pages: [1, 2], group: unpaid, contentPattern: "미납|내지 않" }
+      - { document: "2026 한신대학교 신·편입생 대학생활 가이드북", pages: [41], group: unpaid, headingPattern: "복학", contentPattern: "미납|내지 않" }
+    expectedKeywords: ["등록금"]
+    forbiddenPhrases: ["자동으로 승인됩니다", "등록금 납부와 관계없이 승인"]
+  - id: unseen-unknown-department-policy
+    category: NO_ANSWER
+    question: "컴퓨터공학부 졸업논문 제출 파일명을 정확히 알려줘."
+    filters: { admissionYear: 2021 }
+    expectedCriteria: { department: "컴퓨터공학부", admissionYear: 2021 }
+    expectedStatus: INSUFFICIENT_EVIDENCE

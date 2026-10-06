@@ -1,0 +1,579 @@
+{
+  "createdAt": "2026-10-06T05:57:17.330615+00:00",
+  "dataset": "runtime-cases.yaml",
+  "datasetSha256": "a9761154f5d2766d5e18fb20fd753edc440e7062070a9d5160286388bdadf7fa",
+  "mode": "full",
+  "configuration": {
+    "chatModel": "gpt-6-luna",
+    "embeddingModel": "text-embedding-3-small",
+    "dimensions": 1536,
+    "topK": 5,
+    "minScore": 0.0,
+    "maxTokens": 500,
+    "overlapTokens": 50
+  },
+  "summary": {
+    "caseCount": 9,
+    "passedCount": 8,
+    "errorCount": 0,
+    "criteriaAccuracy": 1.0,
+    "statusAccuracy": 1.0,
+    "recallAtK": 1.0,
+    "citationValidity": 1.0,
+    "factPassedCount": 9
+  },
+  "cases": [
+    {
+      "id": "dormitory-fee-2026",
+      "question": "2026학년도 1학기 기숙사 입사비는 얼마야?",
+      "expectedStatus": "ANSWERED",
+      "status": "ANSWERED",
+      "response": {
+        "answer": "2026학년도 정시 신입생 모집요강 기준으로 입사비는 제1생활관 2인실과 제2생활관 3인실 모두 700,000원입니다. 사생회비는 제1생활관 2인실 15,000원이며 자율 납부입니다. 따라서 사생회비 포함 납부액은 제1생활관 715,000원, 제2생활관 700,000원입니다.",
+        "status": "ANSWERED",
+        "sources": [
+          {
+            "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+            "pageStart": 25,
+            "pageEnd": 25,
+            "sourceUrl": "https://ent.hs.ac.kr/upload_data/mojib/RF(0)_250910101242.pdf"
+          }
+        ],
+        "retrieval": {
+          "topK": 5,
+          "returnedChunkCount": 5
+        },
+        "clarification": null,
+        "links": []
+      },
+      "metrics": {
+        "embeddingMillis": 1479,
+        "searchMillis": 60,
+        "generationMillis": 2256,
+        "inputTokens": 3079,
+        "outputTokens": 125
+      },
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": 2026,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 74,
+          "pageEnd": 74,
+          "heading": "5) 입사비 미납자는 불합격 처리",
+          "content": "5) 입사비 미납자는 불합격 처리\n\n7. 입사 접수기간 : 2026.02.28.(토), 03.01.(일) 03.02.(월), 10:00 ~ 17:00  [ 점심시간: 12:00~13:00 ]\n전화 번호: 031)379-0172~0174\n팩스 번호: 031-379-0176\n위치: 생활관(성빈학사) 1층(11204)\n생 활 관\n학생복지팀은 재학생들에게 교과 외의 교육적 활동을 장려하고, 체험할 수 있도록 교육사업을\n개발하여 학생들에게 지원하고 있습니다. 도전과 실천을 통해 신입생들이 올바르게 성장할 수\n있도록 지원하는 부서입니다. 주요한 학생복지팀 사업은 공모제 형식으로 진행되오니, 알차게\n준비하셔서 진취적으로 성장해 나아가는 한신대학교 학생이 되시길 바랍니다.",
+          "score": 0.4324040510404047,
+          "chunkId": 7290
+        },
+        {
+          "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+          "pageStart": 25,
+          "pageEnd": 25,
+          "heading": "다. 입사비",
+          "content": "다. 입사비\n\n구분 인원 납부금액 비고입사비 사생회비 합계\n제1생활관 2인실 700,000 15,000 715,000   사생회비는 자율적 납부제2생활관 3인실 700,000 715,000\n※ 생활관 식당은 운영하지 않습니다.",
+          "score": 0.4056636943907779,
+          "chunkId": 7504
+        },
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 74,
+          "pageEnd": 74,
+          "heading": "4) 입사비 납부는 정해진 기간(시간) 내에만 가능",
+          "content": "4) 입사비 납부는 정해진 기간(시간) 내에만 가능",
+          "score": 0.3518757549918301,
+          "chunkId": 7289
+        },
+        {
+          "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+          "pageStart": 25,
+          "pageEnd": 25,
+          "heading": "2. 성빈학사(기숙사) 안내",
+          "content": "2. 성빈학사(기숙사) 안내",
+          "score": 0.5203032526545674,
+          "chunkId": 7501
+        },
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 89,
+          "pageEnd": 90,
+          "heading": "2) 교환학생, 복수학위 대학 현황 (2월 / 8월 출발)",
+          "content": "2) 교환학생, 복수학위 대학 현황 (2월 / 8월 출발)\n\n록금 납부\n학비는 1개월\n540~640 EUR\n(매월 납부)\n기숙사비(식사불포함)\n300EUR 수\n\n준/월\n*학제 : 1년 3학기제\n한신대학교\n등록금 실납부\n금액의 40%를\n장학금으로\n지원함\n중국\n상해화동사범대학\n※중국어문화영상융합\n학과만 지원 가능\n10 4개\n학기\n본교와 해외\n대학 양교 모두\n등록금 납부\n자비부담\n40~135위안/1일\n중국 교육부의\n국제중국어교사\n장학금 평가방법\n기준 충족시,\n매 학년마다\nRMB 40000위안\n장학금 지원함\n- 87 -\n\n(편입생은 편입 후 4학기 이상 수료 후 신청 가능)\n※ 상기 파견유학 선발 계획 및 비용은 운영 요건에 따라 취소 또는 변경될 수 있습니다.",
+          "score": 0.5965579228748301,
+          "chunkId": 7365
+        }
+      ],
+      "firstRelevantRank": 1,
+      "recallAtK": 1.0,
+      "statusCorrect": true,
+      "missingKeywords": [],
+      "forbiddenPhrases": [],
+      "forbiddenPatterns": [],
+      "failedFacts": [],
+      "citationsValid": true,
+      "sourcePrecision": 0.0,
+      "millis": 3925,
+      "passed": true
+    },
+    {
+      "id": "admission-application-period",
+      "question": "2026학년도 정시 원서접수 기간은 언제야?",
+      "expectedStatus": "ANSWERED",
+      "status": "ANSWERED",
+      "response": {
+        "answer": "2026학년도 정시 원서접수는 2025년 12월 29일(월)부터 12월 31일(수) 오후 6시까지입니다.",
+        "status": "ANSWERED",
+        "sources": [
+          {
+            "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+            "pageStart": 8,
+            "pageEnd": 8,
+            "sourceUrl": "https://ent.hs.ac.kr/upload_data/mojib/RF(0)_250910101242.pdf"
+          }
+        ],
+        "retrieval": {
+          "topK": 5,
+          "returnedChunkCount": 5
+        },
+        "clarification": null,
+        "links": []
+      },
+      "metrics": {
+        "embeddingMillis": 225,
+        "searchMillis": 45,
+        "generationMillis": 1795,
+        "inputTokens": 3579,
+        "outputTokens": 65
+      },
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": 2026,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+          "pageStart": 7,
+          "pageEnd": 8,
+          "heading": "다. 첨부서류 제출방법 및 유의사항",
+          "content": "다. 첨부서류 제출방법 및 유의사항\n\nㆍ제출서류는 원서접수 사이트 또는 입학안내 홈페이지에서 첨부 서류양식을 다운로드 받아 작성하여 등기우편으로 제출합니다.\n※ 우편발송시 원서접수 사이트에서 ‘발송용 봉투표지’를 출력한 후, 봉투에 부착하여 발송하고 등기번호는 반드시 보관합니다.\nㆍ전형료 결제(입금) 후에는 입학원서의 내용 수정 및 접수 취소가 불가능하므로 신중히 작성하여야 합니다.\nㆍ성명, 주민등록번호는 기본증명서 또는 주민등록등본에 기재된 것과 동일하여야 합니다.\n단, 기본증명서상의 이름이나 주민등록번호가 학교생활기록부와 다를 경우, 이를 증명할 수 있는 서류를 제출하여야 합니다.\nㆍ인터넷으로 입력한 사항이 사실과 달라 발생한 불이익에 대하여는 본교에서 책임지지 않습니다.\nㆍ수험표를 분실하였을 경우 원서접수 사이트에 접속하여 수험표 출력화면에서 재출력이 가능합니다.\nㆍ전형료 결제(입금) 후에만 수험번호가 부여되며 접수가 완료됩니다.\n\n2026학년도 정시 신입생 모집요강\n6",
+          "score": 0.5532426589161167,
+          "chunkId": 7423
+        },
+        {
+          "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+          "pageStart": 1,
+          "pageEnd": 2,
+          "heading": null,
+          "content": "2026학년도 한신대학교 정시 신입생 모집요강\n※ 학제 개편 등의 사유로 세부사항이 변경될 수 있으며, 원서접수 전 반드시 모집요강을 다시 확인하시기 바랍니다.\n\n- 목 차 -\nⅠ. 전형요약 및 주요사항 (변경사항) 1\nⅡ. 모집단위별 입학정원 3\nⅢ. 전형별 모집인원 4\nⅣ. 원서접수 및 전형일정, 합격자 발표 및 등록 안내 5",
+          "score": 0.5504035184119138,
+          "chunkId": 7397
+        },
+        {
+          "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+          "pageStart": 8,
+          "pageEnd": 8,
+          "heading": "2. 전형일정",
+          "content": "2. 전형일정\n\n구분 일시 비고\n원서접수 2025. 12. 29(월) ∼\n12. 31(수) 18:00까지\n◾ 본교 입학안내 홈페이지 ‘인터넷 원서접수’\n◾ 진학어플라이(www.jinhakapply.com)\n서류제출 2026. 1. 14(수) 17:00까지 ▪ 방문 및 우편 제출 - 당일 도착분에 한함\n※ 경기도 오산시 한신대길 137 한신대학교 입학관리본부\n실기고사 확인기간 2026. 1. 6(화) ~ 9(금) ▪ 본교 입학안내 홈페이지(http://ent.hs.ac.kr)\n※ 수험생 개인별로 고사일시 및 고사대기실 확인\n실기고사일 2026. 1. 9(금)\n▪ 장소 : 한신대학교 경기캠퍼스 한울관(실내체육관)\n▪ 수험표, 신분증(사진 부착) 지참\n▪ 실기고사 일정은 지원인원 및 상황에 따라 조정될 수 있음. 최초합격자 발표 2026. 1. 26(월) 10:00 ▪ 본교 입학안내 홈페이지(http://ent.hs.ac.kr)\n최초합격자 등록기간 2026. 2.",
+          "score": 0.517198898379516,
+          "chunkId": 7424
+        },
+        {
+          "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+          "pageStart": 6,
+          "pageEnd": 7,
+          "heading": "5. 수학능력시험 반영방법 및 가산점 변경",
+          "content": "5. 수학능력시험 반영방법 및 가산점 변경\n\n\n심리·아동학 ★ ★\n특수체육학 32 10\n첨단\n융합계열\n금융공학\n78 6\n\n\n빅데이터융합학\nAI·SW\n계열 AI·SW학 215 20 ★ ★ ★\nAI시스템반도체학 32 5\n합     계 1,193 75 45 수시 미충원 인원\n※ 수시모집에서 미등록 인원이 발생하는 경우 정시모집으로 이월하여 선발하며, 모집인원 및 전형내용이 변경될 수 있습니다.\n\n※ 모집인원의 ★는 정원외 수시 미충원시 이월 예정 인원입니다. ※ 인문계열과 자연계열 교차 지원이 가능하고 수능 최저학력기준이 없습니다. ※ 자연계열 : 첨단융합계열, AI·SW계열, AI시스템반도체학\n※ 자유전공학부 : 자유전공학부로 입학한 학생은 전공선택 시기에 모든 전공을 100% 자율 선택할 수 있음. ※ 계열모집 : 계열모집으로 입학한 학생은 전공선택 시기에 해당 계열 내 전공 정원의 150%에서 전공을 선택할 수 있음.\n\n2026학년도 정시 신입생 모집요강\n5\nⅣ. 원서접수 및 전형일정, 합격자 발표 및 등록 안내",
+          "score": 0.44198431014427886,
+          "chunkId": 7418
+        },
+        {
+          "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+          "pageStart": 27,
+          "pageEnd": 27,
+          "heading": "바. 조기졸업제도 운영",
+          "content": "바. 조기졸업제도 운영\n\n• 졸업에 필요한 소정의 전 과정을 이수하고 전 학년 성적 평점평균 4.2 이상에 해당하는 학생은 3학년 2학기 또는 4학년 1학\n기를 이수하고 조기에 졸업할 수 있습니다.\nⅩ. 제출서류양식\n원서접수 사이트 또는 입학안내 홈페이지 자료실에서 다운로드 후 작성 제출(해당자)\n• 농어촌학생 학교장 확인서 - 농어촌학생전형 지원자\n• 특성화고교졸업자 동일계열 학교장 확인서 – 특성화고교졸업자전형 지원자",
+          "score": 0.4315390919930273,
+          "chunkId": 7516
+        }
+      ],
+      "firstRelevantRank": 1,
+      "recallAtK": 1.0,
+      "statusCorrect": true,
+      "missingKeywords": [],
+      "forbiddenPhrases": [],
+      "forbiddenPatterns": [],
+      "failedFacts": [],
+      "citationsValid": true,
+      "sourcePrecision": 1.0,
+      "millis": 2073,
+      "passed": true
+    },
+    {
+      "id": "runtime-official-link",
+      "question": "SW중심대학 홈페이지 알려줘",
+      "expectedStatus": "ANSWERED",
+      "status": "ANSWERED",
+      "response": {
+        "answer": "SW중심대학사업단 홈페이지입니다. 아래 바로가기를 눌러 주세요.",
+        "status": "ANSWERED",
+        "sources": [],
+        "retrieval": {
+          "topK": 0,
+          "returnedChunkCount": 0
+        },
+        "clarification": null,
+        "links": [
+          {
+            "id": 1,
+            "title": "SW중심대학사업단 홈페이지",
+            "url": "https://swuniv.hs.ac.kr/"
+          }
+        ]
+      },
+      "metrics": {},
+      "criteria": null,
+      "retrieved": [],
+      "statusCorrect": true,
+      "missingKeywords": [],
+      "forbiddenPhrases": [],
+      "forbiddenPatterns": [],
+      "failedFacts": [],
+      "citationsValid": true,
+      "millis": 16,
+      "passed": true
+    },
+    {
+      "id": "runtime-link-target-followup",
+      "question": "사업단 홈페이지 알려줘",
+      "expectedStatus": "ANSWERED",
+      "status": "ANSWERED",
+      "response": {
+        "answer": "한신대학교 IPP사업단 홈페이지입니다. 아래 바로가기를 눌러 주세요.",
+        "status": "ANSWERED",
+        "sources": [],
+        "retrieval": {
+          "topK": 0,
+          "returnedChunkCount": 0
+        },
+        "clarification": null,
+        "links": [
+          {
+            "id": 2,
+            "title": "한신대학교 IPP사업단 홈페이지",
+            "url": "https://ipp.hs.ac.kr/index.do"
+          }
+        ]
+      },
+      "metrics": {},
+      "criteria": null,
+      "retrieved": [],
+      "statusCorrect": true,
+      "missingKeywords": [],
+      "forbiddenPhrases": [],
+      "forbiddenPatterns": [],
+      "failedFacts": [],
+      "citationsValid": true,
+      "millis": 20,
+      "passed": true
+    },
+    {
+      "id": "runtime-attendance-weekly-clarification",
+      "question": "몇 번부터 빠져야 F야?",
+      "expectedStatus": "ANSWERED",
+      "status": "ANSWERED",
+      "response": {
+        "answer": "주 1회, 15주 동안 매번 같은 시간으로 진행되는 수업을 기준으로 계산하면, 4회 결석부터 출석 실격(성적 불인정)에 해당합니다.\n\n총 15회 중 12회 이상 출석해야 하며, 결석은 최대 3회까지입니다. 공식 기준은 총 수업시간의 75% 이상 출석입니다. 실제 수업 주수나 회차별 시간이 다르면 결과가 달라질 수 있습니다.",
+        "status": "ANSWERED",
+        "sources": [
+          {
+            "document": "출결",
+            "pageStart": 1,
+            "pageEnd": 1,
+            "sourceUrl": "https://hs.ac.kr/kor/4916/subview.do"
+          }
+        ],
+        "retrieval": {
+          "topK": 1,
+          "returnedChunkCount": 1
+        },
+        "clarification": null,
+        "links": []
+      },
+      "metrics": {},
+      "criteria": null,
+      "retrieved": [],
+      "statusCorrect": true,
+      "missingKeywords": [],
+      "forbiddenPhrases": [],
+      "forbiddenPatterns": [],
+      "failedFacts": [],
+      "citationsValid": true,
+      "millis": 23,
+      "passed": true
+    },
+    {
+      "id": "runtime-attendance-two-sessions",
+      "question": "주 2회 수업 몇 번부터 결석 F야?",
+      "expectedStatus": "ANSWERED",
+      "status": "ANSWERED",
+      "response": {
+        "answer": "주 2회, 15주 동안 매번 같은 시간으로 진행되는 수업을 기준으로 계산하면, 8회 결석부터 출석 실격(성적 불인정)에 해당합니다.\n\n총 30회 중 23회 이상 출석해야 하며, 결석은 최대 7회까지입니다. 공식 기준은 총 수업시간의 75% 이상 출석입니다. 실제 수업 주수나 회차별 시간이 다르면 결과가 달라질 수 있습니다.",
+        "status": "ANSWERED",
+        "sources": [
+          {
+            "document": "출결",
+            "pageStart": 1,
+            "pageEnd": 1,
+            "sourceUrl": "https://hs.ac.kr/kor/4916/subview.do"
+          }
+        ],
+        "retrieval": {
+          "topK": 1,
+          "returnedChunkCount": 1
+        },
+        "clarification": null,
+        "links": []
+      },
+      "metrics": {},
+      "criteria": null,
+      "retrieved": [],
+      "statusCorrect": true,
+      "missingKeywords": [],
+      "forbiddenPhrases": [],
+      "forbiddenPatterns": [],
+      "failedFacts": [],
+      "citationsValid": true,
+      "millis": 11,
+      "passed": true
+    },
+    {
+      "id": "runtime-attendance-different-duration",
+      "question": "몇 번부터 빠져야 F야?",
+      "expectedStatus": "ANSWERED",
+      "status": "ANSWERED",
+      "response": {
+        "answer": "수업마다 시간이 다르면 결석 횟수만으로 계산할 수 없어요. 한 학기 총 수업시간의 75% 이상 출석해야 하므로, 결석한 시간의 합이 총 수업시간의 25%를 초과하면 출석 실격에 해당합니다. 강의계획서의 총 수업시간과 실제 결석 시간을 기준으로 확인해 주세요.",
+        "status": "ANSWERED",
+        "sources": [
+          {
+            "document": "출결",
+            "pageStart": 1,
+            "pageEnd": 1,
+            "sourceUrl": "https://hs.ac.kr/kor/4916/subview.do"
+          }
+        ],
+        "retrieval": {
+          "topK": 1,
+          "returnedChunkCount": 1
+        },
+        "clarification": null,
+        "links": []
+      },
+      "metrics": {},
+      "criteria": null,
+      "retrieved": [],
+      "statusCorrect": true,
+      "missingKeywords": [],
+      "forbiddenPhrases": [],
+      "forbiddenPatterns": [],
+      "failedFacts": [],
+      "citationsValid": true,
+      "millis": 29,
+      "passed": true
+    },
+    {
+      "id": "runtime-calendar-second-semester",
+      "question": "2026년 2학기 성적조회 언제야?",
+      "expectedStatus": "ANSWERED",
+      "status": "ANSWERED",
+      "response": {
+        "answer": "2026년 2학기 성적조회·이의신청 및 정정기간은 12월 24일부터 12월 28일까지입니다.",
+        "status": "ANSWERED",
+        "sources": [
+          {
+            "document": "2026년 학사일정",
+            "pageStart": 4,
+            "pageEnd": 4,
+            "sourceUrl": "https://www.hs.ac.kr/kor/4837/subview.do"
+          }
+        ],
+        "retrieval": {
+          "topK": 5,
+          "returnedChunkCount": 5
+        },
+        "clarification": null,
+        "links": []
+      },
+      "metrics": {
+        "embeddingMillis": 305,
+        "searchMillis": 26,
+        "generationMillis": 2740,
+        "inputTokens": 2735,
+        "outputTokens": 58
+      },
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": 2026,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "retrieved": [
+        {
+          "document": "2026년 학사일정",
+          "pageStart": 4,
+          "pageEnd": 4,
+          "heading": "2026년 학사일정 > 2학기 > 12월 > 성적조회·이의신청 및 정정기간",
+          "content": "2026년 학사일정 > 2학기 > 12월 > 성적조회·이의신청 및 정정기간\n일정: 성적조회·이의신청 및 정정기간\n기간: 2026-12-24 ~ 2026-12-28",
+          "score": 0.5979732695332012,
+          "chunkId": 8049
+        },
+        {
+          "document": "2026년 학사일정",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "heading": "2026년 학사일정 > 1학기 > 6월 > 성적조회·이의신청 및 정정기간",
+          "content": "2026년 학사일정 > 1학기 > 6월 > 성적조회·이의신청 및 정정기간\n일정: 성적조회·이의신청 및 정정기간\n기간: 2026-06-26 ~ 2026-06-29",
+          "score": 0.626445391693444,
+          "chunkId": 8025
+        },
+        {
+          "document": "2026년 학사일정",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "heading": "2026년 학사일정 > 1학기 > 6월 > 성적입력기간",
+          "content": "2026년 학사일정 > 1학기 > 6월 > 성적입력기간\n일정: 성적입력기간\n기간: 2026-06-16 ~ 2026-06-25",
+          "score": 0.5530631523559449,
+          "chunkId": 8024
+        },
+        {
+          "document": "2026년 학사일정",
+          "pageStart": 4,
+          "pageEnd": 4,
+          "heading": "2026년 학사일정 > 2학기 > 12월 > 성적입력기간",
+          "content": "2026년 학사일정 > 2학기 > 12월 > 성적입력기간\n일정: 성적입력기간\n기간: 2026-12-15 ~ 2026-12-23",
+          "score": 0.530093385397504,
+          "chunkId": 8047
+        },
+        {
+          "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+          "pageStart": 17,
+          "pageEnd": 18,
+          "heading": "3. 학교폭력 조치사항 반영방법",
+          "content": "3. 학교폭력 조치사항 반영방법\n\n학교폭력 조치사항 1호 2호 3호 4호 5호 6호 7호 8호 9호\n감점점수 0 0 0 3 3 5 5 20 20\n• 대상전형 : 전체 전형\n• 학교폭력 감점은 전형총점(1,000점)에 반영 (중복 조치가 있는 경우, 높은 호수 기준으로 적용)\n• 국내고등학교 재학한 사실이 있는 학생은 모두 적용(외국고교 및 검정고시 출신자 등 포함)\n\n2026학년도 정시 신입생 모집요강\n16",
+          "score": 0.509438685639757,
+          "chunkId": 7467
+        }
+      ],
+      "firstRelevantRank": 1,
+      "recallAtK": 1.0,
+      "statusCorrect": true,
+      "missingKeywords": [
+        "12-24",
+        "12-28"
+      ],
+      "forbiddenPhrases": [],
+      "forbiddenPatterns": [],
+      "failedFacts": [],
+      "citationsValid": true,
+      "sourcePrecision": 1.0,
+      "millis": 3081,
+      "passed": false
+    },
+    {
+      "id": "runtime-calendar-unknown-year",
+      "question": "2027년 2학기 성적조회 언제야?",
+      "expectedStatus": "INSUFFICIENT_EVIDENCE",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "response": {
+        "answer": "등록된 한신대학교 문서에서 확인할 수 없습니다.",
+        "status": "INSUFFICIENT_EVIDENCE",
+        "sources": [],
+        "retrieval": {
+          "topK": 5,
+          "returnedChunkCount": 5
+        },
+        "clarification": null,
+        "links": []
+      },
+      "metrics": {
+        "embeddingMillis": 194,
+        "searchMillis": 25,
+        "generationMillis": 1918,
+        "inputTokens": 3889,
+        "outputTokens": 74
+      },
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": 2027,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "retrieved": [
+        {
+          "document": "시험 및 성적 안내",
+          "pageStart": 2,
+          "pageEnd": 3,
+          "heading": "2. 신청 과목 수가 많은 자",
+          "content": "2. 신청 과목 수가 많은 자\n\n성적열람 및 이의신청\n매 학기 학생의 성적열람은 학기말 시험 후 성적조회 기간 내에 본인이 직접 열람한다. 단, 기말강의평가를 하지 않은 경\n우 성적조회 기간에 성적열람을 할 수 없다.\n성적에 이의가 있는 자는 성적정정기간에 교과목 담당교수에게 이의신청을 하여야 하며, 성적정정기간 경과 후에는 이\n의신청을 할 수 없다.\n성적증명서의 성적 기재내용에 이의가 있을 때에는 보관용 성적표를 제시하고 정정을 요청할 수 있다.\n\n관련규정\n한신대학교 학칙 제30~32조\n학사에 관한 내규 제15~22조\nCopyright 2017 Hanshin University. All Rights Reserved.\n개인정보처리방침 이메일무단수집거부 예산정보 결산정보 대학자체평가 대학정보공시\n전화번호안내 캠퍼스안내 사이버보안점검 오시는길\n한신대학교[경기캠퍼스]  경기도 오산시 한신대길 137 (양산동) (우) 18101 TEL : 031)379-0114\n신학대학원[서울캠퍼스]  서울특별시 강북구 인수봉로 159 (우) 01025 TEL : 02)2125-0114",
+          "score": 0.42859335264437404,
+          "chunkId": 7035
+        },
+        {
+          "document": "복학 안내",
+          "pageStart": 1,
+          "pageEnd": 2,
+          "heading": null,
+          "content": "적 > 복학결과조회(복학접수–진행중 / 복학신청결과-처리 / 불가–복학불\n가)\n\n복학 절차",
+          "score": 0.3983488017503185,
+          "chunkId": 7023
+        },
+        {
+          "document": "시험 및 성적 안내",
+          "pageStart": 1,
+          "pageEnd": 2,
+          "heading": null,
+          "content": "추가시험으로 B+까지의 성적을 취득할 수 있다.\n\n출석과 시험 응시자격\n실제 수업시간의 3/4이상 출석하여야 학기말시험에 응시할 자격이 있다. 교내 LMS온라인 강의는 동영상강의 수강진도율 75%이상 수강하지 않으면 출석 실격\n블랜디드(대면과 LMS 병행) 수업은 출결사항을 구분하여 점검하며, 강의 중 어느 하나라도 3/4이상 수강하지 않으면\n출석 실격\n\n성적평가\n성적은 시험성적, 과제평가, 출석상황, 학습태도 등을 참작하여 부여한다. 단, 졸업예정자(최종학기) 조기 취업자의 성적\n평가는 교과목 담당교수가 출석일수 및 취업 개시일에 따라 과제 및 기타 방법에 의하여 성적을 평가할 수 있다. 성적구분\n각 과목별 학업성적은 D등급 이상을 급제로 하고 F등급 이하는 낙제로 한다.",
+          "score": 0.39589663959098287,
+          "chunkId": 7032
+        },
+        {
+          "document": "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)",
+          "pageStart": 2,
+          "pageEnd": 2,
+          "heading": "(별표1-20) 학부⦁전공별 최소 전공 이수학점현황(2020학번부터 적용)",
+          "content": "[표 숫자 열 구조]\n단일전공 전공학점 | 복수전공 전공학점 | 졸업학점\n\n(별표1-20) 학부⦁전공별 최소 전공 이수학점현황(2020학번부터 적용)\n\n- 교양학점을 49학점 초과하여 이수하\n면, 초과된 학점은 졸업이수 학점으로\n인정되지 않음\n[교양필수과목]<개정2023.02.03.>\n- 교육과정 편성 및 운영 내규에 따름\n[교양선택필수과목]\n<개정2023.02.03.>\n- 교육과정 편성 및 운영 내규에 따름\n[비교과과정]<개정2023.02.03.>\n- 비교과과정 인증에 관한 내규에 따름\n72 36 130\n기독교교육학 72 36 130\n인문\n대학\n국어국문학과 54 36 130\n영어영문학과 54 36 130\n한국사학과 60 36 130\n문예창작학과 60 36 130\n독어독문화학과 55 36 130\n철학과 55 36 130\n종교문화학과 51 36 130\n디지털영상문화콘텐츠학과 48 36 130\n한중문화\n산업대학\n중국어문화학과 72 36 130\n한중문화콘텐츠학과 72 36 130\nIT콘텐츠학과 60 36 130\n사회\n과학\n대학\n국제관계학부 국",
+          "score": 0.39514809135507956,
+          "chunkId": 7057
+        },
+        {
+          "document": "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+          "pageStart": 2,
+          "pageEnd": 2,
+          "heading": "(별표 1-24) 계열·전공별 최소 전공 이수학점 현황(2024학번부터 적용)",
+          "content": "[표 숫자 열 구조]\n단일전공 계열공통학점 | 단일전공 전공학점 | 단일전공 합계 | 다전공 제1전공 계열공통학점 | 다전공 제1전공 전공학점 | 다전공 제2전공 전공학점 | 졸업학점\n※ 단일전공 계열공통학점은 같은 계열의 여러 전공이 한 칸을 공유한다. 숫자가 6개인 행은 첫 칸(계열공통학점)이 생략된 것이므로 첫 숫자가 단일전공 전공학점이고 둘째 숫자가 단일전공 합계이다.\n\n(별표 1-24) 계열·전공별 최소 전공 이수학점 현황(2024학번부터 적용)\n\n.\n\n- 교양학점을\n45학점 초과하\n여 이수하면,\n초과된 학점은\n졸업이수 학점\n으로 인정되지\n않음\n[교양필수과목]\n- 교육과정 편\n성 및 운영 내\n규에  따름\n[비교과과정]\n- 비교과과정\n인증에 관한\n내규에  따름\n6\n48 54 6 33 36 130\n기독교상담\n인문\n융합\n종교문화학 48 54 6 33 36 130\n철학 48 54 6 33 36 130\n독일어문화학 48 54 6 33 36 130\n영미문화학 48 54 6 33 36 130\n문예창작학 48 54 6 33 36 130\n한국어문학\n국어국문\n54 60 6 33 36 130\n한국어교육\n한국사학 54 60 6 33 36 130\n중국어문화\n콘텐츠학\n중국어문\n54 60 6 33 36 130\n한중콘텐츠\n디지털영상문화콘텐츠학 48 54 6 33 36 130\nK-문화예\n술학계열 K-문화예술학 0 60 60 0 39 36 130\n경제통상\n·\n국제지",
+          "score": 0.3886930510337361,
+          "chunkId": 7073
+        }
+      ],
+      "statusCorrect": true,
+      "missingKeywords": [],
+      "forbiddenPhrases": [],
+      "forbiddenPatterns": [],
+      "failedFacts": [],
+      "citationsValid": true,
+      "millis": 2144,
+      "passed": true
+    }
+  ]
+}

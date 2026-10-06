@@ -1,0 +1,29 @@
+# PDF p2 visually reviewed: AI·SW학 has a merged row; AI시스템반도체학 is a separate row.
+version: 1
+cases:
+  - id: table-ai-sw-2024-scope
+    category: VERSION_CONFLICT
+    question: "2024학번 AI·SW계열 졸업요건을 알려줘."
+    expectedCriteria: { department: "AI·SW계열", admissionYear: 2024 }
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)", pages: [2], contentPattern: "AI시스템반도체학 \\(별도 행\\)" }
+    expectedKeywords: ["24", "48", "130"]
+  - id: table-semiconductor-2024
+    category: FILTER
+    question: "24학번 AI시스템반도체학의 단일전공 전공학점은 몇 학점이야?"
+    expectedCriteria: { department: "AI시스템반도체학", admissionYear: 2024, documentTypes: [GRADUATION_REQUIREMENTS] }
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)", pages: [2], contentPattern: "AI시스템반도체학 \\(별도 행\\): 12 48" }
+    expectedFacts:
+      - { label: "반도체 전공학점 48", attributePattern: "전공", value: "48", unit: "학점" }
+  - id: table-data-science-2024
+    category: ABBREVIATION
+    question: "24학번 데이터사이언스의 단일전공 전공학점은 몇 학점이야?"
+    expectedCriteria: { department: "AI·SW계열", admissionYear: 2024, documentTypes: [GRADUATION_REQUIREMENTS] }
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)", pages: [2], contentPattern: "데이터사이언스.*36 24 60" }
+    expectedFacts:
+      - { label: "데이터사이언스 전공학점 24", attributePattern: "전공", value: "24", unit: "학점" }

@@ -1,0 +1,2413 @@
+{
+  "runId" : "20261001-180408",
+  "startedAt" : "2026-10-01T18:04:08.971176600+09:00",
+  "durationMillis" : 179617,
+  "mode" : "FULL",
+  "git" : {
+    "commit" : "05ffc55",
+    "dirty" : true
+  },
+  "dataset" : {
+    "source" : "src/evaluation/resources/hsu-rag-phone-directory.yaml",
+    "version" : 2,
+    "sha256" : "8c9bb22a1e35aecd316f0c396d661ed454061692dfcd00f443e0840564232d29",
+    "caseCount" : 21
+  },
+  "configuration" : {
+    "chatModel" : "gpt-5-mini",
+    "embeddingModel" : "text-embedding-3-small",
+    "embeddingDimensions" : 1536,
+    "topK" : 5,
+    "minScore" : 0.0,
+    "chunkMaxTokens" : 500,
+    "chunkOverlapTokens" : 50,
+    "chunkingAlgorithmVersion" : "heading-paragraph-v4",
+    "tokenUsage" : "문항별 generation.metrics의 inputTokens/outputTokens (null은 공급자 미제공)"
+  },
+  "documents" : [ {
+    "id" : 41,
+    "title" : "휴학 안내",
+    "documentType" : "ACADEMIC_GUIDE",
+    "status" : "READY",
+    "pageCount" : 3,
+    "chunkCount" : 10,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 42,
+    "title" : "복학 안내",
+    "documentType" : "ACADEMIC_GUIDE",
+    "status" : "READY",
+    "pageCount" : 2,
+    "chunkCount" : 5,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 43,
+    "title" : "수강신청 안내",
+    "documentType" : "ACADEMIC_GUIDE",
+    "status" : "READY",
+    "pageCount" : 2,
+    "chunkCount" : 5,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 44,
+    "title" : "시험 및 성적 안내",
+    "documentType" : "ACADEMIC_GUIDE",
+    "status" : "READY",
+    "pageCount" : 3,
+    "chunkCount" : 5,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 45,
+    "title" : "장학제도 안내",
+    "documentType" : "SCHOLARSHIP_GUIDE",
+    "status" : "READY",
+    "pageCount" : 4,
+    "chunkCount" : 16,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 46,
+    "title" : "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)",
+    "documentType" : "GRADUATION_REQUIREMENTS",
+    "status" : "READY",
+    "pageCount" : 4,
+    "chunkCount" : 16,
+    "academicYear" : null,
+    "admissionYearFrom" : 2019,
+    "admissionYearTo" : 2022
+  }, {
+    "id" : 47,
+    "title" : "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+    "documentType" : "GRADUATION_REQUIREMENTS",
+    "status" : "READY",
+    "pageCount" : 3,
+    "chunkCount" : 14,
+    "academicYear" : null,
+    "admissionYearFrom" : 2023,
+    "admissionYearTo" : 2025
+  }, {
+    "id" : 48,
+    "title" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+    "documentType" : "STUDENT_LIFE_GUIDE",
+    "status" : "READY",
+    "pageCount" : 112,
+    "chunkCount" : 315,
+    "academicYear" : 2026,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  }, {
+    "id" : 49,
+    "title" : "2026학년도 한신대학교 정시 신입생 모집요강",
+    "documentType" : "ADMISSION_GUIDE",
+    "status" : "READY",
+    "pageCount" : 29,
+    "chunkCount" : 124,
+    "academicYear" : 2026,
+    "admissionYearFrom" : 2026,
+    "admissionYearTo" : 2026
+  }, {
+    "id" : 50,
+    "title" : "교내 전화번호",
+    "documentType" : "PHONE_DIRECTORY",
+    "status" : "READY",
+    "pageCount" : 17,
+    "chunkCount" : 216,
+    "academicYear" : null,
+    "admissionYearFrom" : null,
+    "admissionYearTo" : null
+  } ],
+  "metrics" : {
+    "retrieval" : {
+      "evaluatedCases" : 19,
+      "hitAt1" : 0.6842105263157895,
+      "hitAtK" : 1.0,
+      "mrr" : 0.8245614035087719,
+      "recallAtK" : 1.0,
+      "retrievedChunks" : 105,
+      "unreadableChunks" : 0,
+      "unreadableChunkRate" : 0.0,
+      "missedCaseIds" : [ ]
+    },
+    "retrievalExcludingKnownGaps" : {
+      "evaluatedCases" : 19,
+      "hitAt1" : 0.6842105263157895,
+      "hitAtK" : 1.0,
+      "mrr" : 0.8245614035087719,
+      "recallAtK" : 1.0,
+      "retrievedChunks" : 105,
+      "unreadableChunks" : 0,
+      "unreadableChunkRate" : 0.0,
+      "missedCaseIds" : [ ]
+    },
+    "filter" : {
+      "evaluatedCases" : 21,
+      "correctCases" : 21,
+      "accuracy" : 1.0,
+      "failedCaseIds" : [ ]
+    },
+    "decisions" : {
+      "clarificationSuccessRate" : null,
+      "filterConflictSuccessRate" : null,
+      "unexpectedClarificationCaseIds" : [ ]
+    },
+    "generation" : {
+      "evaluatedCases" : 21,
+      "statusAccuracy" : 1.0,
+      "statusFailedCaseIds" : [ ],
+      "keywordAccuracy" : 1.0,
+      "keywordFailedCaseIds" : [ ],
+      "returnedSources" : 36,
+      "invalidSources" : 0,
+      "citationValidity" : 1.0,
+      "sourcePrecision" : 0.7859649122807018,
+      "refusalSuccessRate" : 1.0,
+      "falseRefusalRate" : 0.0,
+      "forbiddenPhraseCaseIds" : [ ],
+      "errorCaseIds" : [ ],
+      "formatViolationCaseIds" : [ ]
+    },
+    "scores" : {
+      "firstRelevantScores" : {
+        "count" : 19,
+        "min" : 0.33101504359123535,
+        "median" : 0.5181868515826918,
+        "max" : 0.6861304655564607
+      },
+      "noAnswerTopScores" : {
+        "count" : 2,
+        "min" : 0.37524130128266797,
+        "median" : 0.4493657905952013,
+        "max" : 0.5234902799077347
+      }
+    },
+    "latency" : {
+      "embeddingP50Millis" : 192,
+      "embeddingP95Millis" : 425,
+      "searchP50Millis" : 19,
+      "searchP95Millis" : 71,
+      "chatP50Millis" : 6108,
+      "chatP95Millis" : 12701,
+      "chatMaxMillis" : 17024
+    }
+  },
+  "qualityGates" : [ {
+    "name" : "Recall@K",
+    "target" : ">= 0.85",
+    "actual" : "1.000",
+    "passed" : true
+  }, {
+    "name" : "존재하지 않는 문서·페이지 출처",
+    "target" : "0건",
+    "actual" : "0건",
+    "passed" : true
+  }, {
+    "name" : "인용 유효성",
+    "target" : "100%",
+    "actual" : "1.000",
+    "passed" : true
+  }, {
+    "name" : "근거 없음 질문 거부 성공률",
+    "target" : ">= 0.90",
+    "actual" : "1.000",
+    "passed" : true
+  }, {
+    "name" : "모델·chunking·Top-K·filter 설정 기록",
+    "target" : "기록됨",
+    "actual" : "기록됨",
+    "passed" : true
+  } ],
+  "cases" : [ {
+    "id" : "phone-national-scholarship",
+    "category" : "SIMPLE_FACT",
+    "question" : "국가장학금 담당 부서 전화번호 알려줘",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "031-379-0042", "6204-2" ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7616,
+        "document" : "교내 전화번호",
+        "pageStart" : 6,
+        "pageEnd" : 6,
+        "score" : 0.6046867927382503,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7562,
+        "document" : "교내 전화번호",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.5407517425797833,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7591,
+        "document" : "교내 전화번호",
+        "pageStart" : 4,
+        "pageEnd" : 4,
+        "score" : 0.5204768368969044,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7582,
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.5156934201602474,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7599,
+        "document" : "교내 전화번호",
+        "pageStart" : 5,
+        "pageEnd" : 5,
+        "score" : 0.5154267739050221,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 2289,
+      "searchMillis" : 42,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "학생지원처의 학생복지팀_국가장학금 담당 전화번호는 031-379-0042이고, 실번호는 6204-2입니다.",
+      "sources" : [ {
+        "document" : "교내 전화번호",
+        "pageStart" : 6,
+        "pageEnd" : 6,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 6203,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 189,
+        "searchMillis" : 22,
+        "generationMillis" : 5980,
+        "inputTokens" : 2288,
+        "outputTokens" : 515
+      },
+      "formatViolations" : [ ]
+    }
+  }, {
+    "id" : "phone-health-room",
+    "category" : "SIMPLE_FACT",
+    "question" : "교내 보건실 전화번호가 뭐야?",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "031-379-0775" ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7619,
+        "document" : "교내 전화번호",
+        "pageStart" : 6,
+        "pageEnd" : 6,
+        "score" : 0.47436342675348153,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7752,
+        "document" : "교내 전화번호",
+        "pageStart" : 15,
+        "pageEnd" : 15,
+        "score" : 0.513768893912369,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7634,
+        "document" : "교내 전화번호",
+        "pageStart" : 8,
+        "pageEnd" : 8,
+        "score" : 0.4717331143444703,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7555,
+        "document" : "교내 전화번호",
+        "pageStart" : 1,
+        "pageEnd" : 1,
+        "score" : 0.4603466663688005,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7642,
+        "document" : "교내 전화번호",
+        "pageStart" : 8,
+        "pageEnd" : 9,
+        "score" : 0.45632742767040035,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 378,
+      "searchMillis" : 19,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "학생지원처 학생복지팀_보건실 담당 전화번호는 031-379-0775이고, 실번호는 17106입니다.",
+      "sources" : [ {
+        "document" : "교내 전화번호",
+        "pageStart" : 6,
+        "pageEnd" : 6,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 4727,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 173,
+        "searchMillis" : 37,
+        "generationMillis" : 4514,
+        "inputTokens" : 2252,
+        "outputTokens" : 446
+      },
+      "formatViolations" : [ ]
+    }
+  }, {
+    "id" : "phone-social-welfare-class",
+    "category" : "ABBREVIATION",
+    "question" : "사회복지학과 수업 담당 전화번호 알려줘",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "031-379-0510" ],
+    "criteria" : {
+      "department" : "사회복지학",
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7597,
+        "document" : "교내 전화번호",
+        "pageStart" : 5,
+        "pageEnd" : 5,
+        "score" : 0.5838445079713557,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7592,
+        "document" : "교내 전화번호",
+        "pageStart" : 4,
+        "pageEnd" : 4,
+        "score" : 0.5473176991338057,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7583,
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.5440759350830914,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7598,
+        "document" : "교내 전화번호",
+        "pageStart" : 5,
+        "pageEnd" : 5,
+        "score" : 0.540282331196604,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7587,
+        "document" : "교내 전화번호",
+        "pageStart" : 4,
+        "pageEnd" : 4,
+        "score" : 0.5385461923215856,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 192,
+      "searchMillis" : 17,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "교무혁신처의 수업담당: 사복, 재활, 특체, AI시니어(융), 휴먼서비스계열, 재활학과(대) 담당 전화번호는 031-379-0510이고, 실번호는 6204입니다.",
+      "sources" : [ {
+        "document" : "교내 전화번호",
+        "pageStart" : 5,
+        "pageEnd" : 5,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 5781,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 158,
+        "searchMillis" : 53,
+        "generationMillis" : 5568,
+        "inputTokens" : 2323,
+        "outputTokens" : 667
+      },
+      "formatViolations" : [ ]
+    }
+  }, {
+    "id" : "phone-academic-affairs-records",
+    "category" : "EXACT_TERM",
+    "question" : "교무팀 학적 담당 전화번호 알려줘",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "031-379-0022" ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7579,
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.6556040016171878,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7577,
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.6240978543101716,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7580,
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.6232582298473017,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7578,
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.5906606510224415,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7709,
+        "document" : "교내 전화번호",
+        "pageStart" : 13,
+        "pageEnd" : 13,
+        "score" : 0.580493304206175,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 196,
+      "searchMillis" : 71,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "교무혁신처 교무팀 학적담당 전화번호는 031-379-0022이고, 실번호는 6204-1입니다.",
+      "sources" : [ {
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 4592,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 283,
+        "searchMillis" : 13,
+        "generationMillis" : 4286,
+        "inputTokens" : 2156,
+        "outputTokens" : 448
+      },
+      "formatViolations" : [ ]
+    }
+  }, {
+    "id" : "phone-human-rights-center",
+    "category" : "EXACT_TERM",
+    "question" : "인권센터 전화번호 알려줘",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "031-379-0807", "031-379-0825" ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7563,
+        "document" : "교내 전화번호",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.6861304655564607,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7659,
+        "document" : "교내 전화번호",
+        "pageStart" : 10,
+        "pageEnd" : 10,
+        "score" : 0.47724735834465326,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7553,
+        "document" : "교내 전화번호",
+        "pageStart" : 1,
+        "pageEnd" : 1,
+        "score" : 0.47053160122224424,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7620,
+        "document" : "교내 전화번호",
+        "pageStart" : 6,
+        "pageEnd" : 6,
+        "score" : 0.4614517820595012,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7660,
+        "document" : "교내 전화번호",
+        "pageStart" : 10,
+        "pageEnd" : 10,
+        "score" : 0.45832096155787483,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 149,
+      "searchMillis" : 12,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "인권센터 인권센터_담당\n- 전화번호는 031-379-0807이고, 실번호는 6125입니다.\n- 다른 전화번호는 031-379-0825이고, 실번호는 6125입니다.",
+      "sources" : [ {
+        "document" : "교내 전화번호",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 4823,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 136,
+        "searchMillis" : 17,
+        "generationMillis" : 4653,
+        "inputTokens" : 2335,
+        "outputTokens" : 540
+      },
+      "formatViolations" : [ ]
+    }
+  }, {
+    "id" : "phone-health-room-room-number",
+    "category" : "EXACT_TERM",
+    "question" : "보건실 실번호 알려줘",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "17106" ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7619,
+        "document" : "교내 전화번호",
+        "pageStart" : 6,
+        "pageEnd" : 6,
+        "score" : 0.4513832260295366,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7642,
+        "document" : "교내 전화번호",
+        "pageStart" : 8,
+        "pageEnd" : 9,
+        "score" : 0.46290050864869836,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7752,
+        "document" : "교내 전화번호",
+        "pageStart" : 15,
+        "pageEnd" : 15,
+        "score" : 0.45950337546770115,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7645,
+        "document" : "교내 전화번호",
+        "pageStart" : 9,
+        "pageEnd" : 9,
+        "score" : 0.44838927724508437,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7648,
+        "document" : "교내 전화번호",
+        "pageStart" : 9,
+        "pageEnd" : 9,
+        "score" : 0.44488333452424,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 197,
+      "searchMillis" : 115,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "학생지원처 학생복지팀_보건실 담당 전화번호는 031-379-0775이고, 실번호는 17106입니다.",
+      "sources" : [ {
+        "document" : "교내 전화번호",
+        "pageStart" : 6,
+        "pageEnd" : 6,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 4084,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 221,
+        "searchMillis" : 51,
+        "generationMillis" : 3809,
+        "inputTokens" : 2251,
+        "outputTokens" : 382
+      },
+      "formatViolations" : [ ]
+    }
+  }, {
+    "id" : "phone-academic-affairs-class-two-rows",
+    "category" : "EXACT_TERM",
+    "question" : "교무팀 수업 담당 전화번호 알려줘",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "031-379-0024", "031-379-0025" ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7577,
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.6505583940200733,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7580,
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.6491632294555414,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7579,
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.6152725688795895,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7592,
+        "document" : "교내 전화번호",
+        "pageStart" : 4,
+        "pageEnd" : 4,
+        "score" : 0.6135575395772102,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7597,
+        "document" : "교내 전화번호",
+        "pageStart" : 5,
+        "pageEnd" : 5,
+        "score" : 0.6019839342365438,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 148,
+      "searchMillis" : 27,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "교무혁신처 교무팀_수업담당 전화번호는 031-379-0024이고, 실번호는 6204-1입니다.\n교무혁신처 교무팀_수업담당 전화번호는 031-379-0025이고, 실번호는 6204-1입니다.",
+      "sources" : [ {
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 5406,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 157,
+        "searchMillis" : 21,
+        "generationMillis" : 5226,
+        "inputTokens" : 2222,
+        "outputTokens" : 616
+      },
+      "formatViolations" : [ ]
+    }
+  }, {
+    "id" : "phone-social-welfare-records",
+    "category" : "ABBREVIATION",
+    "question" : "사회복지학과 학적 담당 전화번호 알려줘",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "031-379-0500" ],
+    "criteria" : {
+      "department" : "사회복지학",
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7599,
+        "document" : "교내 전화번호",
+        "pageStart" : 5,
+        "pageEnd" : 5,
+        "score" : 0.5181868515826918,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7597,
+        "document" : "교내 전화번호",
+        "pageStart" : 5,
+        "pageEnd" : 5,
+        "score" : 0.5298112153423216,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7709,
+        "document" : "교내 전화번호",
+        "pageStart" : 13,
+        "pageEnd" : 13,
+        "score" : 0.5024275318853435,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7579,
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.5002019285665557,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7669,
+        "document" : "교내 전화번호",
+        "pageStart" : 10,
+        "pageEnd" : 10,
+        "score" : 0.4994203854967286,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 221,
+      "searchMillis" : 14,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "교무혁신처 학적담당: 종문,철학,한국사,사회학,사복,재활,심아,특체,휴먼서비스계열 전화번호는 031-379-0500이고, 실번호는 6204입니다.",
+      "sources" : [ {
+        "document" : "교내 전화번호",
+        "pageStart" : 5,
+        "pageEnd" : 5,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 8165,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 213,
+        "searchMillis" : 13,
+        "generationMillis" : 7938,
+        "inputTokens" : 2284,
+        "outputTokens" : 992
+      },
+      "formatViolations" : [ ]
+    }
+  }, {
+    "id" : "phone-records-ambiguous",
+    "category" : "CLARIFICATION",
+    "question" : "학적 담당 전화번호 알려줘",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7579,
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.6004204362381504,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7709,
+        "document" : "교내 전화번호",
+        "pageStart" : 13,
+        "pageEnd" : 13,
+        "score" : 0.5895604302088875,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7669,
+        "document" : "교내 전화번호",
+        "pageStart" : 10,
+        "pageEnd" : 10,
+        "score" : 0.5679500129257935,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7599,
+        "document" : "교내 전화번호",
+        "pageStart" : 5,
+        "pageEnd" : 5,
+        "score" : 0.556309282130181,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7596,
+        "document" : "교내 전화번호",
+        "pageStart" : 5,
+        "pageEnd" : 5,
+        "score" : 0.548913122069987,
+        "relevant" : true,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 152,
+      "searchMillis" : 25,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "다음은 제공된 자료에 수록된 '학적 담당' 관련 전화번호입니다.\n\n교무혁신처 교무팀_학적담당 담당 전화번호는 031-379-0022이고, 실번호는 6204-1입니다.\n\n교무혁신처 학적담당: 종문,철학,한국사,사회학,사복,재활,심아,특체,휴먼서비스계열 담당 전화번호는 031-379-0500이고, 실번호는 6204입니다.\n\n교무혁신처 학적담당: 독일어, 영미, 한국어, 미영광홍, 신학·인문융합계열 담당 전화번호는 031-379-0440이고, 실번호는 6204입니다.\n\n대학원(서울) 교학행정팀_학적, 수업 담당 전화번호는 02-2125-0111이고, 실번호는 2201입니다.\n\n대학원(경기) 교학팀_학적, 성적, 연구윤리 담당 전화번호는 031-379-0137이고, 실번호는 2108입니다.\n\n질문에 전공(또는 대학원 서울/경기 구분)을 알려주시면, 해당 전공에 적용되는 담당 행을 골라 적합한 번호를 안내해 드리겠습니다.",
+      "sources" : [ {
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : true
+      }, {
+        "document" : "교내 전화번호",
+        "pageStart" : 13,
+        "pageEnd" : 13,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : false
+      }, {
+        "document" : "교내 전화번호",
+        "pageStart" : 10,
+        "pageEnd" : 10,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : false
+      }, {
+        "document" : "교내 전화번호",
+        "pageStart" : 5,
+        "pageEnd" : 5,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 12580,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 223,
+        "searchMillis" : 30,
+        "generationMillis" : 12325,
+        "inputTokens" : 2258,
+        "outputTokens" : 1564
+      },
+      "formatViolations" : [ ]
+    }
+  }, {
+    "id" : "phone-unknown-facility",
+    "category" : "NO_ANSWER",
+    "question" : "교내 수영장 전화번호 알려줘",
+    "tags" : [ ],
+    "knownGap" : false,
+    "expectedStatus" : "INSUFFICIENT_EVIDENCE",
+    "acceptableStatuses" : [ "INSUFFICIENT_EVIDENCE" ],
+    "expectedKeywords" : [ ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7580,
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.5234902799077347,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7577,
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.5219604087119382,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7642,
+        "document" : "교내 전화번호",
+        "pageStart" : 8,
+        "pageEnd" : 9,
+        "score" : 0.5209522257110676,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7555,
+        "document" : "교내 전화번호",
+        "pageStart" : 1,
+        "pageEnd" : 1,
+        "score" : 0.5205828219217072,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7751,
+        "document" : "교내 전화번호",
+        "pageStart" : 15,
+        "pageEnd" : 15,
+        "score" : 0.5052854959468426,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : false,
+      "firstRelevantRank" : null,
+      "groupRecall" : null,
+      "embeddingMillis" : 202,
+      "searchMillis" : 11,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "INSUFFICIENT_EVIDENCE",
+      "statusCorrect" : true,
+      "answer" : "등록된 한신대학교 문서에서 확인할 수 없습니다.",
+      "sources" : [ ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 4573,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 138,
+        "searchMillis" : 11,
+        "generationMillis" : 4422,
+        "inputTokens" : 2192,
+        "outputTokens" : 459
+      },
+      "formatViolations" : [ ]
+    }
+  }, {
+    "id" : "phone-location-health-room-where",
+    "category" : "SIMPLE_FACT",
+    "question" : "보건실 어디야?",
+    "tags" : [ "followup-2", "location" ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "17106" ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7619,
+        "document" : "교내 전화번호",
+        "pageStart" : 6,
+        "pageEnd" : 6,
+        "score" : 0.33101504359123535,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7435,
+        "document" : "2026학년도 한신대학교 정시 신입생 모집요강",
+        "pageStart" : 11,
+        "pageEnd" : 11,
+        "score" : 0.3068874809600117,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7481,
+        "document" : "2026학년도 한신대학교 정시 신입생 모집요강",
+        "pageStart" : 21,
+        "pageEnd" : 21,
+        "score" : 0.30184312746020325,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7504,
+        "document" : "2026학년도 한신대학교 정시 신입생 모집요강",
+        "pageStart" : 25,
+        "pageEnd" : 25,
+        "score" : 0.2962253022134449,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7275,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 69,
+        "pageEnd" : 69,
+        "score" : 0.2884321403978969,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 191,
+      "searchMillis" : 18,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "학생지원처 학생복지팀_보건실 전화번호는 031-379-0775이고, 실번호는 17106입니다. 문서에 건물·층 등 위치는 기재되어 있지 않습니다.",
+      "sources" : [ {
+        "document" : "교내 전화번호",
+        "pageStart" : 6,
+        "pageEnd" : 6,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 5417,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 202,
+        "searchMillis" : 38,
+        "generationMillis" : 5175,
+        "inputTokens" : 2715,
+        "outputTokens" : 462
+      },
+      "formatViolations" : [ ]
+    }
+  }, {
+    "id" : "phone-location-health-room",
+    "category" : "SIMPLE_FACT",
+    "question" : "보건실 위치 알려줘",
+    "tags" : [ "followup-2", "location" ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "17106" ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7619,
+        "document" : "교내 전화번호",
+        "pageStart" : 6,
+        "pageEnd" : 6,
+        "score" : 0.36366621364714,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7435,
+        "document" : "2026학년도 한신대학교 정시 신입생 모집요강",
+        "pageStart" : 11,
+        "pageEnd" : 11,
+        "score" : 0.3469852637190608,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7313,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 76,
+        "pageEnd" : 76,
+        "score" : 0.33350471480423716,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7281,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 71,
+        "pageEnd" : 71,
+        "score" : 0.32865908836122126,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7020,
+        "document" : "휴학 안내",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.3186920378182413,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 200,
+      "searchMillis" : 53,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "학생지원처 학생복지팀_보건실 담당 전화번호는 031-379-0775이고, 실번호는 17106입니다. 문서에서 건물·층 등 위치 정보는 확인되지 않습니다.",
+      "sources" : [ {
+        "document" : "교내 전화번호",
+        "pageStart" : 6,
+        "pageEnd" : 6,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 6303,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 176,
+        "searchMillis" : 169,
+        "generationMillis" : 5956,
+        "inputTokens" : 2317,
+        "outputTokens" : 654
+      },
+      "formatViolations" : [ ]
+    }
+  }, {
+    "id" : "phone-health-room-phone",
+    "category" : "SIMPLE_FACT",
+    "question" : "보건실 전화번호 알려줘",
+    "tags" : [ "followup-2" ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "031-379-0775" ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7619,
+        "document" : "교내 전화번호",
+        "pageStart" : 6,
+        "pageEnd" : 6,
+        "score" : 0.5291049505961927,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7642,
+        "document" : "교내 전화번호",
+        "pageStart" : 8,
+        "pageEnd" : 9,
+        "score" : 0.5318813329848593,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7500,
+        "document" : "2026학년도 한신대학교 정시 신입생 모집요강",
+        "pageStart" : 25,
+        "pageEnd" : 25,
+        "score" : 0.5246417609562419,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7645,
+        "document" : "교내 전화번호",
+        "pageStart" : 9,
+        "pageEnd" : 9,
+        "score" : 0.5171629832892546,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7762,
+        "document" : "교내 전화번호",
+        "pageStart" : 16,
+        "pageEnd" : 16,
+        "score" : 0.5155824758403572,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 155,
+      "searchMillis" : 20,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "학생지원처 학생복지팀_보건실 담당 전화번호는 031-379-0775이고, 실번호는 17106입니다.",
+      "sources" : [ {
+        "document" : "교내 전화번호",
+        "pageStart" : 6,
+        "pageEnd" : 6,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 3951,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 169,
+        "searchMillis" : 25,
+        "generationMillis" : 3752,
+        "inputTokens" : 2179,
+        "outputTokens" : 446
+      },
+      "formatViolations" : [ ]
+    }
+  }, {
+    "id" : "phone-location-student-welfare",
+    "category" : "MULTI_DOCUMENT",
+    "question" : "학생복지팀 위치 알려줘",
+    "tags" : [ "followup-2", "location" ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "경삼관", "2층" ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7290,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 74,
+        "pageEnd" : 74,
+        "score" : 0.4890665125087571,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7318,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 76,
+        "pageEnd" : 77,
+        "score" : 0.4380828764009711,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7230,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 54,
+        "pageEnd" : 54,
+        "score" : 0.38179320889893065,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7241,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 61,
+        "pageEnd" : 61,
+        "score" : 0.36067161389564417,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7225,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 50,
+        "pageEnd" : 53,
+        "score" : 0.3270103300371985,
+        "relevant" : true,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 3,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 173,
+      "searchMillis" : 23,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "학생복지팀 위치가 문서에 두 곳으로 표시되어 있습니다.\n\n- 생활관(성빈학사) 1층 (11204)\n  전화번호: 031)379-0172~0174\n  팩스번호: 031-379-0176\n\n- 경삼관 2층\n  전화번호: 031)379-0046, 031)379-0047, 031)379-0049, 031)379-0799\n  팩스번호: 031-379-0048",
+      "sources" : [ {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 74,
+        "pageEnd" : 74,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : false
+      }, {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 76,
+        "pageEnd" : 77,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : false
+      }, {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 54,
+        "pageEnd" : 54,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : true
+      }, {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 61,
+        "pageEnd" : 61,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : true
+      }, {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 50,
+        "pageEnd" : 53,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 12701,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 176,
+        "searchMillis" : 27,
+        "generationMillis" : 12495,
+        "inputTokens" : 3205,
+        "outputTokens" : 1701
+      },
+      "formatViolations" : [ ]
+    }
+  }, {
+    "id" : "phone-location-unknown-facility",
+    "category" : "NO_ANSWER",
+    "question" : "교내 수영장 위치 알려줘",
+    "tags" : [ "followup-2", "location" ],
+    "knownGap" : false,
+    "expectedStatus" : "INSUFFICIENT_EVIDENCE",
+    "acceptableStatuses" : [ "INSUFFICIENT_EVIDENCE" ],
+    "expectedKeywords" : [ ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7313,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 76,
+        "pageEnd" : 76,
+        "score" : 0.37524130128266797,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7127,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 31,
+        "pageEnd" : 31,
+        "score" : 0.35137153464057436,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7519,
+        "document" : "2026학년도 한신대학교 정시 신입생 모집요강",
+        "pageStart" : 29,
+        "pageEnd" : 29,
+        "score" : 0.33411311220002715,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7357,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 88,
+        "pageEnd" : 88,
+        "score" : 0.3234148941437527,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7505,
+        "document" : "2026학년도 한신대학교 정시 신입생 모집요강",
+        "pageStart" : 25,
+        "pageEnd" : 26,
+        "score" : 0.32291453503453726,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : false,
+      "firstRelevantRank" : null,
+      "groupRecall" : null,
+      "embeddingMillis" : 188,
+      "searchMillis" : 69,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "INSUFFICIENT_EVIDENCE",
+      "statusCorrect" : true,
+      "answer" : "등록된 한신대학교 문서에서 확인할 수 없습니다.",
+      "sources" : [ ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 4524,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 160,
+        "searchMillis" : 29,
+        "generationMillis" : 4334,
+        "inputTokens" : 2650,
+        "outputTokens" : 459
+      },
+      "formatViolations" : [ ]
+    }
+  }, {
+    "id" : "phone-synonym-scholarship",
+    "category" : "ABBREVIATION",
+    "question" : "장학금 담당 전화번호 알려줘",
+    "tags" : [ "followup-2", "synonym" ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "031-379-0044" ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7616,
+        "document" : "교내 전화번호",
+        "pageStart" : 6,
+        "pageEnd" : 6,
+        "score" : 0.5586428214493679,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7617,
+        "document" : "교내 전화번호",
+        "pageStart" : 6,
+        "pageEnd" : 6,
+        "score" : 0.4980984152027734,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7671,
+        "document" : "교내 전화번호",
+        "pageStart" : 11,
+        "pageEnd" : 11,
+        "score" : 0.4339573406963242,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7051,
+        "document" : "장학제도 안내",
+        "pageStart" : 3,
+        "pageEnd" : 4,
+        "score" : 0.5633508980129468,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7591,
+        "document" : "교내 전화번호",
+        "pageStart" : 4,
+        "pageEnd" : 4,
+        "score" : 0.5407695133535437,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 2,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 154,
+      "searchMillis" : 11,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "다음은 제공된 문서에 기재된 장학 관련 담당 연락처입니다.\n\n- 학생지원처 학생복지팀_국가장학금 담당 전화번호는 031-379-0042이고, 실번호는 6204-2입니다.\n- 학생지원처 학생복지팀_장학 담당 전화번호는 031-379-0044이고, 실번호는 6204-2입니다.\n- 대학원(경기) 교학팀_입학, 등록, 장학, 수업 전화번호는 031-379-0133이고, 실번호는 2108입니다.\n- 장학제도 안내 문서상 담당부서: 학생복지팀 전화번호는 031-379-0049입니다.\n\n특정 전공·학부·대학원 등 적용 대상을 알려주시면 해당하는 담당 번호를 다시 안내해 드리겠습니다.",
+      "sources" : [ {
+        "document" : "교내 전화번호",
+        "pageStart" : 6,
+        "pageEnd" : 6,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : true
+      }, {
+        "document" : "교내 전화번호",
+        "pageStart" : 11,
+        "pageEnd" : 11,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : false
+      }, {
+        "document" : "장학제도 안내",
+        "pageStart" : 3,
+        "pageEnd" : 4,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4946/subview.do",
+        "exists" : true,
+        "relevant" : false
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 12614,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 165,
+        "searchMillis" : 10,
+        "generationMillis" : 12438,
+        "inputTokens" : 2466,
+        "outputTokens" : 1516
+      },
+      "formatViolations" : [ ]
+    }
+  }, {
+    "id" : "phone-synonym-national-scholarship",
+    "category" : "ABBREVIATION",
+    "question" : "국가장학 담당 연락처 알려줘",
+    "tags" : [ "followup-2", "synonym" ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "031-379-0042" ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7616,
+        "document" : "교내 전화번호",
+        "pageStart" : 6,
+        "pageEnd" : 6,
+        "score" : 0.4948603389411297,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7743,
+        "document" : "교내 전화번호",
+        "pageStart" : 15,
+        "pageEnd" : 15,
+        "score" : 0.4890485713313184,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7599,
+        "document" : "교내 전화번호",
+        "pageStart" : 5,
+        "pageEnd" : 5,
+        "score" : 0.4861352047991627,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7674,
+        "document" : "교내 전화번호",
+        "pageStart" : 11,
+        "pageEnd" : 11,
+        "score" : 0.47807936076527013,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7259,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 65,
+        "pageEnd" : 66,
+        "score" : 0.47650332356988323,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 1,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 201,
+      "searchMillis" : 11,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "학생지원처 학생복지팀_국가장학금 담당 전화번호는 031-379-0042이고, 실번호는 6204-2입니다.",
+      "sources" : [ {
+        "document" : "교내 전화번호",
+        "pageStart" : 6,
+        "pageEnd" : 6,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 6108,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 159,
+        "searchMillis" : 36,
+        "generationMillis" : 5911,
+        "inputTokens" : 2542,
+        "outputTokens" : 706
+      },
+      "formatViolations" : [ ]
+    }
+  }, {
+    "id" : "phone-synonym-course-registration",
+    "category" : "ABBREVIATION",
+    "question" : "수강신청 담당 전화번호 알려줘",
+    "tags" : [ "followup-2", "synonym" ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "0024" ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7580,
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.5354655791719938,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7577,
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.532180565721416,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7709,
+        "document" : "교내 전화번호",
+        "pageStart" : 13,
+        "pageEnd" : 13,
+        "score" : 0.492117990780931,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7592,
+        "document" : "교내 전화번호",
+        "pageStart" : 4,
+        "pageEnd" : 4,
+        "score" : 0.4802425770577283,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7662,
+        "document" : "교내 전화번호",
+        "pageStart" : 10,
+        "pageEnd" : 10,
+        "score" : 0.47979565877700625,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 2,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 155,
+      "searchMillis" : 12,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "교무혁신처 교무팀_수업담당 담당 전화번호는 031-379-0025이고, 실번호는 6204-1입니다.\n교무혁신처 교무팀_수업담당 담당 전화번호는 031-379-0024이고, 실번호는 6204-1입니다.\n교무혁신처 수업담당: 경영, 종교문화, 경영·미디어계열 담당 전화번호는 031-379-0570이고, 실번호는 6204입니다.\n대학원(서울) 교학행정팀_학적, 수업 담당 전화번호는 02-2125-0111이고, 실번호는 2201입니다.\n서울캠퍼스행정처 사무행정팀_학적, 수업 담당 전화번호는 02-2125-0111이고, 실번호는 2201입니다.\n\n원하시는 전공(또는 캠퍼스)을 알려주시면 해당 담당 번호를 더 정확히 안내해 드리겠습니다.",
+      "sources" : [ {
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : true
+      }, {
+        "document" : "교내 전화번호",
+        "pageStart" : 13,
+        "pageEnd" : 13,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : false
+      }, {
+        "document" : "교내 전화번호",
+        "pageStart" : 4,
+        "pageEnd" : 4,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : false
+      }, {
+        "document" : "교내 전화번호",
+        "pageStart" : 10,
+        "pageEnd" : 10,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : false
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 12480,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 164,
+        "searchMillis" : 14,
+        "generationMillis" : 12300,
+        "inputTokens" : 2192,
+        "outputTokens" : 1489
+      },
+      "formatViolations" : [ ]
+    }
+  }, {
+    "id" : "phone-synonym-academic-affairs-course",
+    "category" : "ABBREVIATION",
+    "question" : "교무팀 수강 담당 연락처 알려줘",
+    "tags" : [ "followup-2", "synonym" ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ "0024" ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7580,
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.5429161838291993,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7577,
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.5423652350107182,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7579,
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.5462216027918859,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7578,
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.5426839638664563,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7592,
+        "document" : "교내 전화번호",
+        "pageStart" : 4,
+        "pageEnd" : 4,
+        "score" : 0.48081364559821227,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 2,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 147,
+      "searchMillis" : 14,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "교무팀 수강(수업) 담당 연락처는 다음과 같습니다.\n\n- 교무혁신처 교무팀_수업담당 담당 전화번호는 031-379-0025이고, 실번호는 6204-1입니다.\n- 교무혁신처 교무팀_수업담당 담당 전화번호는 031-379-0024이고, 실번호는 6204-1입니다.\n- 교무혁신처 수업담당: 경영, 종교문화, 경영·미디어계열 담당 전화번호는 031-379-0570이고, 실번호는 6204입니다.\n\n위 중 전공(예: 경영 등)을 알려주시면 해당 전공의 담당 번호를 안내해 드리겠습니다.",
+      "sources" : [ {
+        "document" : "교내 전화번호",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : true
+      }, {
+        "document" : "교내 전화번호",
+        "pageStart" : 4,
+        "pageEnd" : 4,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4986/subview.do",
+        "exists" : true,
+        "relevant" : false
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 12077,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 160,
+        "searchMillis" : 23,
+        "generationMillis" : 11893,
+        "inputTokens" : 2168,
+        "outputTokens" : 1422
+      },
+      "formatViolations" : [ ]
+    }
+  }, {
+    "id" : "phone-guard-course-registration-method",
+    "category" : "SIMPLE_FACT",
+    "question" : "수강신청 방법 알려줘",
+    "tags" : [ "followup-2", "guard" ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7131,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 31,
+        "pageEnd" : 31,
+        "score" : 0.5872197290857425,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7141,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 33,
+        "pageEnd" : 35,
+        "score" : 0.5140587876147404,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7026,
+        "document" : "수강신청 안내",
+        "pageStart" : 1,
+        "pageEnd" : 1,
+        "score" : 0.5074135668995923,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7136,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 32,
+        "pageEnd" : 32,
+        "score" : 0.4838360474902288,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7137,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 32,
+        "pageEnd" : 33,
+        "score" : 0.4837705259034307,
+        "relevant" : false,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 3,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 196,
+      "searchMillis" : 35,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "다음은 제공된 안내문에 따른 수강신청 방법 요약입니다.\n\n1) 접속 및 로그인\n- 한신종합정보 HOME에 로그인한 뒤 경로: HOME > 학사행정안내 > 수업 > 수강신청로 접속합니다.\n\n2) 예비수강과 본수강\n- 예비수강: 본수강 1주일 전의 일정기간에 희망 강좌를 미리 담아 놓을 수 있습니다.\n- 본수강: 학년별 수강 신청 가능 인원(여석)이 허용되는 경우 예비수강에 담아둔 희망 강좌가 자동 이관됩니다. 이관되지 않은 과목은 본수강기간에 직접 신청해야 합니다. 타 학년 예비수강 과목은 자동이관되지 않으므로 전체 학년 기간에 직접 본수강 신청해야 합니다.\n\n3) 수강신청 결과 확인\n- 반드시 수강내역조회 메뉴에서 수강신청 결과를 조회하시기 바랍니다. 미조회로 인한 오류는 본인 책임입니다.\n\n4) 수강신청 변경(기간 및 유의사항)\n- 수강신청 변경기간: 2026.03.03(화) 10:00 ~ 2026.03.09(월) 12:00\n- 변경기간에는 최초 수강신청을 하지 못했거나 최초 신청 교과목을 변경할 수 있습니다. 개강 첫 주의 “첫” 수업부터 출석여부를 체크하므로 변경 후 첫 주 수업에 출석하지 못하면 결석으로 처리될 수 있으니 신중히 변경해야 합니다. 변경기간에 수강신청한 학생은 전자출결시스템 또는 출석부에 기재되어 있지 않으면 교수님께 구두로 출석체크를 요청해야 합니다. 수강과목 변경은 강의실 수용인원 범위 내에서만 가능하므로 제한이 있을 수 있습니다. 수강과목 변동(폐강·분반·시간변경 등)은 수강신청시스템 공지사항을 통해 게시되니 수시로 확인하세요.\n\n5) 수강신청 과목 포기(취소)\n- 과목 포기(취소) 기간: 2026.03.10(화) 10:00 ~ 2026.03.11(수) 12:00\n- 수강신청시스템(http://sugang.hs.ac.kr) 접속하여 수강신청에서 해당 과목을 삭제하면 됩니다. 취소 후 남는 학점이 최소 12학점은 되어야 하며, 취소만 가능하고 변경은 불가합니다. 수강취소는 PC를 통한 수강신청시스템 접속으로만 가능하며 모바일 수강신청 앱에서는 수강취소가 불가합니다.\n\n6) 문의처\n- 문의 담당부서: 교무팀, 전화번호: 031-379-0024 ~ 0025",
+      "sources" : [ {
+        "document" : "수강신청 안내",
+        "pageStart" : 1,
+        "pageEnd" : 1,
+        "sourceUrl" : "https://www.hs.ac.kr/kor/4914/subview.do",
+        "exists" : true,
+        "relevant" : true
+      }, {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 33,
+        "pageEnd" : 35,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : false
+      }, {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 32,
+        "pageEnd" : 32,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : false
+      }, {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 32,
+        "pageEnd" : 33,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : false
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 17024,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 142,
+        "searchMillis" : 14,
+        "generationMillis" : 16867,
+        "inputTokens" : 2814,
+        "outputTokens" : 2171
+      },
+      "formatViolations" : [ ]
+    }
+  }, {
+    "id" : "phone-guard-leave-where",
+    "category" : "SIMPLE_FACT",
+    "question" : "휴학 신청은 어디서 해?",
+    "tags" : [ "followup-2", "guard", "location" ],
+    "knownGap" : false,
+    "expectedStatus" : "ANSWERED",
+    "acceptableStatuses" : [ "ANSWERED" ],
+    "expectedKeywords" : [ ],
+    "criteria" : {
+      "department" : null,
+      "admissionYear" : null,
+      "academicYear" : null,
+      "documentTypes" : [ ],
+      "referenceDate" : "2026-10-01"
+    },
+    "criteriaError" : null,
+    "criteriaCorrect" : true,
+    "deterministicStatus" : null,
+    "retrieval" : {
+      "chunks" : [ {
+        "rank" : 1,
+        "chunkId" : 7025,
+        "document" : "복학 안내",
+        "pageStart" : 2,
+        "pageEnd" : 2,
+        "score" : 0.46250999931903714,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 2,
+        "chunkId" : 7020,
+        "document" : "휴학 안내",
+        "pageStart" : 3,
+        "pageEnd" : 3,
+        "score" : 0.4574196440677941,
+        "relevant" : true,
+        "unreadable" : false
+      }, {
+        "rank" : 3,
+        "chunkId" : 7199,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 43,
+        "pageEnd" : 43,
+        "score" : 0.4478345371906991,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 4,
+        "chunkId" : 7219,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 49,
+        "pageEnd" : 49,
+        "score" : 0.42053147115395273,
+        "relevant" : false,
+        "unreadable" : false
+      }, {
+        "rank" : 5,
+        "chunkId" : 7179,
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 40,
+        "pageEnd" : 40,
+        "score" : 0.642566869426388,
+        "relevant" : true,
+        "unreadable" : false
+      } ],
+      "hasExpectedSources" : true,
+      "firstRelevantRank" : 2,
+      "groupRecall" : 1.0,
+      "embeddingMillis" : 425,
+      "searchMillis" : 18,
+      "error" : null
+    },
+    "generation" : {
+      "status" : "ANSWERED",
+      "statusCorrect" : true,
+      "answer" : "휴학 신청은 교무팀(학적 업무)에서 합니다. 휴학·복학·전과·자퇴 등 학적 관련 업무 전화번호는 031)379-0023이며, 해당 부서는 경상관 2층에 있습니다. 신청 기간은 통상 1월, 3월, 7월, 9월 초이고 자세한 기간은 학교 홈페이지 학사공지를 확인하시기 바랍니다.",
+      "sources" : [ {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 43,
+        "pageEnd" : 43,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : false
+      }, {
+        "document" : "2026 한신대학교 신·편입생 대학생활 가이드북",
+        "pageStart" : 40,
+        "pageEnd" : 40,
+        "sourceUrl" : "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
+        "exists" : true,
+        "relevant" : true
+      } ],
+      "missingKeywords" : [ ],
+      "forbiddenPhrasesFound" : [ ],
+      "latencyMillis" : 11745,
+      "error" : null,
+      "factChecks" : [ ],
+      "metrics" : {
+        "embeddingMillis" : 149,
+        "searchMillis" : 16,
+        "generationMillis" : 11578,
+        "inputTokens" : 3402,
+        "outputTokens" : 1149
+      },
+      "formatViolations" : [ ]
+    }
+  } ]
+}

@@ -1,0 +1,221 @@
+{
+  "createdAt": "2026-10-06T06:10:31.310114+00:00",
+  "dataset": "answer-fix-cases.yaml",
+  "datasetSha256": "631429509a19329d05e02156cf86e6f4a9f1a1a2f44831471bb0af55fbad5659",
+  "mode": "full",
+  "configuration": {
+    "chatModel": "gpt-6-luna",
+    "embeddingModel": "text-embedding-3-small",
+    "dimensions": 1536,
+    "topK": 5,
+    "minScore": 0.0,
+    "maxTokens": 500,
+    "overlapTokens": 50
+  },
+  "summary": {
+    "caseCount": 2,
+    "passedCount": 2,
+    "errorCount": 0,
+    "criteriaAccuracy": 1.0,
+    "statusAccuracy": 1.0,
+    "recallAtK": 1.0,
+    "citationValidity": 1.0,
+    "factPassedCount": 2
+  },
+  "cases": [
+    {
+      "id": "leave-first-semester",
+      "question": "1학년 1학기에도 일반휴학을 신청할 수 있어?",
+      "expectedStatus": "ANSWERED",
+      "status": "ANSWERED",
+      "response": {
+        "answer": "1학년 1학기에는 일반휴학을 신청할 수 없습니다. 다만 질병으로 4주 이상 병원 진단서를 제출하는 경우, 임신·출산·육아 휴학 또는 군입대 휴학은 예외입니다. 1학기를 이수한 뒤에는 2학기부터 정해진 기간에 일반휴학을 신청할 수 있습니다.",
+        "status": "ANSWERED",
+        "sources": [
+          {
+            "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+            "pageStart": 40,
+            "pageEnd": 40,
+            "sourceUrl": "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do"
+          }
+        ],
+        "retrieval": {
+          "topK": 5,
+          "returnedChunkCount": 5
+        },
+        "clarification": null,
+        "links": []
+      },
+      "metrics": {
+        "embeddingMillis": 1106,
+        "searchMillis": 58,
+        "generationMillis": 20981,
+        "inputTokens": 3329,
+        "outputTokens": 228
+      },
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": null,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 40,
+          "pageEnd": 40,
+          "heading": "8. 휴학 > 1) 휴학 신청 안내",
+          "content": "8. 휴학 > 1) 휴학 신청 안내\n\n① 신청 기간 : 1월, 3월, 7월, 9월 초(자세한 기간은 학교 홈페이지 학사공지에 안내됩니다.)\n② 일반휴학은 1년 또는 1학기 단위로 실시하되 재학 기간 중 통산 6학기(신입학 6학기/편입학 3학기)를 초과하\n지 못합니다. 휴학 연장을 원할 경우 다시 신청해야 합니다. ③ 창업휴학 및 임신·출산·육아휴학은 최대 2년까지 가능하며, 일반휴학 학기에 합산하지 않습니다. ④ 창업휴학 및 임신·출산·육아휴학은 신청서 외에 증빙서류를 제출하셔야 합니다. (창업 : 사업자등록증 ‒ 기업대표인 경우에 한함, 창업휴학계획서, 필요시 기타 증빙자료\n/임신· 출산· 육아 휴학 : 병원진단서 및 가족관계증명서)\n⑤ 창업휴학은 창업 교육 운영위원회 심의(약 1개월 소요) 후 휴학 승인을 결정하며, 심의 결과 휴학이 거부될\n수 있습니다.",
+          "score": 0.6162984585783894,
+          "chunkId": 8934
+        },
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 40,
+          "pageEnd": 40,
+          "heading": "8. 휴학 > 1) 휴학 신청 안내",
+          "content": "8. 휴학 > 1) 휴학 신청 안내\n\n의(약 1개월 소요) 후 휴학 승인을 결정하며, 심의 결과 휴학이 거부될\n수 있습니다.\n\n창업휴학 연장 신청 시에도 심의 절차 후 승인 여부가 결정됩니다. ⑥ 군입대 휴학에서 일반휴학으로 휴학 연장을 하면 전역증 또는 주민등록초본을 스캔(사진)해 파일로 첨부하여\n야 일반휴학을 신청할 수 있습니다. ⑦ 1학년 1학기에 재학 중인 자는 질병(4주 이상 병원진단서), 임신· 출산· 육아 휴학 및 군입대 휴학 이외에는\n휴학할 수 없습니다. (단, 1학기 이수 후 2학기부터 소정 기간에 일반휴학을 신청할 수 있습니다.)\n⑧ 휴학 결과조회를 통해 반드시 “처리”상태인지 확인하시기 바랍니다. (최종 확인은 인터넷(웹)으로 본인이 해야 합니다. 신청 결과 미확인으로 인한 불이익은 본인의 책임입니다.)",
+          "score": 0.594622257533225,
+          "chunkId": 8935
+        },
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 40,
+          "pageEnd": 41,
+          "heading": "8. 휴학 > 3) 군입대 휴학 신청안내",
+          "content": "8. 휴학 > 3) 군입대 휴학 신청안내\n\n신청 결과 미확인으로 인한 불이익은 본인의 책임입니다.)\n- 38 -\n\n④ 군입대 휴학은 전역일로부터 1년 이내에 복학하는 것이 원칙입니다.\n⑤ 중간고사 시험 시행 후 군입대자는 중간고사 시험 성적을 당해 학기 성적으로 인정받을 수 있습니다.\n(단, 교무팀에 비치된 군입대 학점인정신청서 작성 후 교과목 담당교수의 서명 및 학과장 서명을 받아 제출해야 인정함)\n⑥ 군입대 휴학은 일반휴학 학기에 합산하지 않습니다.\n⑦ 입대 대기로 일반휴학을 신청한 자는 입영통지서(소집통지서)가 발급된 이후 군입대 휴학으로 전환해야 합니다.",
+          "score": 0.5556704058987563,
+          "chunkId": 8938
+        },
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 41,
+          "pageEnd": 41,
+          "heading": "9. 복학 > 2) 일반휴학, 창업휴학 및 임신·출산·육아 휴학자 복학 신청",
+          "content": "9. 복학 > 2) 일반휴학, 창업휴학 및 임신·출산·육아 휴학자 복학 신청\n\n복학 신청\n⇨\n수강신청\n⇨ 등록금납부 ⇨\n복학 확인\n학교 홈페이지\n(한신종합정보 > 인트라넷 >\n학부생서비스 > 학적 >\n복학 신청)\n※인터넷으로만 신청\n복학 신청 후 가능\n등록금납부 > 승인(재학)\n등록금 미납 > 미승인(휴학)\n*복학 신청 결과조회 확인",
+          "score": 0.5534001273333397,
+          "chunkId": 8940
+        },
+        {
+          "document": "휴학 안내",
+          "pageStart": 2,
+          "pageEnd": 2,
+          "heading": "1. 일반휴학, 임신출산육아휴학, 창업휴학",
+          "content": "1. 일반휴학, 임신출산육아휴학, 창업휴학",
+          "score": 0.5442868857124343,
+          "chunkId": 8072
+        }
+      ],
+      "firstRelevantRank": 1,
+      "recallAtK": 1.0,
+      "statusCorrect": true,
+      "missingKeywords": [],
+      "forbiddenPhrases": [],
+      "forbiddenPatterns": [],
+      "failedFacts": [],
+      "citationsValid": true,
+      "sourcePrecision": 1.0,
+      "millis": 22252,
+      "passed": true
+    },
+    {
+      "id": "phone-guard-leave-where",
+      "question": "휴학 신청은 어디서 해?",
+      "expectedStatus": "ANSWERED",
+      "status": "ANSWERED",
+      "response": {
+        "answer": "휴학은 학교 홈페이지에서 **한신종합정보 > 인트라넷 > 학사 > 학적 > 휴학 신청**으로 들어가 신청하면 됩니다. 신청 사유를 입력하고, 신청서를 출력해 보호자 연서와 학과(부)장 면담 서명을 받은 뒤 학과 조교실에 제출해야 합니다. 신청 기간에만 웹에서 휴학 신청 항목이 보이므로 기간을 확인하세요.",
+        "status": "ANSWERED",
+        "sources": [
+          {
+            "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+            "pageStart": 40,
+            "pageEnd": 40,
+            "sourceUrl": "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do"
+          }
+        ],
+        "retrieval": {
+          "topK": 5,
+          "returnedChunkCount": 5
+        },
+        "clarification": null,
+        "links": []
+      },
+      "metrics": {
+        "embeddingMillis": 462,
+        "searchMillis": 56,
+        "generationMillis": 2575,
+        "inputTokens": 3504,
+        "outputTokens": 117
+      },
+      "criteria": {
+        "department": null,
+        "admissionYear": null,
+        "academicYear": null,
+        "documentTypes": [],
+        "referenceDate": "2026-10-06"
+      },
+      "criteriaCorrect": true,
+      "retrieved": [
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 40,
+          "pageEnd": 40,
+          "heading": "8. 휴학 > 1) 휴학 신청 안내",
+          "content": "8. 휴학 > 1) 휴학 신청 안내\n\n① 신청 기간 : 1월, 3월, 7월, 9월 초(자세한 기간은 학교 홈페이지 학사공지에 안내됩니다.)\n② 일반휴학은 1년 또는 1학기 단위로 실시하되 재학 기간 중 통산 6학기(신입학 6학기/편입학 3학기)를 초과하\n지 못합니다. 휴학 연장을 원할 경우 다시 신청해야 합니다. ③ 창업휴학 및 임신·출산·육아휴학은 최대 2년까지 가능하며, 일반휴학 학기에 합산하지 않습니다. ④ 창업휴학 및 임신·출산·육아휴학은 신청서 외에 증빙서류를 제출하셔야 합니다. (창업 : 사업자등록증 ‒ 기업대표인 경우에 한함, 창업휴학계획서, 필요시 기타 증빙자료\n/임신· 출산· 육아 휴학 : 병원진단서 및 가족관계증명서)\n⑤ 창업휴학은 창업 교육 운영위원회 심의(약 1개월 소요) 후 휴학 승인을 결정하며, 심의 결과 휴학이 거부될\n수 있습니다.",
+          "score": 0.6014627146233912,
+          "chunkId": 8934
+        },
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 41,
+          "pageEnd": 41,
+          "heading": "9. 복학 > 2) 일반휴학, 창업휴학 및 임신·출산·육아 휴학자 복학 신청",
+          "content": "9. 복학 > 2) 일반휴학, 창업휴학 및 임신·출산·육아 휴학자 복학 신청\n\n복학 신청\n⇨\n수강신청\n⇨ 등록금납부 ⇨\n복학 확인\n학교 홈페이지\n(한신종합정보 > 인트라넷 >\n학부생서비스 > 학적 >\n복학 신청)\n※인터넷으로만 신청\n복학 신청 후 가능\n등록금납부 > 승인(재학)\n등록금 미납 > 미승인(휴학)\n*복학 신청 결과조회 확인",
+          "score": 0.5530879426243113,
+          "chunkId": 8940
+        },
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 40,
+          "pageEnd": 40,
+          "heading": "8. 휴학 > 2) 휴학 절차 안내 (일반/ 임신·출산·육아/창업)",
+          "content": "8. 휴학 > 2) 휴학 절차 안내 (일반/ 임신·출산·육아/창업)\n\n학교 홈페이지\n(한신종합정보 > 인트라넷 >\n학사 > 학적 > 휴학 신청)\n신청 사유 필수\n휴학 신청\n보호자 연서, 학과(부)장\n면담(서명 필) 후\n학과 조교실 제출\n신청서 출력\n신청 중 > 미승인\n휴학 처리 > 승인\n*앞 단계 미제출자는\n불가 처리함\n휴학 결과조회\n학적조회에서\n“처리”상태 확인\n(한신종합정보 > 인트라넷 >\n학사 > 학적 > 휴학 신청\n결과조회)\n최종 확인\n※ 일반휴학, 창업휴학 및 임신·출산·육아휴학은 신청 기간 외에는 웹에서 신청 항목이 보이지 않습니다. (일정\n및 기간을 확인 후 신청하세요.)",
+          "score": 0.5522817857365921,
+          "chunkId": 8936
+        },
+        {
+          "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+          "pageStart": 41,
+          "pageEnd": 41,
+          "heading": "9. 복학 > 3) 군입대휴학자 복학 신청",
+          "content": "9. 복학 > 3) 군입대휴학자 복학 신청\n\n복학 신청\n⇨\n파일 첨부\n⇨\n수강신청\n⇨ 등록금\n납부\n⇨\n복학 확인\n학교 홈페이지\n(한신종합정보 > 인트라넷 >\n학부생서비스 > 학적 >\n복학 신청)\n※인터넷으로만 신청\n전역증\n(주민등록초본: 병역사항 명시)\n스캔(사진)하여 파일 첨부\n복학 신청\n후 가능",
+          "score": 0.5144612806108195,
+          "chunkId": 8941
+        },
+        {
+          "document": "휴학 안내",
+          "pageStart": 2,
+          "pageEnd": 3,
+          "heading": "2. 군입대 휴학",
+          "content": "2. 군입대 휴학\n\n(인트라넷 > 학부생서비스 > 학적 > 휴학취소원 출력, 작성 후 교무팀에 제출)\n\n휴학 취소는 학기 초 1/4선 이내 기간만 가능합니다. 군입대휴학 후 귀향조치되거나 입영연기 조치된 경우에는 절차에 따라 휴학취소원을 제출하고 일반휴학 또는 복학을\n해야합니다. 중도휴학\n등록 후 수업일수 1/4선 이후에 학업을 계속할 수 없는 특별한 사유가 있는 경우에는 학과장의 의견서를 첨부하여 총장\n의 허가를 얻어 휴학할 수 있습니다. 단 질병, 임신출산, 군입대 외 사유로 인한 휴학은 학사력에 의한 중간고사기간 이\n전 신청자에 한해 가능합니다. 특별휴학\n일반휴학은 통산6학기(편입생 3학기)를 초과하지 못합니다. 단 총장이 인정하는 부득이한 사유가 있는 경우 1개 학기에\n한하여 특별휴학을 신청할 수 있습니다. 관련규정\n한신대학교 학칙 제21조~23조\n학사에 관한 내규 제28조~32조\nCopyright 2017 Hanshin University. All Rights Reserved.",
+          "score": 0.5129324053070997,
+          "chunkId": 8074
+        }
+      ],
+      "firstRelevantRank": 1,
+      "recallAtK": 1.0,
+      "statusCorrect": true,
+      "missingKeywords": [],
+      "forbiddenPhrases": [],
+      "forbiddenPatterns": [],
+      "failedFacts": [],
+      "citationsValid": true,
+      "sourcePrecision": 1.0,
+      "millis": 3102,
+      "passed": true
+    }
+  ]
+}

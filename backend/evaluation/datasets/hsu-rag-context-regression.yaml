@@ -1,0 +1,69 @@
+# Targeted regression rubric, stricter than the frozen 45+10 page-only datasets.
+version: 1
+cases:
+  - id: context-double-major-eligibility
+    category: SIMPLE_FACT
+    question: "복수전공은 언제부터 신청할 수 있어?"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "2026 한신대학교 신·편입생 대학생활 가이드북", pages: [38], headingPattern: "복수전공.*신청 자격", contentPattern: "2학기 이상 마친" }
+    expectedFacts:
+      - { label: "신청 자격 2학기", value: "2", unit: "학기" }
+    forbiddenPhrases: ["3월 초와 9월 초", "3월 초, 9월 초"]
+  - id: context-older-double-major
+    category: FILTER
+    question: "21학번인데 복수전공 신청 자격은 어떻게 돼?"
+    expectedCriteria: { admissionYear: 2021 }
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "2026 한신대학교 신·편입생 대학생활 가이드북", pages: [38], headingPattern: "복수전공.*신청 자격", contentPattern: "2학기 이상 마친" }
+    expectedFacts:
+      - { label: "신청 자격 2학기", value: "2", unit: "학기" }
+  - id: context-mandatory
+    category: FILTER
+    question: "2026학번 사회복지학 졸업요건에 다전공이 꼭 포함돼?"
+    expectedCriteria: { department: "사회복지학", admissionYear: 2026 }
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "2026 한신대학교 신·편입생 대학생활 가이드북", pages: [16, 17], contentPattern: "2025학년도 신입생부터 다전공 이수가 필수" }
+    expectedKeywords: ["필수", "외국인"]
+    forbiddenPhrases: ["필수가 아닙니다", "필수는 아닙니다", "선택 사항입니다"]
+  - id: context-leave-first-semester
+    category: SIMPLE_FACT
+    question: "1학년 1학기에도 일반휴학을 신청할 수 있어?"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "휴학 안내", pages: [1, 2], group: leave, contentPattern: "4주" }
+      - { document: "2026 한신대학교 신·편입생 대학생활 가이드북", pages: [40], group: leave, headingPattern: "휴학", contentPattern: "4주" }
+    expectedFacts:
+      - { label: "질병 예외 4주", value: "4", unit: "주" }
+    forbiddenPhrases: ["2학기 이상 마친 자", "두 학기 이상 마쳐야"]
+  - id: context-practical-time-and-venue
+    category: MULTI_DOCUMENT
+    question: "정시 실기고사는 언제, 어디서 봐?"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "2026학년도 한신대학교 정시 신입생 모집요강", pages: [8, 11], group: time, contentPattern: "2026\\.\\s*1\\.\\s*9" }
+      - { document: "2026학년도 한신대학교 정시 신입생 모집요강", pages: [8], group: venue, contentPattern: "장소.*한울관" }
+    expectedKeywords: ["한울관"]
+  - id: context-grad-cs
+    category: ABBREVIATION
+    question: "컴공 21학번 졸업요건 알려줘"
+    expectedCriteria: { department: "컴퓨터공학부", admissionYear: 2021 }
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)", pages: [3], contentPattern: "컴퓨터공학부" }
+    expectedFacts:
+      - { label: "단일전공 72학점", attributePattern: "단일", value: "72", unit: "학점" }
+  - id: context-grad-social
+    category: ABBREVIATION
+    question: "사복 23학번 졸업요건 알려줘"
+    expectedCriteria: { department: "사회복지학", admissionYear: 2023 }
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)", pages: [1], contentPattern: "사회복지학" }
+    expectedFacts:
+      - { label: "졸업학점 130", attributePattern: "졸업", value: "130", unit: "학점" }

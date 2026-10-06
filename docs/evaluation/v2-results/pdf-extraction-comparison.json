@@ -1,0 +1,172 @@
+[
+  {
+    "file": "휴학.pdf",
+    "pageCount": 3,
+    "legacyPageCount": 3,
+    "chunkCount": 9,
+    "legacyChunkCount": 10,
+    "exactChunks": 6,
+    "algorithms": [
+      "heading-paragraph-v4"
+    ],
+    "maxTokens": 500,
+    "nulCount": 0
+  },
+  {
+    "file": "복학.pdf",
+    "pageCount": 2,
+    "legacyPageCount": 2,
+    "chunkCount": 5,
+    "legacyChunkCount": 5,
+    "exactChunks": 3,
+    "algorithms": [
+      "heading-paragraph-v4"
+    ],
+    "maxTokens": 500,
+    "nulCount": 0
+  },
+  {
+    "file": "수강신청.pdf",
+    "pageCount": 2,
+    "legacyPageCount": 2,
+    "chunkCount": 5,
+    "legacyChunkCount": 5,
+    "exactChunks": 2,
+    "algorithms": [
+      "heading-paragraph-v4"
+    ],
+    "maxTokens": 500,
+    "nulCount": 0
+  },
+  {
+    "file": "시험 및 성적.pdf",
+    "pageCount": 3,
+    "legacyPageCount": 3,
+    "chunkCount": 5,
+    "legacyChunkCount": 5,
+    "exactChunks": 4,
+    "algorithms": [
+      "heading-paragraph-v4"
+    ],
+    "maxTokens": 499,
+    "nulCount": 0
+  },
+  {
+    "file": "장학제도.pdf",
+    "pageCount": 4,
+    "legacyPageCount": 4,
+    "chunkCount": 15,
+    "legacyChunkCount": 16,
+    "exactChunks": 2,
+    "algorithms": [
+      "heading-paragraph-v4"
+    ],
+    "maxTokens": 500,
+    "nulCount": 0
+  },
+  {
+    "file": "graduateCredit(졸업학점2019~2022학번).pdf",
+    "pageCount": 4,
+    "legacyPageCount": 4,
+    "chunkCount": 16,
+    "legacyChunkCount": 16,
+    "exactChunks": 0,
+    "algorithms": [
+      "heading-paragraph-v4"
+    ],
+    "maxTokens": 500,
+    "nulCount": 0
+  },
+  {
+    "file": "graduateCredit(졸업학점2023~2025학번).pdf",
+    "pageCount": 3,
+    "legacyPageCount": 3,
+    "chunkCount": 14,
+    "legacyChunkCount": 14,
+    "exactChunks": 0,
+    "algorithms": [
+      "heading-paragraph-v4"
+    ],
+    "maxTokens": 500,
+    "nulCount": 0
+  },
+  {
+    "file": "2026 신편입생 대학생활 가이드북 - 내지(최종) 게시.pdf",
+    "pageCount": 112,
+    "legacyPageCount": 112,
+    "chunkCount": 304,
+    "legacyChunkCount": 315,
+    "exactChunks": 67,
+    "algorithms": [
+      "heading-paragraph-v4"
+    ],
+    "maxTokens": 500,
+    "nulCount": 0
+  },
+  {
+    "file": "2026_한신대_정시신입생_모집요강.pdf",
+    "pageCount": 29,
+    "legacyPageCount": 29,
+    "chunkCount": 113,
+    "legacyChunkCount": 124,
+    "exactChunks": 21,
+    "algorithms": [
+      "heading-paragraph-v4"
+    ],
+    "maxTokens": 500,
+    "nulCount": 0
+  },
+  {
+    "file": "교내 전화번호.pdf",
+    "pageCount": 17,
+    "legacyPageCount": 17,
+    "chunkCount": 216,
+    "legacyChunkCount": 216,
+    "exactChunks": 213,
+    "algorithms": [
+      "heading-paragraph-v4",
+      "phone-directory-row-v1"
+    ],
+    "maxTokens": 397,
+    "nulCount": 0
+  },
+  {
+    "file": "출결.pdf",
+    "pageCount": 2,
+    "legacyPageCount": 2,
+    "chunkCount": 2,
+    "legacyChunkCount": 2,
+    "exactChunks": 1,
+    "algorithms": [
+      "heading-paragraph-v4"
+    ],
+    "maxTokens": 428,
+    "nulCount": 0
+  },
+  {
+    "file": "학사일정_2026년.pdf",
+    "pageCount": 5,
+    "legacyPageCount": 5,
+    "chunkCount": 57,
+    "legacyChunkCount": 57,
+    "exactChunks": 57,
+    "algorithms": [
+      "academic-calendar-event-v1"
+    ],
+    "maxTokens": 92,
+    "nulCount": 0
+  },
+  {
+    "file": "학사일정_2027년.pdf",
+    "pageCount": 2,
+    "legacyPageCount": 2,
+    "chunkCount": 11,
+    "legacyChunkCount": 2,
+    "exactChunks": 0,
+    "algorithms": [
+      "academic-calendar-event-v1"
+    ],
+    "maxTokens": 74,
+    "nulCount": 0
+  }
+]

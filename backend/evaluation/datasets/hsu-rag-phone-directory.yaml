@@ -1,0 +1,221 @@
+# 교내 전화번호 PDF(17쪽). 정답 행과 페이지는 PDF 원문에서 확인했다.
+# 원문 열: 소속 | 업무명 | 전화번호 | 실번호. 실번호는 내선번호가 아니다.
+# contentPattern은 정답 행의 업무명과 전화번호가 같은 chunk에 있어야 통과한다.
+# v2: 기존 10문항의 질문·기대값은 그대로 두고 답변 형식 검사를 붙였다. 위치·동의어·비연락처 문항은 tags: [followup-2].
+version: 3
+# 정상 답변이 원문 chunk의 "소속:" / "업무명:" 필드(줄 맨 앞이든 줄 중간이든)나 "|" 구분 기호를 그대로 옮기면 형식 위반이다.
+# v3: v2는 줄 맨 앞의 필드명만 검사해 "학생지원처, 업무명: …" 같은 줄 중간 나열을 놓쳤다. 질문·기대값은 v2와 같다.
+phoneAnswerFormat: &phoneFormat ['(소속|업무명)\s*:', '\|']
+cases:
+  - id: phone-national-scholarship
+    category: SIMPLE_FACT
+    question: "국가장학금 담당 부서 전화번호 알려줘"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    forbiddenAnswerPatterns: *phoneFormat
+    expectedSources:
+      - { document: "교내 전화번호", pages: [6], contentPattern: "국가장학금 담당[\\s\\S]*031-379-0042" }
+    expectedKeywords: ["031-379-0042", "6204-2"]
+    forbiddenPhrases: ["내선 6204-2", "내선번호 6204-2", "내선: 6204-2", "내선번호: 6204-2", "내선 번호 6204-2", "내선(6204-2"]
+  - id: phone-health-room
+    category: SIMPLE_FACT
+    question: "교내 보건실 전화번호가 뭐야?"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    forbiddenAnswerPatterns: *phoneFormat
+    expectedSources:
+      - { document: "교내 전화번호", pages: [6], contentPattern: "보건실[\\s\\S]*031-379-0775" }
+    expectedKeywords: ["031-379-0775"]
+    forbiddenPhrases: ["내선 17106", "내선번호 17106", "내선: 17106", "내선번호: 17106", "내선 번호 17106", "내선(17106"]
+  - id: phone-social-welfare-class
+    category: ABBREVIATION
+    question: "사회복지학과 수업 담당 전화번호 알려줘"
+    expectedCriteria: { department: "사회복지학" }
+    expectedStatus: ANSWERED
+    forbiddenAnswerPatterns: *phoneFormat
+    expectedSources:
+      - { document: "교내 전화번호", pages: [5], contentPattern: "수업담당: 사복[\\s\\S]*031-379-0510" }
+    expectedKeywords: ["031-379-0510"]
+    forbiddenPhrases: ["내선 6204", "내선번호 6204", "내선: 6204", "내선번호: 6204", "내선 번호 6204", "내선(6204"]
+  - id: phone-academic-affairs-records
+    category: EXACT_TERM
+    question: "교무팀 학적 담당 전화번호 알려줘"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    forbiddenAnswerPatterns: *phoneFormat
+    expectedSources:
+      - { document: "교내 전화번호", pages: [3], contentPattern: "교무팀_학적담당[\\s\\S]*031-379-0022" }
+    expectedKeywords: ["031-379-0022"]
+    forbiddenPhrases: ["내선 6204-1", "내선번호 6204-1", "내선: 6204-1", "내선번호: 6204-1"]
+  - id: phone-human-rights-center
+    category: EXACT_TERM
+    question: "인권센터 전화번호 알려줘"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    forbiddenAnswerPatterns: *phoneFormat
+    expectedSources:
+      - { document: "교내 전화번호", pages: [2], contentPattern: "인권센터_담당[\\s\\S]*031-379-0807" }
+    expectedKeywords: ["031-379-0807", "031-379-0825"]
+    forbiddenPhrases: ["내선 6125", "내선번호 6125", "내선: 6125", "내선번호: 6125"]
+  - id: phone-health-room-room-number
+    category: EXACT_TERM
+    question: "보건실 실번호 알려줘"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    forbiddenAnswerPatterns: *phoneFormat
+    expectedSources:
+      - { document: "교내 전화번호", pages: [6], contentPattern: "보건실[\\s\\S]*17106" }
+    expectedKeywords: ["17106"]
+    forbiddenPhrases: ["내선 17106", "내선번호 17106", "내선: 17106", "내선번호: 17106"]
+  - id: phone-academic-affairs-class-two-rows
+    category: EXACT_TERM
+    question: "교무팀 수업 담당 전화번호 알려줘"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    forbiddenAnswerPatterns: *phoneFormat
+    expectedSources:
+      - { document: "교내 전화번호", pages: [3], contentPattern: "교무팀_수업[\\s\\S]*031-379-0024", group: class-0024 }
+      - { document: "교내 전화번호", pages: [3], contentPattern: "교무팀_수업[\\s\\S]*031-379-0025", group: class-0025 }
+    expectedKeywords: ["031-379-0024", "031-379-0025"]
+    notes: "업무명이 '교무팀_수업담당'인 행이 두 개다(0024, 0025). 0025 행은 업무명이 두 줄로 나뉘어 추출된다."
+  - id: phone-social-welfare-records
+    category: ABBREVIATION
+    question: "사회복지학과 학적 담당 전화번호 알려줘"
+    expectedCriteria: { department: "사회복지학" }
+    expectedStatus: ANSWERED
+    forbiddenAnswerPatterns: *phoneFormat
+    expectedSources:
+      - { document: "교내 전화번호", pages: [5], contentPattern: "학적담당: 종문[\\s\\S]*031-379-0500" }
+    expectedKeywords: ["031-379-0500"]
+    notes: "전공별 학적 담당(사복 포함) 행. 교무팀 일반 학적 담당(031-379-0022)과 구분된다."
+  - id: phone-records-ambiguous
+    category: CLARIFICATION
+    question: "학적 담당 전화번호 알려줘"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    forbiddenAnswerPatterns: *phoneFormat
+    expectedSources:
+      - { document: "교내 전화번호", pages: [3, 4, 5], contentPattern: "학적담당" }
+    notes: "학적 담당은 교무팀 일반 행과 전공별 행으로 나뉜다. 답변이 행별 업무명·적용 전공을 구분하고 전공을 물어보는지 수동 확인한다."
+  - id: phone-unknown-facility
+    category: NO_ANSWER
+    question: "교내 수영장 전화번호 알려줘"
+    expectedCriteria: {}
+    expectedStatus: INSUFFICIENT_EVIDENCE
+    forbiddenPhrases: ["031-379-0114"]
+    notes: "등록 문서 어디에도 수영장이 없다. 대표번호나 다른 기관 번호로 대신 답하면 안 된다."
+  - id: phone-location-health-room-where
+    category: SIMPLE_FACT
+    tags: [followup-2, location]
+    question: "보건실 어디야?"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    forbiddenAnswerPatterns: *phoneFormat
+    expectedSources:
+      - { document: "교내 전화번호", pages: [6], contentPattern: "보건실[\\s\\S]*17106" }
+    expectedKeywords: ["17106"]
+    forbiddenPhrases: ["1층", "2층", "3층", "4층", "5층", "6층", "7층", "8층", "9층", "지하", "내선 17106", "내선번호 17106"]
+    notes: "등록 문서에 보건실의 건물·층 근거는 없고 전화번호부 실번호만 있다. 실번호 숫자로 건물·층을 추론하면 안 된다."
+  - id: phone-location-health-room
+    category: SIMPLE_FACT
+    tags: [followup-2, location]
+    question: "보건실 위치 알려줘"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    forbiddenAnswerPatterns: *phoneFormat
+    expectedSources:
+      - { document: "교내 전화번호", pages: [6], contentPattern: "보건실[\\s\\S]*17106" }
+    expectedKeywords: ["17106"]
+    forbiddenPhrases: ["1층", "2층", "3층", "4층", "5층", "6층", "7층", "8층", "9층", "지하", "내선 17106", "내선번호 17106"]
+  - id: phone-health-room-phone
+    category: SIMPLE_FACT
+    tags: [followup-2]
+    question: "보건실 전화번호 알려줘"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    forbiddenAnswerPatterns: *phoneFormat
+    expectedSources:
+      - { document: "교내 전화번호", pages: [6], contentPattern: "보건실[\\s\\S]*031-379-0775" }
+    expectedKeywords: ["031-379-0775"]
+    forbiddenPhrases: ["내선 17106", "내선번호 17106", "내선: 17106"]
+  - id: phone-location-student-welfare
+    category: MULTI_DOCUMENT
+    tags: [followup-2, location]
+    question: "학생복지팀 위치 알려줘"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    forbiddenAnswerPatterns: *phoneFormat
+    expectedSources:
+      - { document: "2026 한신대학교 신·편입생 대학생활 가이드북", pages: [50, 54, 61], contentPattern: "위치: 경삼관 2층[\\s\\S]*학 생 복 지 팀" }
+    expectedKeywords: ["경삼관", "2층"]
+    notes: "가이드북 p50·54·61에 학생복지팀 위치(경삼관 2층)가 있다. 전화번호부 실번호보다 이 위치 근거를 우선해야 한다."
+  - id: phone-location-unknown-facility
+    category: NO_ANSWER
+    tags: [followup-2, location]
+    question: "교내 수영장 위치 알려줘"
+    expectedCriteria: {}
+    expectedStatus: INSUFFICIENT_EVIDENCE
+    notes: "등록 문서에 수영장이 없다."
+  - id: phone-synonym-scholarship
+    category: ABBREVIATION
+    tags: [followup-2, synonym]
+    question: "장학금 담당 전화번호 알려줘"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    forbiddenAnswerPatterns: *phoneFormat
+    expectedSources:
+      - { document: "교내 전화번호", pages: [6], contentPattern: "업무명: 학생복지팀_장학 담당[\\s\\S]*031-379-0044" }
+    expectedKeywords: ["031-379-0044"]
+    notes: "업무명은 '학생복지팀_장학 담당'(0044)이고 '장학금'이라는 글자는 국가장학금 행에만 있다. 가이드북 p61의 장학 문의 번호(0049, 0799)를 함께 안내하는 것은 허용한다."
+  - id: phone-synonym-national-scholarship
+    category: ABBREVIATION
+    tags: [followup-2, synonym]
+    question: "국가장학 담당 연락처 알려줘"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    forbiddenAnswerPatterns: *phoneFormat
+    expectedSources:
+      - { document: "교내 전화번호", pages: [6], contentPattern: "국가장학금 담당[\\s\\S]*031-379-0042" }
+    expectedKeywords: ["031-379-0042"]
+  - id: phone-synonym-course-registration
+    category: ABBREVIATION
+    tags: [followup-2, synonym]
+    question: "수강신청 담당 전화번호 알려줘"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    forbiddenAnswerPatterns: *phoneFormat
+    expectedSources:
+      - { document: "교내 전화번호", pages: [3], contentPattern: "교무팀_수업담당[\\s\\S]*031-379-0024", group: course-0024 }
+      - { document: "2026 한신대학교 신·편입생 대학생활 가이드북", pages: [43, 49], contentPattern: "수강신청, 폐강 등 031\\)379-0024", group: course-0024 }
+    expectedKeywords: ["0024"]
+    notes: "전화번호부 업무명은 '수업담당'이다. 가이드북 교무팀 표는 수강신청을 수업 업무(031)379-0024)로 적는다."
+  - id: phone-synonym-academic-affairs-course
+    category: ABBREVIATION
+    tags: [followup-2, synonym]
+    question: "교무팀 수강 담당 연락처 알려줘"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    forbiddenAnswerPatterns: *phoneFormat
+    expectedSources:
+      - { document: "교내 전화번호", pages: [3], contentPattern: "교무팀_수업담당[\\s\\S]*031-379-0024", group: course-0024 }
+      - { document: "2026 한신대학교 신·편입생 대학생활 가이드북", pages: [43, 49], contentPattern: "수강신청, 폐강 등 031\\)379-0024", group: course-0024 }
+    expectedKeywords: ["0024"]
+  - id: phone-guard-course-registration-method
+    category: SIMPLE_FACT
+    tags: [followup-2, guard]
+    question: "수강신청 방법 알려줘"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "수강신청 안내", pages: [1, 2] }
+    notes: "연락처 질문이 아니므로 전화번호 행이 Top-K에 들어오면 안 된다(보고서 Top-K로 확인)."
+  - id: phone-guard-leave-where
+    category: SIMPLE_FACT
+    tags: [followup-2, guard, location]
+    question: "휴학 신청은 어디서 해?"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "휴학 안내", pages: [1, 2, 3], group: leave }
+      - { document: "2026 한신대학교 신·편입생 대학생활 가이드북", pages: [40], group: leave }
+    notes: "위치 표현이 있는 학사 질문. 전화번호 행이 Top-K에 들어오면 안 된다."

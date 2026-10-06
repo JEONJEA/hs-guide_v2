@@ -1,0 +1,40 @@
+version: 1
+cases:
+- id: leave-first-semester
+  category: SIMPLE_FACT
+  question: 1학년 1학기에도 일반휴학을 신청할 수 있어?
+  expectedCriteria: {}
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 휴학 안내
+    pages:
+    - 1
+    - 2
+    group: first-semester
+  - document: 2026 한신대학교 신·편입생 대학생활 가이드북
+    pages:
+    - 40
+    group: first-semester
+  expectedKeywords:
+  - 4주
+- id: phone-guard-leave-where
+  category: SIMPLE_FACT
+  tags:
+  - followup-2
+  - guard
+  - location
+  question: 휴학 신청은 어디서 해?
+  expectedCriteria: {}
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 휴학 안내
+    pages:
+    - 1
+    - 2
+    - 3
+    group: leave
+  - document: 2026 한신대학교 신·편입생 대학생활 가이드북
+    pages:
+    - 40
+    group: leave
+  notes: 위치 표현이 있는 학사 질문. 전화번호 행이 Top-K에 들어오면 안 된다.

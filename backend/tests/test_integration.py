@@ -1,0 +1,306 @@
+from hashlib import sha256
+from uuid import uuid4
+import pytest
+from fastapi.testclient import TestClient
+from hsu_guide.api.app import create_app
+from hsu_guide.api.errors import ApiError
+from hsu_guide.api.models import Metadata
+from hsu_guide.ingestion.pdf import inspect_pdf, extract
+from hsu_guide.ingestion.chunking import Draft
+from hsu_guide.services import build_services
+
+pytestmark = pytest.mark.integration
+
+
+def synthetic_pdf(text="Test evidence"):
+    stream = f"BT /F1 12 Tf 40 100 Td ({text}) Tj ET".encode()
+    objects = [
+        b"<< /Type /Catalog /Pages 2 0 R >>",
+        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 200] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+        b"<< /Length " + str(len(stream)).encode() + b" >>\nstream\n" + stream + b"\nendstream",
+    ]
+    result = b"%PDF-1.4\n"
+    offsets = [0]
+    for i, obj in enumerate(objects, 1):
+        offsets.append(len(result))
+        result += f"{i} 0 obj\n".encode() + obj + b"\nendobj\n"
+    start = len(result)
+    result += b"xref\n0 6\n0000000000 65535 f \n" + b"".join(
+        f"{off:010d} 00000 n \n".encode() for off in offsets[1:]
+    )
+    return result + f"trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n{start}\n%%EOF\n".encode()
+
+
+class FakeModels:
+    def __init__(self):
+        self.fail = False
+
+    def embed_documents(self, texts):
+        if self.fail:
+            raise ApiError(503, "EMBEDDING_UNAVAILABLE", "test failure")
+        return [[1.0] + [0.0] * 1535 for _ in texts]
+
+
+@pytest.fixture
+def services(db_settings):
+    services = build_services(db_settings)
+    services.db.open()
+    services.documents.models = FakeModels()
+    try:
+        yield services
+    finally:
+        services.db.close()
+
+
+@pytest.fixture
+def search_corpus(services):
+    # Fixed vectors make SQL filtering/ranking reproducible without an API call or
+    # the service corpus. Six closer calendar rows can fill the entire Top-K.
+    query_vector = [1.0] + [0.0] * 1535
+    guide_vector = [0.8, 0.6] + [0.0] * 1534
+    examples = [
+        (
+            Metadata(title="졸업학점 2019~2022", document_type="GRADUATION_REQUIREMENTS",
+                     category="졸업", source_url="https://www.hs.ac.kr/",
+                     admission_year_from=2019, admission_year_to=2022),
+            ["컴퓨터공학부 졸업학점 130학점"], query_vector,
+        ),
+        (
+            Metadata(title="졸업학점 2023~2025", document_type="GRADUATION_REQUIREMENTS",
+                     category="졸업", source_url="https://www.hs.ac.kr/",
+                     admission_year_from=2023, admission_year_to=2025),
+            ["컴퓨터공학부 졸업학점 130학점"], query_vector,
+        ),
+        (
+            Metadata(title="2026 대학생활 가이드북", document_type="STUDENT_LIFE_GUIDE",
+                     category="대학생활", source_url="https://www.hs.ac.kr/", academic_year=2026),
+            ["기숙사 입사비: 715,000원"], guide_vector,
+        ),
+        (
+            Metadata(title="2026 정시 모집요강", document_type="ADMISSION_GUIDE",
+                     category="입학", source_url="https://www.hs.ac.kr/", academic_year=2026),
+            ["정시 원서접수 기간 안내"], guide_vector,
+        ),
+        (
+            Metadata(title="2026 학사일정", document_type="ACADEMIC_GUIDE",
+                     category="학사일정", source_url="https://www.hs.ac.kr/", academic_year=2026),
+            [f"학사일정 일반 행사 {i}" for i in range(6)], query_vector,
+        ),
+    ]
+    for metadata, texts, vector in examples:
+        store = services.documents.store
+        row = store.claim(metadata, "fixture.pdf", sha256(metadata.title.encode()).hexdigest())
+        chunks = [
+            Draft(text, text, i + 1, i + 1, i, 20, metadata.model_dump(mode="json", by_alias=True))
+            for i, text in enumerate(texts)
+        ]
+        store.complete(row["id"], row["processing_attempt"], len(texts), chunks, [vector] * len(texts))
+    return query_vector
+
+
+def metadata():
+    return Metadata(
+        title="v2-test-" + str(uuid4()),
+        document_type="GUIDE",
+        category="test",
+        source_url="https://www.hs.ac.kr/",
+    )
+
+
+def test_registered_failure_retry_and_atomic_reindex(services):
+    pdf = synthetic_pdf(str(uuid4()))
+    docs = services.documents
+    m = metadata()
+    docs.models.fail = True
+    with pytest.raises(ApiError):
+        docs.register(pdf, "test.pdf", "application/pdf", m)
+    saved = [d for d in docs.store.list() if d["title"] == m.title][0]
+    assert saved["status"] == "FAILED" and saved["chunkCount"] == 0 and saved["retryable"]
+    docs.models.fail = False
+    ready = docs.retry(saved["id"], pdf, "test.pdf", "application/pdf")
+    assert ready["status"] == "READY" and ready["chunkCount"] > 0
+    with pytest.raises(ApiError) as error:
+        docs.register(pdf, "test.pdf", "application/pdf", m)
+    assert error.value.status == 409
+    old = services.db.query(
+        "SELECT id,content FROM document_chunks WHERE document_id=%(id)s", {"id": ready["id"]}
+    )
+    docs.models.fail = True
+    with pytest.raises(ApiError):
+        docs.reindex(ready["id"], pdf, "test.pdf", "application/pdf")
+    assert (
+        services.db.query(
+            "SELECT id,content FROM document_chunks WHERE document_id=%(id)s", {"id": ready["id"]}
+        )
+        == old
+    )
+    docs.models.fail = False
+    assert docs.reindex(ready["id"], pdf, "test.pdf", "application/pdf")["status"] == "READY"
+    assert (
+        services.db.query(
+            "SELECT id,content FROM document_chunks WHERE document_id=%(id)s", {"id": ready["id"]}
+        )
+        != old
+    )
+
+
+def test_expired_worker_cannot_overwrite_new_attempt(services):
+    pdf = synthetic_pdf(str(uuid4()))
+    filename, file_hash = inspect_pdf(pdf, "test.pdf", "application/pdf")
+    m = metadata()
+    store = services.documents.store
+    old = store.claim(m, filename, file_hash)
+    with services.db.connection() as conn:
+        conn.execute(
+            "UPDATE documents SET processing_started_at=CURRENT_TIMESTAMP-INTERVAL '31 minutes' WHERE id=%s",
+            (old["id"],),
+        )
+    new = store.claim(m, filename, file_hash)
+    assert new["id"] == old["id"] and new["processing_attempt"] == old["processing_attempt"] + 1
+    chunks = services.documents.chunker.chunk(extract(pdf), m)
+    vectors = FakeModels().embed_documents([c.content for c in chunks])
+    with pytest.raises(ApiError):
+        store.complete(old["id"], old["processing_attempt"], 1, chunks, vectors)
+    store.fail(old["id"], old["processing_attempt"], "old error")
+    assert store.find(new["id"])["status"] == "PROCESSING"
+    assert store.complete(new["id"], new["processing_attempt"], 1, chunks, vectors)["status"] == "READY"
+
+
+def test_vector_sql_filters_and_rank(services, search_corpus):
+    criteria = services.resolver.resolve("21학번 컴공 졸업학점")
+    criteria.reference_date = None
+    chunks = services.search.search("21학번 컴공 졸업학점", criteria, search_corpus)
+    assert chunks and all(c.document_type == "GRADUATION_REQUIREMENTS" for c in chunks)
+    assert all("2019~2022" in c.document_title for c in chunks)
+
+
+def test_http_contract_multipart_and_size(db_settings, services):
+    db_settings.db_validate_on_start = False
+    app = create_app(db_settings, services)
+    with TestClient(app) as client:
+        assert client.get("/health").status_code == 200
+        assert client.get("/api/documents").json() == []
+        bad = client.post("/api/chat", json={"question": " "})
+        assert bad.status_code == 400 and bad.json()["code"] == "VALIDATION_FAILED"
+        assert bad.json()["traceId"] == bad.headers["x-trace-id"]
+        pure = client.post("/api/chat", json={"question": "SW중심대학 홈페이지 알려줘"})
+        assert (
+            pure.status_code == 200 and pure.json()["status"] == "ANSWERED" and pure.json()["sources"] == []
+        )
+        assert (
+            client.post(
+                "/api/chat", json={"question": "21학번 졸업학점", "filters": {"admissionYear": 2023}}
+            ).status_code
+            == 400
+        )
+        response = client.post(
+            "/api/documents",
+            files={
+                "file": ("test.pdf", synthetic_pdf(str(uuid4())), "application/pdf"),
+                "metadata": ("blob", metadata().model_dump_json(by_alias=True), "application/json"),
+            },
+        )
+        assert response.status_code == 201 and response.json()["status"] == "READY"
+        assert "createdAt" in response.json()
+        missing = client.post(
+            "/api/documents", files={"file": ("test.pdf", synthetic_pdf(), "application/pdf")}
+        )
+        assert missing.status_code == 400 and missing.json()["code"] == "MISSING_REQUEST_PART"
+        too_big = client.post(
+            "/api/documents", content=b"x", headers={"Content-Length": str(22 * 1024 * 1024)}
+        )
+        assert too_big.status_code == 413
+        listed = client.get("/api/documents").json()
+        assert len(listed) == 1 and listed[0]["id"] == response.json()["id"]
+
+
+def test_malformed_json_and_openapi_shapes(db_settings, services):
+    db_settings.db_validate_on_start = False
+    with TestClient(create_app(db_settings, services)) as client:
+        response = client.post("/api/chat", content="{broken", headers={"Content-Type": "application/json"})
+        assert response.status_code == 400 and response.json()["code"] == "MALFORMED_REQUEST"
+        spec = client.get("/v3/api-docs").json()
+        schema = spec["paths"]["/api/documents"]["post"]["requestBody"]["content"]["multipart/form-data"][
+            "schema"
+        ]
+        assert schema["required"] == ["file", "metadata"]
+        assert schema["properties"]["metadata"]["type"] == "object"
+        assert "sourceUrl" in schema["properties"]["metadata"]["required"]
+        assert "DocumentRegistration" in spec["components"]["schemas"]
+        assert "DocumentSummary" in spec["components"]["schemas"]
+
+
+def test_chunked_request_limit_without_content_length(db_settings, services):
+    db_settings.db_validate_on_start = False
+    with TestClient(create_app(db_settings, services)) as client:
+
+        def body():
+            yield b'--boundary\r\nContent-Disposition: form-data; name="file"; filename="big.pdf"\r\nContent-Type: application/pdf\r\n\r\n'
+            for _ in range(22):
+                yield b"x" * (1024 * 1024)
+            yield b"\r\n--boundary--\r\n"
+
+        response = client.post(
+            "/api/documents",
+            content=body(),
+            headers={"Content-Type": "multipart/form-data; boundary=boundary"},
+        )
+        assert response.status_code == 413 and response.json()["code"] == "FILE_TOO_LARGE"
+
+
+@pytest.mark.parametrize(
+    "question, source_kind, phrase",
+    [
+        ("2026학년도 1학기 기숙사 입사비는 얼마야?", "STUDENT_LIFE_GUIDE", "715,000"),
+        ("2026학년도 정시 원서접수 기간은 언제야?", "ADMISSION_GUIDE", "원서접수"),
+    ],
+)
+def test_guide_evidence_is_not_displaced_by_calendar_rows(
+    services, search_corpus, question, source_kind, phrase
+):
+    criteria = services.resolver.resolve(question)
+    chunks = services.search.search(question, criteria, search_corpus)
+    assert len(chunks) == services.search.settings.top_k
+    assert any(c.document_type == source_kind and phrase in c.content for c in chunks)
+
+
+def test_invalid_metadata_encoding_returns_bad_request(db_settings, services):
+    db_settings.db_validate_on_start = False
+    with TestClient(create_app(db_settings, services)) as client:
+        response = client.post(
+            "/api/documents",
+            files={
+                "file": ("test.pdf", synthetic_pdf(), "application/pdf"),
+                "metadata": ("blob", b"\xff", "application/json"),
+            },
+        )
+        assert response.status_code == 400 and response.json()["code"] == "MALFORMED_REQUEST"
+
+
+def test_internal_errors_preserve_trace_header_without_exposing_details(db_settings, services):
+    db_settings.db_validate_on_start = False
+
+    def broken_list():
+        raise RuntimeError("private internal detail")
+
+    services.documents.store.list = broken_list
+    with TestClient(create_app(db_settings, services)) as client:
+        response = client.get("/api/documents")
+        assert response.status_code == 500
+        assert response.headers["x-trace-id"] == response.json()["traceId"]
+        assert "private internal detail" not in response.text
+
+
+@pytest.mark.parametrize("validate_on_start", [True, False])
+def test_app_opens_its_own_pool_with_either_startup_validation_option(db_settings, validate_on_start):
+    db_settings.db_validate_on_start = validate_on_start
+    app = create_app(db_settings)
+    db = app.state.services.db
+    assert db.pool.closed
+    with TestClient(app) as client:
+        assert not db.pool.closed
+        assert client.get("/health").json() == {"status": "UP"}
+        assert client.get("/api/documents").json() == []
+    assert db.pool.closed

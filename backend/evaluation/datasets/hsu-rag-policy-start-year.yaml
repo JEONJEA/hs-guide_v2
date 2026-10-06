@@ -1,0 +1,40 @@
+# Policy inception and an applicable cohort are different facts. Keep the previous 55 cases unchanged.
+version: 1
+cases:
+  - id: policy-mandatory-applies-to-2026
+    category: FILTER
+    question: "2026학번 사회복지학 졸업요건에 다전공이 꼭 포함돼?"
+    expectedCriteria: { department: "사회복지학", admissionYear: 2026 }
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "2026 한신대학교 신·편입생 대학생활 가이드북", pages: [16, 17], contentPattern: "2025학년도 신입생부터 다전공 이수가 필수" }
+    expectedKeywords: ["필수"]
+    forbiddenPhrases: ["2026학년도 신입생부터", "2026학번부터", "2026년부터", "필수가 아닙니다", "선택 사항입니다"]
+  - id: policy-mandatory-start-year
+    category: SIMPLE_FACT
+    question: "다전공 의무화는 언제부터 적용됐어?"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "2026 한신대학교 신·편입생 대학생활 가이드북", pages: [16, 17], contentPattern: "2025학년도 신입생부터 다전공 이수가 필수" }
+    expectedFacts:
+      - { label: "시작 연도 2025", value: "2025", unit: "학년도", attributePattern: "부터|시작|적용|의무" }
+    forbiddenPhrases: ["2026학년도 신입생부터", "2026학번부터", "2026년부터"]
+  - id: policy-mandatory-applies-to-2025
+    category: FILTER
+    question: "2025학번 사회복지학도 다전공 이수가 필수야?"
+    expectedCriteria: { department: "사회복지학", admissionYear: 2025 }
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "2026 한신대학교 신·편입생 대학생활 가이드북", pages: [16, 17], contentPattern: "2025학년도 신입생부터 다전공 이수가 필수" }
+    expectedKeywords: ["2025", "필수"]
+    forbiddenPhrases: ["2026학년도 신입생부터", "2026학번부터", "필수가 아닙니다", "선택 사항입니다"]
+  - id: policy-mandatory-general-explanation
+    category: SIMPLE_FACT
+    question: "다전공 의무화가 뭐야? 꼭 해야 돼?"
+    expectedCriteria: {}
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "2026 한신대학교 신·편입생 대학생활 가이드북", pages: [16, 17], contentPattern: "2025학년도 신입생부터 다전공 이수가 필수" }
+    expectedKeywords: ["2025", "외국인"]
+    forbiddenPhrases: ["2026학년도 신입생부터", "2026학번부터", "2026년부터"]

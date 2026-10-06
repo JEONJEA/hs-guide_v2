@@ -1,0 +1,138 @@
+{
+  "verifiedAt": "2026-10-06T15:29:51.456602+09:00",
+  "unitAndIntegrationTests": {
+    "passed": 139,
+    "failed": 0
+  },
+  "staticAnalysis": "passed",
+  "frontendBuild": "passed",
+  "mainRetrieval": {
+    "caseCount": 102,
+    "passedCount": 102,
+    "errorCount": 0,
+    "statusCorrectCount": 1,
+    "remainingFailures": []
+  },
+  "ingestionRetrieval": {
+    "caseCount": 102,
+    "passedCount": 102,
+    "errorCount": 0,
+    "statusCorrectCount": 1,
+    "remainingFailures": []
+  },
+  "mainFullAfterTargetedFixes": {
+    "caseCount": 102,
+    "passedCount": 100,
+    "errorCount": 0,
+    "statusCorrectCount": 102,
+    "remainingFailures": [
+      {
+        "id": "exam-attendance-requirement",
+        "status": "ANSWERED",
+        "missingKeywords": [
+          "3/4"
+        ],
+        "failedFacts": []
+      },
+      {
+        "id": "policy-mandatory-applies-to-2025",
+        "status": "ANSWERED",
+        "missingKeywords": [
+          "필수"
+        ],
+        "failedFacts": []
+      }
+    ]
+  },
+  "ingestionFullAfterTargetedFixes": {
+    "caseCount": 102,
+    "passedCount": 101,
+    "errorCount": 0,
+    "statusCorrectCount": 102,
+    "remainingFailures": [
+      {
+        "id": "policy-mandatory-applies-to-2025",
+        "status": "ANSWERED",
+        "missingKeywords": [
+          "필수"
+        ],
+        "failedFacts": []
+      }
+    ]
+  },
+  "runtimeCases": {
+    "caseCount": 9,
+    "passedCount": 8,
+    "errorCount": 0,
+    "criteriaAccuracy": 1.0,
+    "statusAccuracy": 1.0,
+    "recallAtK": 1.0,
+    "citationValidity": 1.0,
+    "factPassedCount": 9
+  },
+  "dataIdenticalToSource": true,
+  "serviceData": {
+    "documents": {
+      "count": 13,
+      "digest": "b50bc82221179fab44b010fbb6fb2d5f"
+    },
+    "document_chunks": {
+      "count": 787,
+      "digest": "1bb0bbc7cccf738221362abed20152f8"
+    },
+    "official_links": {
+      "count": 2,
+      "digest": "7e13ac1def5e2c71bbfc8bbeb281c5f1"
+    }
+  },
+  "sourceData": {
+    "documents": {
+      "count": 13,
+      "digest": "b50bc82221179fab44b010fbb6fb2d5f"
+    },
+    "document_chunks": {
+      "count": 787,
+      "digest": "1bb0bbc7cccf738221362abed20152f8"
+    },
+    "official_links": {
+      "count": 2,
+      "digest": "7e13ac1def5e2c71bbfc8bbeb281c5f1"
+    }
+  },
+  "ingestionVerificationDataCounts": {
+    "documents": 13,
+    "document_chunks": 771,
+    "official_links": 2
+  },
+  "versions": {
+    "fastapi": "0.142.2",
+    "langchain": "1.4.3",
+    "langchain-openai": "1.6.7",
+    "langgraph": "1.2.13",
+    "psycopg": "3.3.6",
+    "pdfplumber": "0.11.10",
+    "pypdfium2": "5.14.0"
+  },
+  "manualReview": [
+    {
+      "id": "exam-attendance-requirement",
+      "scope": "main",
+      "result": "3/4와 4분의 3은 같은 기준. 실제 출결 문서 출처가 유효하며 표현 차이로 핵심어 검사 실패."
+    },
+    {
+      "id": "policy-mandatory-applies-to-2025",
+      "scope": "main and ingestion",
+      "result": "최소 1개 이상 이수해야 졸업한다는 의무와 외국인 예외를 올바르게 안내. 필수라는 단어가 없어 핵심어 검사 실패."
+    },
+    {
+      "id": "runtime-calendar-second-semester",
+      "scope": "runtime",
+      "result": "12월 24일~28일을 올바르게 안내. ISO 월-일 문자열 검사와 한국어 날짜 표기가 달라 자동 검사 실패."
+    }
+  ],
+  "browserValidation": [
+    "학번 추가 질문과 2021학번 컴퓨터공학부 졸업학점·출처 표시",
+    "문서 관리 화면에서 기존 문서 13개 조회"
+  ],
+  "note": "전체 실행 원자료를 보존하고 코드 보완 후 대상 문항 재검증 결과를 별도 기록해 집계했다. 답변의 의미 정확도를 자동 핵심어 검사와 구분한다."
+}

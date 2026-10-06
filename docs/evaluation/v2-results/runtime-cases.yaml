@@ -1,0 +1,76 @@
+version: 1
+cases:
+- id: dormitory-fee-2026
+  category: FILTER
+  question: 2026학년도 1학기 기숙사 입사비는 얼마야?
+  expectedCriteria:
+    academicYear: 2026
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 2026 한신대학교 신·편입생 대학생활 가이드북
+    pages:
+    - 73
+    - 74
+  expectedKeywords:
+  - 715,000
+- id: admission-application-period
+  category: FILTER
+  question: 2026학년도 정시 원서접수 기간은 언제야?
+  expectedCriteria:
+    academicYear: 2026
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 2026학년도 한신대학교 정시 신입생 모집요강
+    pages:
+    - 7
+    - 8
+  expectedKeywords:
+  - '29'
+  - '31'
+  notes: 2025. 12. 29(월) 09:00 ~ 12. 31(수) 18:00
+- id: runtime-official-link
+  question: SW중심대학 홈페이지 알려줘
+  expectedStatus: ANSWERED
+  expectedKeywords:
+  - 홈페이지
+- id: runtime-link-target-followup
+  question: 사업단 홈페이지 알려줘
+  followUpAnswer: IPP사업단
+  expectedStatus: ANSWERED
+  expectedKeywords:
+  - IPP
+- id: runtime-attendance-weekly-clarification
+  question: 몇 번부터 빠져야 F야?
+  followUpAnswer: 주 1회
+  expectedStatus: ANSWERED
+  expectedKeywords:
+  - 4회
+  - 12회
+  - 15회
+- id: runtime-attendance-two-sessions
+  question: 주 2회 수업 몇 번부터 결석 F야?
+  expectedStatus: ANSWERED
+  expectedKeywords:
+  - 8회
+  - 23회
+  - 30회
+- id: runtime-attendance-different-duration
+  question: 몇 번부터 빠져야 F야?
+  followUpAnswer: 수업시간이 서로 달라요
+  expectedStatus: ANSWERED
+  expectedKeywords:
+  - 75%
+  - 25%
+- id: runtime-calendar-second-semester
+  question: 2026년 2학기 성적조회 언제야?
+  expectedStatus: ANSWERED
+  expectedKeywords:
+  - 12-24
+  - 12-28
+  expectedSources:
+  - document: 2026년 학사일정
+    pages:
+    - 4
+- id: runtime-calendar-unknown-year
+  question: 2027년 2학기 성적조회 언제야?
+  expectedStatus: INSUFFICIENT_EVIDENCE

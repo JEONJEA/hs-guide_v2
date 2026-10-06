@@ -1,0 +1,62 @@
+# v1 fixed before implementation; v2 also rejects extraction commentary observed in the live API.
+version: 2
+cases:
+  - id: presentation-track-credit-composition
+    category: FILTER
+    question: "2024학번 AI·SW계열 졸업학점 구성 알려줘"
+    expectedCriteria: { department: "AI·SW계열", admissionYear: 2024, documentTypes: [GRADUATION_REQUIREMENTS] }
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)", pages: [2] }
+    expectedKeywords: ["AI·SW학", "AI시스템반도체학", "24", "48", "130"]
+    forbiddenPhrases: ["resolvedCriteria", "sourceId", "citedSourceIds", "admissionYear", "GRADUATION_REQUIREMENTS", "ANSWERED", "JSON"]
+  - id: presentation-track-general-requirements
+    category: VERSION_CONFLICT
+    question: "2024학번 AI·SW계열 졸업요건을 알려줘."
+    expectedCriteria: { department: "AI·SW계열", admissionYear: 2024 }
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)", pages: [2] }
+    expectedKeywords: ["AI·SW학", "AI시스템반도체학", "24", "48", "130"]
+    forbiddenPhrases: ["resolvedCriteria", "sourceId", "citedSourceIds", "admissionYear", "GRADUATION_REQUIREMENTS", "ANSWERED", "JSON"]
+  - id: presentation-specific-semiconductor
+    category: FILTER
+    question: "24학번 AI시스템반도체학의 단일전공 전공학점은 몇 학점이야?"
+    expectedCriteria: { department: "AI시스템반도체학", admissionYear: 2024, documentTypes: [GRADUATION_REQUIREMENTS] }
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)", pages: [2] }
+    expectedFacts:
+      - { label: "반도체 전공학점 48", attributePattern: "전공", value: "48", unit: "학점" }
+    forbiddenPhrases: ["resolvedCriteria", "sourceId", "citedSourceIds", "admissionYear", "GRADUATION_REQUIREMENTS", "ANSWERED", "JSON"]
+  - id: presentation-specific-data-science
+    category: ABBREVIATION
+    question: "24학번 데이터사이언스의 단일전공 전공학점은 몇 학점이야?"
+    expectedCriteria: { department: "AI·SW계열", admissionYear: 2024, documentTypes: [GRADUATION_REQUIREMENTS] }
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)", pages: [2] }
+    expectedFacts:
+      - { label: "데이터사이언스 전공학점 24", attributePattern: "전공", value: "24", unit: "학점" }
+    forbiddenPhrases: ["resolvedCriteria", "sourceId", "citedSourceIds", "admissionYear", "GRADUATION_REQUIREMENTS", "ANSWERED", "JSON"]
+  - id: presentation-corrected-three-turns
+    category: CLARIFICATION
+    question: "컴공 졸업학점 알려줘"
+    followUpAnswers: ["아니 사복이요", "23학번"]
+    expectedCriteria: { department: "사회복지학", admissionYear: 2023, documentTypes: [GRADUATION_REQUIREMENTS] }
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)", pages: [1] }
+    expectedKeywords: ["사회복지", "2023", "130"]
+    forbiddenPhrases: ["resolvedCriteria", "sourceId", "citedSourceIds", "admissionYear", "GRADUATION_REQUIREMENTS", "ANSWERED", "JSON", "컴퓨터공학부", "6개 숫자", "숫자 형식", "계열공통칸이 생략"]
+  - id: presentation-explicit-conditions
+    category: FILTER
+    question: "단일전공 전공학점은 얼마인가요?"
+    filters: { department: "컴퓨터공학부", admissionYear: 2021 }
+    expectedCriteria: { department: "컴퓨터공학부", admissionYear: 2021, documentTypes: [GRADUATION_REQUIREMENTS] }
+    expectedStatus: ANSWERED
+    expectedSources:
+      - { document: "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)", pages: [3] }
+    expectedFacts:
+      - { label: "컴퓨터공학부 단일전공 72", attributePattern: "전공", value: "72", unit: "학점" }
+    forbiddenPhrases: ["resolvedCriteria", "sourceId", "citedSourceIds", "admissionYear", "GRADUATION_REQUIREMENTS", "ANSWERED", "JSON"]
