@@ -81,6 +81,52 @@ def criteria_match(criteria, expected):
     )
 
 
+def prepare_retrieval(case, chat):
+    """Resolve the same filters and clarification turns as the existing runner."""
+    req = ChatRequest(question=case["question"], filters=Filters.model_validate(case.get("filters") or {}))
+    criteria, question, original = chat.prepared(req)
+    missing = clarification_for(original, criteria)
+    for turn in turns(case):
+        if not missing:
+            break
+        req = ChatRequest(
+            question=turn,
+            clarification=Clarification(
+                original_question=original,
+                missing_fields=missing[1],
+                resolved_filters=Filters.model_validate(criteria.model_dump()),
+            ),
+        )
+        criteria, question, original = chat.prepared(req)
+        missing = clarification_for(original, criteria)
+    return criteria, question, missing
+
+
+def retrieval_metrics(chunks, expected):
+    """Ground truth is evidence groups, never configuration-specific chunk IDs."""
+    if not expected:
+        return {"firstRelevantRank": None, "hitAtK": None, "recallAtK": None, "mrrAtK": None}
+    ranks = [i + 1 for i, c in enumerate(chunks) if any(expected_source(c, s) for s in expected)]
+    groups = {s.get("group") or f"source:{i}" for i, s in enumerate(expected)}
+    covered = {
+        s.get("group") or f"source:{i}"
+        for i, s in enumerate(expected)
+        if any(expected_source(c, s) for c in chunks)
+    }
+    return {
+        "firstRelevantRank": ranks[0] if ranks else None,
+        "hitAtK": float(bool(ranks)),
+        "recallAtK": len(covered) / len(groups),
+        "mrrAtK": 1 / ranks[0] if ranks else 0.0,
+    }
+
+
+def evaluate_chunk_grid(*args, **kwargs):
+    from hsu_guide.evaluation.chunk_experiment import run_experiment
+
+    return run_experiment(*args, **kwargs)
+
+
 def evaluate(dataset, mode, output):
     settings = Settings.load()
     services = build_services(settings)
@@ -128,21 +174,7 @@ def evaluate(dataset, mode, output):
                     result["response"] = response.model_dump(mode="json", by_alias=True)
                     result["metrics"] = state.get("metrics", {})
                 else:
-                    criteria, question, original = services.chat.prepared(req)
-                    missing = clarification_for(original, criteria)
-                    for turn in turns(case):
-                        if not missing:
-                            break
-                        req = ChatRequest(
-                            question=turn,
-                            clarification=Clarification(
-                                original_question=original,
-                                missing_fields=missing[1],
-                                resolved_filters=Filters.model_validate(criteria.model_dump()),
-                            ),
-                        )
-                        criteria, question, original = services.chat.prepared(req)
-                        missing = clarification_for(original, criteria)
+                    criteria, question, missing = prepare_retrieval(case, services.chat)
                     if mode == "retrieval":
                         chunks = services.search.search(
                             question, criteria, services.models.embed_query(question)
@@ -167,17 +199,7 @@ def evaluate(dataset, mode, output):
                     for c in chunks
                 ]
                 if expected and mode != "rules":
-                    hits = [
-                        i + 1 for i, c in enumerate(chunks) if any(expected_source(c, s) for s in expected)
-                    ]
-                    result["firstRelevantRank"] = hits[0] if hits else None
-                    groups = {s.get("group") or f"source:{i}" for i, s in enumerate(expected)}
-                    covered = {
-                        s.get("group") or f"source:{i}"
-                        for i, s in enumerate(expected)
-                        if any(expected_source(c, s) for c in chunks)
-                    }
-                    result["recallAtK"] = len(covered) / len(groups)
+                    result.update(retrieval_metrics(chunks, expected))
                 if response:
                     result["statusCorrect"] = response.status in [
                         case["expectedStatus"],

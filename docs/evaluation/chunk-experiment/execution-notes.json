@@ -1,0 +1,18 @@
+{
+  "retimedConfigurations": [
+    "size-500-overlap-10",
+    "size-600-overlap-20",
+    "size-800-overlap-10"
+  ],
+  "reason": "Initial verification workload overlapped early measurements; three configurations were remeasured alone.",
+  "retimedAccuracyUnchanged": true,
+  "initialSourceUnchanged": true,
+  "finalSourceUnchanged": true,
+  "finalGridInputTokens": 2362705,
+  "extraRerunInputTokens": 467498,
+  "estimatedSubmittedInputTokens": 2830203,
+  "estimatedEmbeddingCostUsd": 0.056604060000000005,
+  "pricingSource": "https://developers.openai.com/api/docs/models/text-embedding-3-small",
+  "costBasis": "cl100k_base input token counts, USD 0.02 per million; estimate, not an API billing receipt",
+  "initialMeasurementsDirectory": "startup-measurements"
+}

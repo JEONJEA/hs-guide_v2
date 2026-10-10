@@ -1,0 +1,106 @@
+{
+  "createdAt": "2026-10-10T14:55:40.783062+00:00",
+  "status": "committed",
+  "database": "127.0.0.1:5433/hsu_guide_v2",
+  "maxTokens": 800,
+  "overlapTokens": 80,
+  "topK": 5,
+  "embeddingModel": "text-embedding-3-small",
+  "dimensions": 1536,
+  "sourceBefore": {
+    "documents": 13,
+    "chunks": 787,
+    "documents_hash": "7cea263e7466edc0d044d2d219eedfda",
+    "chunks_hash": "52fbf11fe74c806c07b60910572c82b3"
+  },
+  "sourceAfter": {
+    "documents": 13,
+    "chunks": 691,
+    "documents_hash": "7cea263e7466edc0d044d2d219eedfda",
+    "chunks_hash": "02b8d21628f85cf4c646a44336f62252"
+  },
+  "documentMetadataUnchanged": true,
+  "officialLinksUnchanged": true,
+  "backupPath": "C:\\Users\\전제서\\study\\hs-guide_v2\\ops\\backups\\hsu_guide_v2-before-800-80-20261010T145414Z.dump",
+  "documentEmbeddingTokens": 150646,
+  "documents": [
+    {
+      "id": 41,
+      "title": "휴학 안내",
+      "pageCount": 3,
+      "chunkCount": 6
+    },
+    {
+      "id": 42,
+      "title": "복학 안내",
+      "pageCount": 2,
+      "chunkCount": 4
+    },
+    {
+      "id": 43,
+      "title": "수강신청 안내",
+      "pageCount": 2,
+      "chunkCount": 4
+    },
+    {
+      "id": 44,
+      "title": "시험 및 성적 안내",
+      "pageCount": 3,
+      "chunkCount": 4
+    },
+    {
+      "id": 45,
+      "title": "장학제도 안내",
+      "pageCount": 4,
+      "chunkCount": 9
+    },
+    {
+      "id": 46,
+      "title": "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)",
+      "pageCount": 4,
+      "chunkCount": 12
+    },
+    {
+      "id": 47,
+      "title": "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+      "pageCount": 3,
+      "chunkCount": 10
+    },
+    {
+      "id": 48,
+      "title": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pageCount": 112,
+      "chunkCount": 262
+    },
+    {
+      "id": 49,
+      "title": "2026학년도 한신대학교 정시 신입생 모집요강",
+      "pageCount": 29,
+      "chunkCount": 95
+    },
+    {
+      "id": 50,
+      "title": "교내 전화번호",
+      "pageCount": 17,
+      "chunkCount": 216
+    },
+    {
+      "id": 51,
+      "title": "출결",
+      "pageCount": 2,
+      "chunkCount": 1
+    },
+    {
+      "id": 52,
+      "title": "2026년 학사일정",
+      "pageCount": 5,
+      "chunkCount": 57
+    },
+    {
+      "id": 56,
+      "title": "2027년 학사일",
+      "pageCount": 2,
+      "chunkCount": 11
+    }
+  ]
+}

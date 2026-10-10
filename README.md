@@ -17,6 +17,9 @@ FastAPI, LangChain, LangGraph로 API와 질문 처리 흐름을 구현했습니�
 기본 연결은 백엔드 8081, 프론트 5174, DB 5433입니다.
 DB 이름은 hsu_guide_v2이고 Docker Compose 프로젝트/볼륨도 v2 전용입니다.
 
+기본 청킹은 800토큰, overlap 80토큰(10%), 검색 Top-K는 5입니다.
+기존 102문항의 실제 비교 결과와 추천 근거는 [청킹 실험 보고서](docs/evaluation/chunk-experiment/analysis.md)를 봅니다.
+
 ## 실행
 
 프로젝트 루트에서 PowerShell로 실행합니다. 아래는 새 환경에서 빈 DB를 초기화하는 순서입니다.

@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "configurationCount": 15,
+  "comparisonRows": 60,
+  "caseRecordsVerified": 6120,
+  "timedSqlSamplesVerified": 17820,
+  "groundTruthMetricsRecomputed": true,
+  "topKPrefixConsistency": true,
+  "csvJsonConsistent": true,
+  "currentCodeProvenanceMatches": true,
+  "sourceUnchanged": true,
+  "retimedAccuracyUnchanged": true
+}

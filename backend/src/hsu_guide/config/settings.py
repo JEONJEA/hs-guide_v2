@@ -34,8 +34,8 @@ class Settings:
     min_score: float = 0.0
     max_completion_tokens: int = 3000
     semester_weeks: int = 15
-    max_tokens: int = 500
-    overlap_tokens: int = 50
+    max_tokens: int = 800
+    overlap_tokens: int = 80
     algorithm_version: str = "heading-paragraph-v4"
     embedding_batch_size: int = 64
     embedding_max_attempts: int = 3

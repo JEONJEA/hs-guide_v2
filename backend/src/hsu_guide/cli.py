@@ -21,12 +21,30 @@ def main():
     evaluate.add_argument("--dataset", default=str(BACKEND_ROOT / "evaluation/datasets/hsu-rag-eval.yaml"))
     evaluate.add_argument("--output", default=str(PROJECT_ROOT / "docs/evaluation/v2-results"))
     evaluate.add_argument("--all", action="store_true")
+    experiment = sub.add_parser("chunk-experiment", help="Isolated 15-setting / 60-row chunk retrieval grid")
+    experiment.add_argument("--datasets", default=str(BACKEND_ROOT / "evaluation/datasets"))
+    experiment.add_argument("--pdf-dir", default=str(PROJECT_ROOT / "docs/pdf"))
+    experiment.add_argument("--output", default=str(PROJECT_ROOT / "docs/evaluation/chunk-experiment"))
+    experiment.add_argument("--repeats", type=int, default=3)
+    experiment.add_argument("--seed", type=int, default=20261010)
+    experiment.add_argument("--audit-only", action="store_true", help="Verify originals, labels and token budget; no API calls")
+    experiment.add_argument("--resume", action="store_true", help="Reuse completed settings with identical provenance")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     if args.command == "serve":
         import uvicorn
 
         uvicorn.run("hsu_guide.api.app:create_app", factory=True, host=args.host, port=args.port)
+        return
+    if args.command == "chunk-experiment":
+        from hsu_guide.evaluation.runner import evaluate_chunk_grid
+
+        report = evaluate_chunk_grid(
+            Path(args.datasets), Path(args.pdf_dir), Path(args.output), repeats=args.repeats,
+            seed=args.seed, audit_only=args.audit_only, resume=args.resume,
+        )
+        print(json.dumps({"status": report["status"], "output": args.output,
+                          "plannedDocumentEmbeddingTokens": report["plannedDocumentEmbeddingTokens"]}))
         return
     if args.command == "evaluate":
         from hsu_guide.evaluation.runner import evaluate

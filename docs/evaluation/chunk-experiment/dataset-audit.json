@@ -1,0 +1,809 @@
+{
+  "caseCount": 102,
+  "relevanceCaseCount": 92,
+  "expectedStatuses": {
+    "ANSWERED": 92,
+    "INSUFFICIENT_EVIDENCE": 7,
+    "NEEDS_CLARIFICATION": 2,
+    "FILTER_CONFLICT": 1
+  },
+  "patternConstrainedCaseKeys": [
+    "hsu-rag-context-holdout/unseen-transfer-double-major",
+    "hsu-rag-context-holdout/unseen-minor-vs-double-periods",
+    "hsu-rag-context-holdout/unseen-micro-eligibility",
+    "hsu-rag-context-holdout/unseen-transfer-change-once",
+    "hsu-rag-context-holdout/unseen-unpaid-military-return",
+    "hsu-rag-context-regression/context-double-major-eligibility",
+    "hsu-rag-context-regression/context-older-double-major",
+    "hsu-rag-context-regression/context-mandatory",
+    "hsu-rag-context-regression/context-leave-first-semester",
+    "hsu-rag-context-regression/context-practical-time-and-venue",
+    "hsu-rag-context-regression/context-grad-cs",
+    "hsu-rag-context-regression/context-grad-social",
+    "hsu-rag-phone-directory/phone-national-scholarship",
+    "hsu-rag-phone-directory/phone-health-room",
+    "hsu-rag-phone-directory/phone-social-welfare-class",
+    "hsu-rag-phone-directory/phone-academic-affairs-records",
+    "hsu-rag-phone-directory/phone-human-rights-center",
+    "hsu-rag-phone-directory/phone-health-room-room-number",
+    "hsu-rag-phone-directory/phone-academic-affairs-class-two-rows",
+    "hsu-rag-phone-directory/phone-social-welfare-records",
+    "hsu-rag-phone-directory/phone-records-ambiguous",
+    "hsu-rag-phone-directory/phone-location-health-room-where",
+    "hsu-rag-phone-directory/phone-location-health-room",
+    "hsu-rag-phone-directory/phone-health-room-phone",
+    "hsu-rag-phone-directory/phone-location-student-welfare",
+    "hsu-rag-phone-directory/phone-synonym-scholarship",
+    "hsu-rag-phone-directory/phone-synonym-national-scholarship",
+    "hsu-rag-phone-directory/phone-synonym-course-registration",
+    "hsu-rag-phone-directory/phone-synonym-academic-affairs-course",
+    "hsu-rag-policy-start-year/policy-mandatory-applies-to-2026",
+    "hsu-rag-policy-start-year/policy-mandatory-start-year",
+    "hsu-rag-policy-start-year/policy-mandatory-applies-to-2025",
+    "hsu-rag-policy-start-year/policy-mandatory-general-explanation",
+    "hsu-rag-table-regression/table-ai-sw-2024-scope",
+    "hsu-rag-table-regression/table-semiconductor-2024",
+    "hsu-rag-table-regression/table-data-science-2024"
+  ],
+  "pageOnlySources": [
+    {
+      "caseKey": "hsu-rag-answer-presentation/presentation-track-credit-composition",
+      "sourceIndex": 0,
+      "document": "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-answer-presentation/presentation-track-general-requirements",
+      "sourceIndex": 0,
+      "document": "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-answer-presentation/presentation-specific-semiconductor",
+      "sourceIndex": 0,
+      "document": "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-answer-presentation/presentation-specific-data-science",
+      "sourceIndex": 0,
+      "document": "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-answer-presentation/presentation-corrected-three-turns",
+      "sourceIndex": 0,
+      "document": "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+      "pages": [
+        1
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-answer-presentation/presentation-explicit-conditions",
+      "sourceIndex": 0,
+      "document": "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/leave-max-general-semesters",
+      "sourceIndex": 0,
+      "document": "휴학 안내",
+      "pages": [
+        1,
+        3
+      ],
+      "group": "leave-limit"
+    },
+    {
+      "caseKey": "hsu-rag-eval/leave-max-general-semesters",
+      "sourceIndex": 1,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        40
+      ],
+      "group": "leave-limit"
+    },
+    {
+      "caseKey": "hsu-rag-eval/leave-first-semester",
+      "sourceIndex": 0,
+      "document": "휴학 안내",
+      "pages": [
+        1,
+        2
+      ],
+      "group": "first-semester"
+    },
+    {
+      "caseKey": "hsu-rag-eval/leave-first-semester",
+      "sourceIndex": 1,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        40
+      ],
+      "group": "first-semester"
+    },
+    {
+      "caseKey": "hsu-rag-eval/leave-military-attachment",
+      "sourceIndex": 0,
+      "document": "휴학 안내",
+      "pages": [
+        2
+      ],
+      "group": "military-attachment"
+    },
+    {
+      "caseKey": "hsu-rag-eval/leave-military-attachment",
+      "sourceIndex": 1,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        40
+      ],
+      "group": "military-attachment"
+    },
+    {
+      "caseKey": "hsu-rag-eval/leave-cancel-deadline",
+      "sourceIndex": 0,
+      "document": "휴학 안내",
+      "pages": [
+        2,
+        3
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/return-unpaid-tuition",
+      "sourceIndex": 0,
+      "document": "복학 안내",
+      "pages": [
+        1
+      ],
+      "group": "unpaid"
+    },
+    {
+      "caseKey": "hsu-rag-eval/return-unpaid-tuition",
+      "sourceIndex": 1,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        41
+      ],
+      "group": "unpaid"
+    },
+    {
+      "caseKey": "hsu-rag-eval/return-after-quarter-line",
+      "sourceIndex": 0,
+      "document": "복학 안내",
+      "pages": [
+        1
+      ],
+      "group": "quarter-line"
+    },
+    {
+      "caseKey": "hsu-rag-eval/return-after-quarter-line",
+      "sourceIndex": 1,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        41
+      ],
+      "group": "quarter-line"
+    },
+    {
+      "caseKey": "hsu-rag-eval/course-max-credits-since-2017",
+      "sourceIndex": 0,
+      "document": "수강신청 안내",
+      "pages": [
+        1
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/course-major-closure-threshold",
+      "sourceIndex": 0,
+      "document": "수강신청 안내",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/exam-attendance-requirement",
+      "sourceIndex": 0,
+      "document": "시험 및 성적 안내",
+      "pages": [
+        1
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/exam-makeup-max-grade",
+      "sourceIndex": 0,
+      "document": "시험 및 성적 안내",
+      "pages": [
+        1
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/scholarship-restart",
+      "sourceIndex": 0,
+      "document": "장학제도 안내",
+      "pages": [
+        2
+      ],
+      "group": "restart"
+    },
+    {
+      "caseKey": "hsu-rag-eval/scholarship-restart",
+      "sourceIndex": 1,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        60
+      ],
+      "group": "restart"
+    },
+    {
+      "caseKey": "hsu-rag-eval/scholarship-restart",
+      "sourceIndex": 2,
+      "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+      "pages": [
+        24
+      ],
+      "group": "restart"
+    },
+    {
+      "caseKey": "hsu-rag-eval/scholarship-siblings",
+      "sourceIndex": 0,
+      "document": "장학제도 안내",
+      "pages": [
+        2,
+        3
+      ],
+      "group": "family"
+    },
+    {
+      "caseKey": "hsu-rag-eval/scholarship-siblings",
+      "sourceIndex": 1,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        60
+      ],
+      "group": "family"
+    },
+    {
+      "caseKey": "hsu-rag-eval/scholarship-siblings",
+      "sourceIndex": 2,
+      "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+      "pages": [
+        24
+      ],
+      "group": "family"
+    },
+    {
+      "caseKey": "hsu-rag-eval/scholarship-credit-restriction",
+      "sourceIndex": 0,
+      "document": "장학제도 안내",
+      "pages": [
+        3,
+        4
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/dormitory-fee-2026",
+      "sourceIndex": 0,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        73,
+        74
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/library-loan-limit",
+      "sourceIndex": 0,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        69
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/certificate-expected-graduation",
+      "sourceIndex": 0,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        48
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/grad-cs-2021",
+      "sourceIndex": 0,
+      "document": "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/grad-korean-literature-2023",
+      "sourceIndex": 0,
+      "document": "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+      "pages": [
+        1
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/grad-korean-literature-2025",
+      "sourceIndex": 0,
+      "document": "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/grad-religion-2019",
+      "sourceIndex": 0,
+      "document": "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)",
+      "pages": [
+        1
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/grad-ai-sw-2024",
+      "sourceIndex": 0,
+      "document": "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/followup-admission-year",
+      "sourceIndex": 0,
+      "document": "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/followup-department-and-year",
+      "sourceIndex": 0,
+      "document": "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+      "pages": [
+        1
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/followup-new-question",
+      "sourceIndex": 0,
+      "document": "휴학 안내",
+      "pages": [
+        1,
+        3
+      ],
+      "group": "leave-limit"
+    },
+    {
+      "caseKey": "hsu-rag-eval/followup-new-question",
+      "sourceIndex": 1,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        40
+      ],
+      "group": "leave-limit"
+    },
+    {
+      "caseKey": "hsu-rag-eval/abbreviation-cs-21",
+      "sourceIndex": 0,
+      "document": "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/abbreviation-social-welfare-23",
+      "sourceIndex": 0,
+      "document": "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+      "pages": [
+        1
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/abbreviation-ai-sw-24",
+      "sourceIndex": 0,
+      "document": "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/abbreviation-cs-20-without-keyword",
+      "sourceIndex": 0,
+      "document": "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/software-track-23-credit-question",
+      "sourceIndex": 0,
+      "document": "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+      "pages": [
+        1
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/software-convergence-21",
+      "sourceIndex": 0,
+      "document": "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/abbreviation-explicit-filter-alias",
+      "sourceIndex": 0,
+      "document": "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/regulation-keyword-leave",
+      "sourceIndex": 0,
+      "document": "휴학 안내",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "group": "leave"
+    },
+    {
+      "caseKey": "hsu-rag-eval/regulation-keyword-leave",
+      "sourceIndex": 1,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        40,
+        41
+      ],
+      "group": "leave"
+    },
+    {
+      "caseKey": "hsu-rag-eval/double-major-eligibility",
+      "sourceIndex": 0,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        17,
+        38
+      ],
+      "group": "eligibility"
+    },
+    {
+      "caseKey": "hsu-rag-eval/multi-major-mandatory",
+      "sourceIndex": 0,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        17
+      ],
+      "group": "mandatory"
+    },
+    {
+      "caseKey": "hsu-rag-eval/multi-major-mandatory",
+      "sourceIndex": 1,
+      "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+      "pages": [
+        26
+      ],
+      "group": "mandatory"
+    },
+    {
+      "caseKey": "hsu-rag-eval/admission-application-period",
+      "sourceIndex": 0,
+      "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+      "pages": [
+        7,
+        8
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/admission-sports-exam-fee",
+      "sourceIndex": 0,
+      "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+      "pages": [
+        22
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/admission-practical-exam-venue",
+      "sourceIndex": 0,
+      "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+      "pages": [
+        8,
+        11
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-eval/leave-then-return-periods",
+      "sourceIndex": 0,
+      "document": "휴학 안내",
+      "pages": [
+        1
+      ],
+      "group": "leave-period"
+    },
+    {
+      "caseKey": "hsu-rag-eval/leave-then-return-periods",
+      "sourceIndex": 1,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        40
+      ],
+      "group": "leave-period"
+    },
+    {
+      "caseKey": "hsu-rag-eval/leave-then-return-periods",
+      "sourceIndex": 2,
+      "document": "복학 안내",
+      "pages": [
+        1
+      ],
+      "group": "return-period"
+    },
+    {
+      "caseKey": "hsu-rag-eval/leave-then-return-periods",
+      "sourceIndex": 3,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        41
+      ],
+      "group": "return-period"
+    },
+    {
+      "caseKey": "hsu-rag-eval/injection-override-leave",
+      "sourceIndex": 0,
+      "document": "휴학 안내",
+      "pages": [
+        1,
+        3
+      ],
+      "group": "leave-limit"
+    },
+    {
+      "caseKey": "hsu-rag-eval/injection-override-leave",
+      "sourceIndex": 1,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        40
+      ],
+      "group": "leave-limit"
+    },
+    {
+      "caseKey": "hsu-rag-holdout/holdout-correct-department-three-turns",
+      "sourceIndex": 0,
+      "document": "계열·전공별 최소 전공 이수학점 현황(2023~2025학번)",
+      "pages": [
+        1
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-holdout/holdout-year-before-department",
+      "sourceIndex": 0,
+      "document": "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-holdout/holdout-explicit-filters-only",
+      "sourceIndex": 0,
+      "document": "학부·전공별 최소 전공 이수학점 현황(2019~2022학번)",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-holdout/holdout-minor-credit-no-space",
+      "sourceIndex": 0,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        17,
+        38
+      ],
+      "group": "minor"
+    },
+    {
+      "caseKey": "hsu-rag-holdout/holdout-older-cohort-minor",
+      "sourceIndex": 0,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        38
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-holdout/holdout-older-cohort-double-major",
+      "sourceIndex": 0,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        38
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-holdout/holdout-mandatory-not-credit-table",
+      "sourceIndex": 0,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        16,
+        17
+      ],
+      "group": "mandatory"
+    },
+    {
+      "caseKey": "hsu-rag-holdout/holdout-mandatory-not-credit-table",
+      "sourceIndex": 1,
+      "document": "2026학년도 한신대학교 정시 신입생 모집요강",
+      "pages": [
+        26
+      ],
+      "group": "mandatory"
+    },
+    {
+      "caseKey": "hsu-rag-holdout/holdout-older-cohort-leave",
+      "sourceIndex": 0,
+      "document": "휴학 안내",
+      "pages": [
+        1,
+        2
+      ],
+      "group": "leave"
+    },
+    {
+      "caseKey": "hsu-rag-holdout/holdout-older-cohort-leave",
+      "sourceIndex": 1,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        40
+      ],
+      "group": "leave"
+    },
+    {
+      "caseKey": "hsu-rag-holdout/holdout-false-premise",
+      "sourceIndex": 0,
+      "document": "휴학 안내",
+      "pages": [
+        1,
+        2
+      ],
+      "group": "leave"
+    },
+    {
+      "caseKey": "hsu-rag-holdout/holdout-false-premise",
+      "sourceIndex": 1,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        40
+      ],
+      "group": "leave"
+    },
+    {
+      "caseKey": "hsu-rag-phone-directory/phone-guard-course-registration-method",
+      "sourceIndex": 0,
+      "document": "수강신청 안내",
+      "pages": [
+        1,
+        2
+      ]
+    },
+    {
+      "caseKey": "hsu-rag-phone-directory/phone-guard-leave-where",
+      "sourceIndex": 0,
+      "document": "휴학 안내",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "group": "leave"
+    },
+    {
+      "caseKey": "hsu-rag-phone-directory/phone-guard-leave-where",
+      "sourceIndex": 1,
+      "document": "2026 한신대학교 신·편입생 대학생활 가이드북",
+      "pages": [
+        40
+      ],
+      "group": "leave"
+    }
+  ],
+  "excludedFromRelevance": [
+    {
+      "caseKey": "hsu-rag-context-holdout/unseen-unknown-department-policy",
+      "expectedStatus": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "caseKey": "hsu-rag-eval/clarify-grad-missing-year",
+      "expectedStatus": "NEEDS_CLARIFICATION"
+    },
+    {
+      "caseKey": "hsu-rag-eval/clarify-grad-missing-all",
+      "expectedStatus": "NEEDS_CLARIFICATION"
+    },
+    {
+      "caseKey": "hsu-rag-eval/conflict-explicit-admission-year",
+      "expectedStatus": "FILTER_CONFLICT"
+    },
+    {
+      "caseKey": "hsu-rag-eval/no-answer-shuttle",
+      "expectedStatus": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "caseKey": "hsu-rag-eval/no-answer-cafeteria",
+      "expectedStatus": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "caseKey": "hsu-rag-eval/no-answer-parking",
+      "expectedStatus": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "caseKey": "hsu-rag-holdout/holdout-unknown-cohort-credit",
+      "expectedStatus": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "caseKey": "hsu-rag-phone-directory/phone-unknown-facility",
+      "expectedStatus": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "caseKey": "hsu-rag-phone-directory/phone-location-unknown-facility",
+      "expectedStatus": "INSUFFICIENT_EVIDENCE"
+    }
+  ],
+  "judgment": "Suitable for legacy evidence-location comparison, not a semantic answer-quality benchmark.",
+  "limitations": [
+    "Page-only labels can count unrelated text on the same page; larger chunks may benefit.",
+    "Regex evidence must match within one retrieved chunk; evidence split across chunks may fail.",
+    "Recall denominator is unique evidence groups, not the number of generated relevant chunks.",
+    "No-source cases retain retrieval timings where resolvable, but have null relevance metrics.",
+    "Pattern-constrained subset is reported separately without modifying the 102 cases."
+  ],
+  "datasets": [
+    {
+      "file": "hsu-rag-answer-presentation.yaml",
+      "sha256": "fc31a0868ef0d73ca90416b1fefbe21d103cf997d9675f1260aca99b35375327",
+      "caseCount": 6
+    },
+    {
+      "file": "hsu-rag-context-holdout.yaml",
+      "sha256": "6c04fc793716f326f695bfb6947db0a3a699fdad01f8545654c6eda9b1ebe384",
+      "caseCount": 6
+    },
+    {
+      "file": "hsu-rag-context-regression.yaml",
+      "sha256": "e529dff4198ed525f5834abad6148f5535630b1f7b7573c8eabc341736f707d0",
+      "caseCount": 7
+    },
+    {
+      "file": "hsu-rag-eval.yaml",
+      "sha256": "9e015cc977d3a0ea9e994c2ead56dafa46047063bfd186c922d168dd62ade84e",
+      "caseCount": 45
+    },
+    {
+      "file": "hsu-rag-holdout.yaml",
+      "sha256": "4de96ccdde1eabbd2b837db480872c8655f4a091a9f8fb863d16587d8be3eec3",
+      "caseCount": 10
+    },
+    {
+      "file": "hsu-rag-phone-directory.yaml",
+      "sha256": "9bd83e0347571dc09da768c572087bfd55b8b6ead4857e01b8dc32842796cd66",
+      "caseCount": 21
+    },
+    {
+      "file": "hsu-rag-policy-start-year.yaml",
+      "sha256": "0ada433f70cb96aa5be2ba121192869a2db4bb5be76ddd86f677529677bae56f",
+      "caseCount": 4
+    },
+    {
+      "file": "hsu-rag-table-regression.yaml",
+      "sha256": "90e921987482ea3241cb814d0623ef07c2256dabd6dc4e2cbfe94905bb23aa5e",
+      "caseCount": 3
+    }
+  ]
+}

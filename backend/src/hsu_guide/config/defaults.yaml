@@ -12,8 +12,8 @@ hsu:
     embedding-retry-multiplier: ${HSU_EMBEDDING_RETRY_MULTIPLIER:2.0}
     embedding-retry-max-interval: ${HSU_EMBEDDING_RETRY_MAX_INTERVAL:3s}
   chunking:
-    max-tokens: ${HSU_CHUNKING_MAX_TOKENS:500}
-    overlap-tokens: ${HSU_CHUNKING_OVERLAP_TOKENS:50}
+    max-tokens: ${HSU_CHUNKING_MAX_TOKENS:800}
+    overlap-tokens: ${HSU_CHUNKING_OVERLAP_TOKENS:80}
     algorithm-version: ${HSU_CHUNKING_ALGORITHM_VERSION:heading-paragraph-v4}
   retrieval:
     top-k: ${HSU_RETRIEVAL_TOP_K:5}

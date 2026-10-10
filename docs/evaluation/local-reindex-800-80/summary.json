@@ -1,0 +1,36 @@
+{
+  "status": "verified",
+  "database": "127.0.0.1:5433/hsu_guide_v2",
+  "maxTokens": 800,
+  "overlapTokens": 80,
+  "topK": 5,
+  "documentCount": 13,
+  "chunksBefore": 787,
+  "chunksAfter": 691,
+  "documentMetadataUnchanged": true,
+  "officialLinksUnchanged": true,
+  "backendHealth": "UP",
+  "backendDocumentsMatch": true,
+  "caseCount": 102,
+  "passedCount": 101,
+  "errorCount": 0,
+  "relevanceCaseCount": 92,
+  "hitAt5": 0.9891304347826086,
+  "recallAt5": 0.9891304347826086,
+  "mrrAt5": 0.9130434782608695,
+  "failedCases": [
+    {
+      "caseKey": "hsu-rag-phone-directory/phone-guard-course-registration-method",
+      "question": "수강신청 방법 알려줘"
+    }
+  ],
+  "metricsMatchExperiment": true,
+  "retrievedContentSetMatchesExperiment": true,
+  "rankingDifferenceCases": [
+    "hsu-rag-eval/scholarship-restart",
+    "hsu-rag-eval/admission-sports-exam-fee",
+    "hsu-rag-phone-directory/phone-social-welfare-class"
+  ],
+  "unitTestsPassed": 124,
+  "backupPath": "C:\\Users\\전제서\\study\\hs-guide_v2\\ops\\backups\\hsu_guide_v2-before-800-80-20261010T145414Z.dump"
+}

@@ -12,6 +12,30 @@ from hsu_guide.services import build_services
 pytestmark = pytest.mark.integration
 
 
+def test_temporary_index_shadows_source_and_preserves_every_public_row(services, search_corpus):
+    from dataclasses import replace
+    from hsu_guide.evaluation.chunk_experiment import temporary_index, public_fingerprint, connect
+    from hsu_guide.retrieval.store import SearchStore
+    from hsu_guide.retrieval.rules import Departments
+    from hsu_guide.api.models import Criteria
+
+    settings = services.db.settings
+    with connect(settings) as conn:
+        before = public_fingerprint(conn)
+        doc = conn.execute("SELECT * FROM public.documents ORDER BY id LIMIT 1").fetchone()
+    drafts = [(doc["id"], Draft("isolated evidence", "isolated", 1, 1, 0, 10, {}))]
+    with temporary_index(settings, [{"row": doc}], drafts, [search_corpus]) as db:
+        assert db.query("SELECT count(*) AS n FROM document_chunks")[0]["n"] == 1
+        assert db.query("SELECT count(*) AS n FROM public.document_chunks")[0]["n"] > 1
+        search = SearchStore(db, replace(settings, top_k=1), Departments(settings))
+        found = search.search("evidence", Criteria(), search_corpus)
+        assert len(found) == 1 and found[0].content.endswith("isolated evidence")
+        assert found[0].chunk_id == 1
+        assert db.query("SHOW transaction_read_only")[0]["transaction_read_only"] == "on"
+    with connect(settings) as conn:
+        assert public_fingerprint(conn) == before
+
+
 def synthetic_pdf(text="Test evidence"):
     stream = f"BT /F1 12 Tf 40 100 Td ({text}) Tj ET".encode()
     objects = [
