@@ -45,7 +45,7 @@ class Models:
 
 class Search:
     def search(self, *args):
-        return [Chunk(1, 1, "문서 안내", "안내", 1, 1, "안내문", "https://www.hs.ac.kr/", "GUIDE", 0, 1)]
+        return [Chunk(1, 1, "문서 안내", "안내", 1, 1, "안내문", "https://www.hs.ac.kr/", "GUIDE", 0, 1, 0)]
 
 
 class Attendance:

@@ -3,12 +3,19 @@ from dataclasses import dataclass
 import math
 import re
 from hsu_guide.api.models import Source
-from hsu_guide.retrieval.rules import search_intent, calendar_query, phone_query
+from hsu_guide.api.errors import ApiError
 
 SQL_ROOT = Path(__file__).resolve().parents[1] / "infrastructure/sql"
 PREFIX = (SQL_ROOT / "search_prefix.sql").read_text(encoding="utf-8")
 SUFFIX = (SQL_ROOT / "search_suffix.sql").read_text(encoding="utf-8")
-HEADING = "regexp_replace(lower(coalesce(dc.heading, '')), '[[:space:]·ㆍ•∙⦁‧._-]+', '', 'g')"
+METRICS = """SELECT DISTINCT opc.opcname AS metric
+    FROM pg_index i
+    CROSS JOIN LATERAL unnest(i.indclass::oid[], i.indkey::smallint[])
+        AS key(opclass_oid, attnum)
+    JOIN pg_opclass opc ON opc.oid = key.opclass_oid
+    JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = key.attnum
+    WHERE i.indrelid = to_regclass('document_chunks')
+      AND i.indisvalid AND a.attname = 'embedding'"""
 
 
 @dataclass
@@ -24,6 +31,7 @@ class Chunk:
     document_type: str
     distance: float
     score: float
+    chunk_index: int
 
     def source(self):
         return Source(
@@ -34,21 +42,15 @@ class Chunk:
         )
 
 
-def matched_groups(groups, column, prefix, params):
-    counts = []
-    for i, group in enumerate(groups):
-        alternatives = []
-        for j, term in enumerate(group):
-            key = f"{prefix}{i}_{j}"
-            params[key] = term
-            alternatives.append(f"strpos({column}, %({key})s) > 0")
-        counts.append("CASE WHEN " + " OR ".join(alternatives) + " THEN 1 ELSE 0 END")
-    return "(" + " + ".join(counts) + ")" if counts else "0"
-
-
-def location_pattern(term):
-    spaced = "[[:space:]·._-]*".join(c if c.isalnum() else "\\" + c for c in term)
-    return r"위치[^\n]*(\n[[:space:]]*)?" + spaced + "|" + spaced + r"[^\n]*위치"
+def print_results(question, rows):
+    lines = ["[RAG 검색]", f"  query: {question}", f"  결과: 검색 {len(rows)}건"]
+    for rank, row in enumerate(rows, 1):
+        lines.append(
+            f"  [{rank}] score={row['score']:.4f} | source={row['document_title']}"
+            f" | chunk={row['chunk_index']}"
+        )
+        lines.extend("      " + line for line in row["content"].split("\n"))
+    print("\n".join(lines), flush=True)
 
 
 def enrich(content, kind, from_year, to_year):
@@ -104,47 +106,28 @@ class SearchStore:
     def __init__(self, db, settings, departments):
         self.db, self.settings, self.departments = db, settings, departments
 
-    def phone_bonus(self, question, params):
-        contact, location, groups = phone_query(question, self.departments)
-        demoted = "CASE WHEN document_type = 'PHONE_DIRECTORY' THEN -100 ELSE 0 END"
-        if contact:
-            return (
-                "CASE WHEN document_type = 'PHONE_DIRECTORY' THEN 25 * "
-                + matched_groups(groups, "search_heading", "phoneTerm", params)
-                + " ELSE 0 END"
-                if groups
-                else "0"
+    def validate_metric(self):
+        # Without an index, the explicit <=> query still computes cosine distance.
+        metrics = {row["metric"] for row in self.db.query(METRICS)}
+        unsupported = metrics - {"vector_cosine_ops"}
+        if unsupported:
+            message = (
+                "벡터DB의 거리 지표가 cosine이 아닙니다: "
+                + ", ".join(sorted(unsupported))
+                + ". 코사인 유사도로 변환하지 않고 검색을 중단했습니다."
             )
-        organizations = []
-        if location:
-            for group in groups:
-                p = {}
-                matches = matched_groups([group], "search_heading", "term", p)
-                query = f"SELECT EXISTS (SELECT 1 FROM (SELECT {HEADING} AS search_heading FROM document_chunks dc JOIN documents d ON d.id = dc.document_id WHERE d.status = 'READY' AND d.document_type = 'PHONE_DIRECTORY') rows WHERE {matches} > 0) AS found"
-                if self.db.query(query, p)[0]["found"]:
-                    organizations.append(group)
-        if not organizations:
-            return demoted
-        matches = matched_groups(organizations, "search_heading", "placeTerm", params)
-        evidence = []
-        for i, group in enumerate(organizations):
-            for j, term in enumerate(group):
-                name = f"placeEvidence{i}_{j}"
-                params[name] = location_pattern(term)
-                evidence.append(f"lower(content) ~ %({name})s")
-        return f"CASE WHEN document_type = 'PHONE_DIRECTORY' THEN (CASE WHEN {matches} > 0 THEN 10 * {matches} ELSE -100 END) WHEN {' OR '.join(evidence)} THEN 40 ELSE 0 END"
+            print(f"[RAG 검색] {message}", flush=True)
+            raise ApiError(503, "VECTOR_METRIC_UNSUPPORTED", message)
 
     def search(self, question, criteria, vector):
         if len(vector) != self.settings.dimensions or any(not math.isfinite(v) for v in vector):
             raise ValueError("Invalid embedding dimensions or values")
+        self.validate_metric()
         params = dict(
             embedding="[" + ",".join(str(v) for v in vector) + "]",
             topK=self.settings.top_k,
             minScore=self.settings.min_score,
-            rankingDepartment=criteria.department or "",
         )
-        params.update(search_intent(question))
-        params.update(calendar_query(question))
         sql = PREFIX
         if criteria.department:
             sql += (
@@ -163,8 +146,9 @@ class SearchStore:
         if criteria.document_types:
             params["documentTypes"] = [str(x) for x in criteria.document_types]
             sql += " AND d.document_type = ANY(%(documentTypes)s)\n"
-        sql += SUFFIX.replace("{phoneDirectoryMatch}", self.phone_bonus(question, params))
+        sql += SUFFIX
         rows = self.db.query(sql, params)
+        print_results(question, rows)
         chunks = []
         for row in rows:
             row["content"] = enrich(

@@ -281,13 +281,58 @@ def test_chunked_request_limit_without_content_length(db_settings, services):
         ("2026학년도 정시 원서접수 기간은 언제야?", "ADMISSION_GUIDE", "원서접수"),
     ],
 )
-def test_guide_evidence_is_not_displaced_by_calendar_rows(
+def test_cosine_top_five_precedes_topic_bonus(
     services, search_corpus, question, source_kind, phrase
 ):
     criteria = services.resolver.resolve(question)
     chunks = services.search.search(question, criteria, search_corpus)
-    assert len(chunks) == services.search.settings.top_k
-    assert any(c.document_type == source_kind and phrase in c.content for c in chunks)
+    assert len(chunks) == services.search.settings.top_k == 5
+    assert all(c.score == pytest.approx(1.0) for c in chunks)
+    assert not any(c.document_type == source_kind and phrase in c.content for c in chunks)
+    assert [c.score for c in chunks] == sorted((c.score for c in chunks), reverse=True)
+
+
+def test_cosine_distance_score_and_chunk_index(services, search_corpus):
+    from hsu_guide.api.models import Criteria
+
+    chunks = services.search.search(
+        "기숙사 입사비", Criteria(document_types=["STUDENT_LIFE_GUIDE"]), search_corpus
+    )
+    assert len(chunks) == 1
+    assert chunks[0].distance == pytest.approx(0.2)
+    assert chunks[0].score == pytest.approx(0.8)
+    assert chunks[0].chunk_index == 0
+
+
+def test_top_five_are_selected_and_sorted_by_cosine_similarity(services):
+    from math import sqrt
+    from hsu_guide.api.models import Criteria
+
+    scores = [0.2, 0.95, 0.4, 0.9, 0.1, 0.8, 0.7]
+    m = metadata()
+    store = services.documents.store
+    document = store.claim(m, "test.pdf", sha256(m.title.encode()).hexdigest())
+    drafts = [Draft(f"안내 {i}", "안내", 1, 1, i, 10, {}) for i in range(len(scores))]
+    vectors = [[score, sqrt(1 - score ** 2)] + [0.0] * 1534 for score in scores]
+    store.complete(document["id"], document["processing_attempt"], 1, drafts, vectors)
+    chunks = services.search.search("안내", Criteria(), [1.0] + [0.0] * 1535)
+    assert len(chunks) == 5
+    assert [c.score for c in chunks] == pytest.approx([0.95, 0.9, 0.8, 0.7, 0.4])
+    assert [c.chunk_index for c in chunks] == [1, 3, 5, 6, 2]
+
+
+@pytest.mark.parametrize("opclass", ["vector_l2_ops", "vector_ip_ops"])
+def test_actual_non_cosine_index_stops_search(services, search_corpus, opclass):
+    from hsu_guide.api.models import Criteria
+
+    # services uses the random test database created by db_settings.
+    with services.db.connection() as conn:
+        conn.execute("DROP INDEX document_chunks_embedding_hnsw_idx")
+        conn.execute(f"CREATE INDEX ON document_chunks USING hnsw (embedding {opclass})")
+    with pytest.raises(ApiError) as error:
+        services.search.search("휴학 안내", Criteria(), search_corpus)
+    assert error.value.code == "VECTOR_METRIC_UNSUPPORTED"
+    assert opclass in error.value.message
 
 
 def test_invalid_metadata_encoding_returns_bad_request(db_settings, services):

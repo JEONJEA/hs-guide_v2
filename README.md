@@ -138,7 +138,7 @@ HTTP 오류는 Problem Details와 code/message/path/timestamp/traceId를 반환�
 | HSU_OPENAI_CHAT_MODEL | gpt-6-luna |
 | HSU_OPENAI_EMBEDDING_MODEL | text-embedding-3-small |
 | HSU_OPENAI_EMBEDDING_DIMENSIONS | 1536 |
-| HSU_RETRIEVAL_TOP_K / HSU_RETRIEVAL_MIN_SCORE | 5 / 0.0 |
+| HSU_RETRIEVAL_TOP_K / HSU_RETRIEVAL_MIN_SCORE | 5 / 0.3 |
 | HSU_CHAT_MAX_COMPLETION_TOKENS | 3000 |
 | HSU_ATTENDANCE_SEMESTER_WEEKS | 15 |
 | HSU_CHUNKING_MAX_TOKENS / HSU_CHUNKING_OVERLAP_TOKENS | 500 / 50 |
@@ -147,6 +147,25 @@ HTTP 오류는 Problem Details와 code/message/path/timestamp/traceId를 반환�
 임베딩 차원을 바꾸려면 설정 변경과 함께 스키마 변경·전체 재색인이 필요합니다.
 `HSU_DB_VALIDATE_ON_START=false`는 시작 시 스키마 검증만 생략합니다.
 연결 풀 초기화는 항상 수행하며 `/health`는 이 옵션과 관계없이 스키마를 검사합니다.
+
+RAG 검색은 코사인 거리(`<=>`)의 오름차순으로 상위 5건을 가져오며,
+`score = 1 - distance`로 코사인 유사도를 계산합니다. 학과·연도·문서 유형 등의
+필터와 최소 점수 조건(score ≥ 0.3)은 계속 적용됩니다. 검색 전에 실제 임베딩 인덱스의 거리
+지표를 확인하고, cosine이 아닌 지표가 있으면 변환하지 않고 오류를 알립니다.
+인덱스가 없는 경우에는 `<=>`로 직접 코사인 거리를 계산합니다.
+
+검색 직후 실제 임베딩에 전달한 질의 문자열과 결과를 표준 출력에
+`print(..., flush=True)`로 즉시 출력합니다. `chunk`는 문서 내 `chunk_index`이며
+0부터 시작합니다. 본문은 보충 설명을 붙이기 전 DB에 저장된 원문입니다.
+
+```text
+[RAG 검색]
+  query: 휴학 신청 방법 알려줘
+  결과: 검색 5건
+  [1] score=0.8123 | source=학사 안내.pdf | chunk=12
+      청크 본문
+...
+```
 
 ## 검증과 평가
 

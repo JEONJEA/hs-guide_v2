@@ -31,7 +31,7 @@ class Settings:
     embedding_model: str = "text-embedding-3-small"
     dimensions: int = 1536
     top_k: int = 5
-    min_score: float = 0.0
+    min_score: float = 0.3
     max_completion_tokens: int = 3000
     semester_weeks: int = 15
     max_tokens: int = 800

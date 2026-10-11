@@ -17,7 +17,7 @@ hsu:
     algorithm-version: ${HSU_CHUNKING_ALGORITHM_VERSION:heading-paragraph-v4}
   retrieval:
     top-k: ${HSU_RETRIEVAL_TOP_K:5}
-    min-score: ${HSU_RETRIEVAL_MIN_SCORE:0.0}
+    min-score: ${HSU_RETRIEVAL_MIN_SCORE:0.3}
     departments:
       - AI·SW계열
       - IT영상콘텐츠학과
