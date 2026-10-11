@@ -8,7 +8,7 @@ FastAPI, LangChain, LangGraph로 API와 질문 처리 흐름을 구현했습니�
 
 - backend/: Python 3.12 이상, FastAPI/Uvicorn, Pydantic, LangChain, LangGraph.
 - frontend/: 기존 React/Vite 소스. 개발 포트와 API 프록시를 v2로 변경했습니다.
-- docs/pdf/: 원본 PDF 13개.
+- docs/pdf/: 원본 PDF 14개.
 - backend/evaluation/datasets/: 기존 평가 데이터 8개.
 - backend/migrations/sql/: 기존 V1~V9 SQL 원문.
 - docs/reference/spring/: 이전 설정과 실행 안내 원본.

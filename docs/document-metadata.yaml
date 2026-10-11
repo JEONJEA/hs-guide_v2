@@ -50,6 +50,18 @@
   effectiveTo: null
   sourceUrl: https://www.hs.ac.kr/kor/4919/subview.do
 
+- title: 재수강 안내
+  originalFileName: 재수강.pdf
+  documentType: ACADEMIC_GUIDE
+  category: 수업
+  department: null
+  academicYear: null
+  admissionYearFrom: null
+  admissionYearTo: null
+  effectiveFrom: null
+  effectiveTo: null
+  sourceUrl: https://www.hs.ac.kr/kor/4915/subview.do
+
 - title: 장학제도 안내
   originalFileName: 장학제도.pdf
   documentType: SCHOLARSHIP_GUIDE
