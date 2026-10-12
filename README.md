@@ -10,7 +10,7 @@ FastAPI, LangChain, LangGraph로 API와 질문 처리 흐름을 구현했습니�
 - frontend/: 기존 React/Vite 소스. 개발 포트와 API 프록시를 v2로 변경했습니다.
 - docs/pdf/: 원본 PDF 14개.
 - backend/evaluation/datasets/: 기존 평가 데이터 8개.
-- backend/migrations/sql/: 기존 V1~V9 SQL 원문.
+- backend/migrations/sql/: 기존 V1~V9 SQL 원문. 이후 변경은 migrations/versions/의 Alembic 마이그레이션으로 적용합니다.
 - docs/reference/spring/: 이전 설정과 실행 안내 원본.
 - docs/evaluation/v2-results/: Python 검증 결과.
 
@@ -24,7 +24,7 @@ DB 이름은 hsu_guide_v2이고 Docker Compose 프로젝트/볼륨도 v2 전용�
 
 프로젝트 루트에서 PowerShell로 실행합니다. 아래는 새 환경에서 빈 DB를 초기화하는 순서입니다.
 기존 데이터를 복제하려면 `db upgrade` 대신 아래의 복제·baseline 절차를 사용합니다.
-현재처럼 복제와 baseline이 완료된 DB에서는 초기화 단계를 생략하고 `db check`부터 실행합니다.
+현재처럼 복제와 baseline이 완료된 DB에서는 `db upgrade`로 이후 마이그레이션을 적용하고 `db check`로 확인합니다.
 
 ```powershell
 # 환경 설정 파일이 없을 때만 생성하고 DB 설정·OPENAI_API_KEY를 입력합니다.
@@ -36,7 +36,7 @@ if (-not (Test-Path -LiteralPath '.env')) { Copy-Item -LiteralPath '.env.example
 # DB 실행
 docker compose up -d --wait
 
-# 처음 만든 빈 DB의 스키마와 공식 링크 초기화
+# 빈 DB 초기화 또는 기존 DB의 이후 마이그레이션 적용
 .\backend\.venv\Scripts\python.exe -m hsu_guide.cli db upgrade
 
 # DB 연결·스키마·데이터 수 확인
@@ -47,7 +47,7 @@ cd backend
 .\run.ps1
 ```
 
-새 DB에는 공식 링크 2개만 등록되며 PDF 문서와 임베딩은 자동으로 채워지지 않습니다.
+새 DB에는 공식 링크 6개(SW중심대학사업단, IPP사업단, AI·SW학, 이러닝센터/LMS, 종합정보시스템, 컴퓨터공학부)가 등록되며 PDF 문서와 임베딩은 자동으로 채워지지 않습니다.
 문서 관리 화면에서 `docs/pdf/`의 PDF를 등록하고, 적용 조건은 `docs/document-metadata.yaml`을 참고합니다.
 실제 PDF 등록과 일반 문서 기반 답변에는 OpenAI API 키가 필요합니다.
 
@@ -79,19 +79,21 @@ npm run dev
 .\backend\.venv\Scripts\python.exe -m hsu_guide.cli db upgrade
 ```
 
-이 명령은 V1~V9를 빈 DB에 한 번 적용하고 공식 링크 2개를 등록합니다.
-기존 스키마가 있으면 과거 데이터 보정 SQL을 재실행하지 않고 중단합니다.
+이 명령은 V1~V9와 이후 마이그레이션을 빈 DB에 한 번 적용하고 공식 링크 6개를 등록합니다.
+마이그레이션 이력이 없는 기존 스키마가 있으면 과거 데이터 보정 SQL을 재실행하지 않고 중단합니다.
+baseline이 완료된 DB에서는 아직 적용하지 않은 이후 마이그레이션만 실행합니다.
 
 기존 DB 컨테이너의 데이터를 빈 v2 DB로 가져올 때:
 
 ```powershell
 .\backend\.venv\Scripts\python.exe -m hsu_guide.cli db clone --source-container hsu-guide-postgres-1
 .\backend\.venv\Scripts\python.exe -m hsu_guide.cli db baseline
+.\backend\.venv\Scripts\python.exe -m hsu_guide.cli db upgrade
 ```
 
 clone은 기존 컨테이너에서 읽기 전용 pg_dump를 실행해 v2 DB에 복원합니다.
 대상 DB에 documents 테이블이 이미 있으면 덮어쓰지 않습니다.
-현재 DB는 복제와 baseline이 완료되어 있으므로 이 명령을 다시 실행할 필요가 없습니다.
+현재 DB는 복제와 baseline이 완료되어 있으므로 clone과 baseline을 다시 실행할 필요가 없습니다.
 마이그레이션 명령은 이름이 hsu_guide_v2로 시작하는 DB에만 적용됩니다.
 
 ## API 계약
@@ -191,7 +193,7 @@ Set-Location backend
 
 통합 테스트는 `.env`의 DB 연결 주소·계정으로 PostgreSQL의 `postgres` 관리 DB에 접속합니다.
 계정에 DB 생성 권한이 필요하고 서버에 pgvector가 설치되어 있어야 합니다. 기본 Compose 환경은 이를 충족합니다.
-각 테스트는 무작위 이름의 `hsu_guide_v2_test_*` DB를 생성하고 V1~V9 마이그레이션을 적용한 뒤,
+각 테스트는 무작위 이름의 `hsu_guide_v2_test_*` DB를 생성하고 V1~V9와 이후 마이그레이션을 적용한 뒤,
 필요한 테스트 문서와 고정 벡터를 준비합니다. 종료 시 해당 테스트 DB를 제거합니다.
 개발 DB 초기화·기존 문서 복제·OpenAI API 키 없이 전체 테스트를 실행할 수 있습니다.
 
