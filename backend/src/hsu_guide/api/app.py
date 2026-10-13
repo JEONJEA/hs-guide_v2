@@ -174,7 +174,7 @@ def create_app(settings=None, services=None):
             await anyio.to_thread.run_sync(services.db.close)
 
     app = FastAPI(
-        title="HSU Guide v2",
+        title="HS Guide v2",
         version="0.1.0",
         lifespan=lifespan,
         docs_url="/swagger-ui.html",

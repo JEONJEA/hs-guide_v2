@@ -1,4 +1,4 @@
-# HSU Guide
+# HS Guide
 
 한신대학교 공식 문서를 근거로 학사 질문에 답하고, 답변에 사용한 문서와 페이지를 함께 보여주는 RAG MVP입니다. 등록된 공식 홈페이지는 PDF 없이 바로 안내합니다. 구현 범위와 단계는 [`docs/PLAN.md`](docs/PLAN.md), 계약은 [`docs/SPEC.md`](docs/SPEC.md)를 기준으로 합니다.
 

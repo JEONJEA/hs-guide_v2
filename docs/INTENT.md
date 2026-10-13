@@ -1,6 +1,6 @@
-# Intent: HSU Guide — 한신대학교 학사정보 RAG 기반 AI Assistant
+# Intent: HS Guide — 한신대학교 학사정보 RAG 기반 AI Assistant
 
-- 작성자: HSU Guide 프로젝트 팀
+- 작성자: HS Guide 프로젝트 팀
 - 상태: Draft
 - 최종 수정일: 2026-10-05
 - 후속 문서: [SPEC.md](./SPEC.md), [PLAN.md](./PLAN.md)

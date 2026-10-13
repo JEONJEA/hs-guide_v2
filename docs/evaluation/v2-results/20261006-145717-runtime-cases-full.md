@@ -1,4 +1,4 @@
-# HSU Guide v2 evaluation
+# HS Guide v2 evaluation
 
 Dataset: runtime-cases.yaml; mode: full
 

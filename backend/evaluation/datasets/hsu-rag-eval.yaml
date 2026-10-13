@@ -1,4 +1,4 @@
-# HSU Guide RAG evaluation dataset.
+# HS Guide RAG evaluation dataset.
 #
 # Every expected page was checked by hand against the PDF text on 2026-09-30.
 # Page numbers are 1-based physical PDF pages, the same numbering stored in document_chunks.

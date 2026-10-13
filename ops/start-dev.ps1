@@ -11,7 +11,7 @@ $taskProcesses = @()
 $taskBackendListener = Get-NetTCPConnection -LocalPort 8081 -State Listen -ErrorAction SilentlyContinue
 if ($taskBackendListener) {
     $taskExistingApi = Invoke-RestMethod 'http://127.0.0.1:8081/v3/api-docs'
-    if ($taskExistingApi.info.title -ne 'HSU Guide v2') { throw 'Port 8081 is already occupied by another application.' }
+    if ($taskExistingApi.info.title -ne 'HS Guide v2') { throw 'Port 8081 is already occupied by another application.' }
 } else {
     $taskProcess = Start-Process -FilePath $taskBackendPython -ArgumentList @('-m','hsu_guide.cli','serve','--port','8081') -WorkingDirectory (Join-Path $taskProjectRoot 'backend') -WindowStyle Hidden -RedirectStandardOutput (Join-Path $taskRuntimeRoot 'backend.stdout.log') -RedirectStandardError (Join-Path $taskRuntimeRoot 'backend.stderr.log') -PassThru
     $taskProcesses += [pscustomobject]@{Service='backend';Pid=$taskProcess.Id;Executable=$taskBackendPython}

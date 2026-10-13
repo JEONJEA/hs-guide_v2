@@ -1,4 +1,4 @@
-# HSU Guide v2 Python 이전 계획
+# HS Guide v2 Python 이전 계획
 
 - 작성일: 2026-10-06 (Asia/Seoul)
 - 대상: C:/Users/전제서/study/hs-guide_v2

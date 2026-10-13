@@ -310,7 +310,7 @@ def evaluate(dataset, mode, output):
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     lines = [
-        "# HSU Guide v2 evaluation",
+        "# HS Guide v2 evaluation",
         "",
         f"Dataset: {dataset.name}; mode: {mode}",
         "",

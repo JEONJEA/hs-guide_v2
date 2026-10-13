@@ -3,7 +3,7 @@
 Python Chunk Size / Overlap 비교 실험은 [CHUNK_EXPERIMENT.md](CHUNK_EXPERIMENT.md)를 본다.
 기존 102문항을 재사용하고 운영 테이블을 변경하지 않으며, 60개 조합의 실제 검색 지표와 시간을 CSV/JSON으로 저장한다.
 
-고정된 질문 세트로 HSU Guide의 조건 해석, 검색, 답변 생성을 측정한다. 계약은 [SPEC.md 9장](../SPEC.md#9-evaluation-계약)을 따른다.
+고정된 질문 세트로 HS Guide의 조건 해석, 검색, 답변 생성을 측정한다. 계약은 [SPEC.md 9장](../SPEC.md#9-evaluation-계약)을 따른다.
 
 최신 보완은 [교내 전화번호 후속 보완](20261001-phone-directory-followup.md)(위치·동의어·답변 형식·재색인 화면·출처 URL)이다. 그 앞은 [교내 전화번호 검색·답변 개선](20261001-phone-directory.md), 그 직전은 [제도 시작 시점·적용 연도 구분](20261001-policy-start-year.md)이다. 직전 전체 실행은 [수정 후 55문항 재평가](20261001-full-reevaluation.md), 표 보완은 [표 행 구분·답변 표현 검증](20261001-answer-presentation.md)을 본다. 앞선 전체 실행은 [55문항·실제 화면 검증](20261001-final-validation.md), 검색 보완 내역은 [검색 문맥·내용 오답 보완](20261001-context-fix.md)을 본다. 아래의 기존 결과 요약 표는 단계별 과거 기록이다.
 

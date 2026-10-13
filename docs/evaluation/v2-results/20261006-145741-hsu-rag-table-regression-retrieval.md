@@ -1,4 +1,4 @@
-# HSU Guide v2 evaluation
+# HS Guide v2 evaluation
 
 Dataset: hsu-rag-table-regression.yaml; mode: retrieval
 

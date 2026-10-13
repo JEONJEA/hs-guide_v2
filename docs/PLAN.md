@@ -1,4 +1,4 @@
-# Implementation Plan: HSU Guide MVP
+# Implementation Plan: HS Guide MVP
 
 - 상태: 확인된 검색 회귀·제도 혼동·표 행 범위 보완 및 후속 검증 완료
 - 최종 수정일: 2026-10-01

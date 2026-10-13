@@ -1,4 +1,4 @@
-# HSU Guide v2 구현 계약
+# HS Guide v2 구현 계약
 
 기존 SPEC.md의 기능·데이터 계약을 Python 백엔드에 적용한다.
 이 문서는 Python 실행 방식과 기존 계약의 차이를 기록한다.
