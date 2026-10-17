@@ -1,4 +1,3 @@
-from pathlib import Path
 from time import perf_counter, sleep
 import json
 import logging
@@ -7,8 +6,8 @@ from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from langchain_core.messages import SystemMessage, HumanMessage
 from hsu_guide.api.models import AnswerDraft
 from hsu_guide.api.errors import ApiError
+from hsu_guide.chat.prompts import SYSTEM
 
-SYSTEM = (Path(__file__).resolve().parents[1] / "chat/system_prompt.txt").read_text(encoding="utf-8")
 logger = logging.getLogger(__name__)
 
 

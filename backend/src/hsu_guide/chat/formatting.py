@@ -5,6 +5,8 @@ def phone_answer(answer):
     output, block, bullet = [], [], ""
 
     def inline(line):
+        if "|" not in line and re.match(r"^\s*(?:[-*•]\s*)?(?:전화번호|실번호)\s*:", line):
+            return line
         line = re.sub(r"(?<=\S)\s*[,/]?\s*(?:소속|업무명)\s*:\s*", " ", line)
         m = re.search(r"\s*,?\s*전화번호\s*:\s*([^,\s]+)\s*(?:[,|]\s*실번호\s*:\s*([^,\s]+))?\s*$", line)
         if m and m.start() != 0:
@@ -72,7 +74,7 @@ def phone_answer(answer):
 
     for line in answer.split("\n"):
         m = re.fullmatch(r"(\s*(?:[-*•]\s*)?)((?:소속|업무명|전화번호|실번호)\s*:.*)", line)
-        if m:
+        if m and (block or re.match(r"(?:소속|업무명)\s*:", m[2])):
             if not block:
                 bullet = m[1].strip() + " " if m[1].strip() else ""
             block.append(m[2])

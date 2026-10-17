@@ -77,3 +77,13 @@ def test_application_channel_is_not_ranked_as_physical_location():
     assert not intent["asksLocation"]
     assert "인트라넷" in intent["facet"]
     assert search_intent("휴학 신청할 부서의 건물 위치 알려줘")["asksLocation"]
+
+
+def test_graduation_clarification_explains_scope_then_requests_only_missing_field(resolver):
+    message, missing = clarification_for("사회복지학 졸업학점", resolver.resolve("사회복지학 졸업학점"))
+    assert missing == ["admissionYear"]
+    assert "\n\n" in message
+    assert "입학 연도(학번)를 알려 주세요." in message
+    message, missing = clarification_for("졸업요건", resolver.resolve("졸업요건"))
+    assert missing == ["department", "admissionYear"]
+    assert "학과와 입학 연도(학번)를 알려 주세요." in message

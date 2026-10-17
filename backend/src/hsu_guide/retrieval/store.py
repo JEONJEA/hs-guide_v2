@@ -4,10 +4,14 @@ import math
 import re
 from hsu_guide.api.models import Source
 from hsu_guide.api.errors import ApiError
+from hsu_guide.retrieval.contacts import contact_terms, matching_contacts
+from hsu_guide.retrieval.hybrid import query_plan, select_evidence
 
 SQL_ROOT = Path(__file__).resolve().parents[1] / "infrastructure/sql"
 PREFIX = (SQL_ROOT / "search_prefix.sql").read_text(encoding="utf-8")
 SUFFIX = (SQL_ROOT / "search_suffix.sql").read_text(encoding="utf-8")
+CONTACT_SUFFIX = (SQL_ROOT / "search_contacts_suffix.sql").read_text(encoding="utf-8")
+EVIDENCE_SUFFIX = (SQL_ROOT / "search_evidence_suffix.sql").read_text(encoding="utf-8")
 METRICS = """SELECT DISTINCT opc.opcname AS metric
     FROM pg_index i
     CROSS JOIN LATERAL unnest(i.indclass::oid[], i.indkey::smallint[])
@@ -146,8 +150,19 @@ class SearchStore:
         if criteria.document_types:
             params["documentTypes"] = [str(x) for x in criteria.document_types]
             sql += " AND d.document_type = ANY(%(documentTypes)s)\n"
-        sql += SUFFIX
-        rows = self.db.query(sql, params)
+        rows = self.db.query(sql + SUFFIX, params)
+        plan = query_plan(question, criteria, self.departments)
+        evidence = select_evidence(self.db.query(sql + EVIDENCE_SUFFIX, params), plan, self.settings.top_k) if plan.active else []
+        terms = contact_terms(question, self.departments)
+        contacts = []
+        if terms:
+            contacts = matching_contacts(self.db.query(sql + CONTACT_SUFFIX, params), terms)
+        selected, seen = [], set()
+        for row in evidence + contacts + rows:
+            if row["chunk_id"] not in seen:
+                selected.append(row)
+                seen.add(row["chunk_id"])
+        rows = selected[:self.settings.top_k]
         print_results(question, rows)
         chunks = []
         for row in rows:

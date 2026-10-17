@@ -29,8 +29,14 @@ def test_relevance_uses_evidence_groups_and_ignores_chunk_ids():
 
 def test_all_102_original_cases_are_audited_without_changing_labels():
     cases, datasets = load_cases(BACKEND_ROOT / "evaluation/datasets")
+    originals = {
+        "hsu-rag-answer-presentation.yaml", "hsu-rag-context-holdout.yaml",
+        "hsu-rag-context-regression.yaml", "hsu-rag-eval.yaml", "hsu-rag-holdout.yaml",
+        "hsu-rag-phone-directory.yaml", "hsu-rag-policy-start-year.yaml", "hsu-rag-table-regression.yaml",
+    }
+    assert originals <= {d["file"] for d in datasets}
+    cases = [c for c in cases if c["dataset"] in originals]
     audit = audit_cases(cases)
-    assert len(datasets) == 8
     assert audit["caseCount"] == 102
     assert audit["relevanceCaseCount"] == 92
     assert len(audit["excludedFromRelevance"]) == 10

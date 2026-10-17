@@ -7,6 +7,7 @@ from hsu_guide.api.errors import ApiError
 from hsu_guide.api.models import Criteria
 from hsu_guide.chat.graph import ChatGraph
 from hsu_guide.retrieval.store import METRICS, SearchStore
+from hsu_guide.retrieval.rules import Departments
 
 
 class SearchDatabase:
@@ -91,3 +92,89 @@ def test_non_cosine_index_is_reported_before_search_or_conversion(settings, caps
 def test_cosine_search_without_an_index_is_allowed(settings):
     search = SearchStore(SearchDatabase([row(0, 0.8)], metrics=()), settings, None)
     assert search.search("휴학 안내", Criteria(), [1.0] * settings.dimensions)[0].score == 0.8
+
+
+class ContactDatabase(SearchDatabase):
+    def __init__(self, contacts, rows=()):
+        super().__init__(rows)
+        self.contacts = contacts
+
+    def query(self, sql, params=None):
+        if sql != METRICS and "LIMIT %(topK)s" not in sql:
+            self.calls.append((sql, params))
+            return [item.copy() for item in self.contacts]
+        return super().query(sql, params)
+
+
+def contact_row(index, organization, duty="담당", score=0.1):
+    result = row(index, score, f"소속: {organization}\n업무명: {duty}\n전화번호: 031-379-1234")
+    result.update(document_type="PHONE_DIRECTORY", heading=f"{organization} > {duty}")
+    return result
+
+
+@pytest.mark.parametrize("question, organization, duty", [
+    ("SW 중심대학 전화번호 알려줘", "SW중심대학사업운영팀", "담당"),
+    ("sw중심대학사업단 연락처 좀 알려주세요", "SW중심대학사업운영팀", "담당"),
+    ("ＳＷ 중심 대학 사업단 전화 번호가 뭐예요?", "SW중심대학사업운영팀", "담당"),
+    ("SW중심대학전화번호알려줘", "SW중심대학사업운영팀", "담당"),
+    ("SW 중심대학 사업 운영팀 전화번호 알려줘", "SW중심대학사업운영팀", "담당"),
+    ("새로운 사업 운영 팀 연락처 알려줘", "새로운사업운영팀", "담당"),
+    ("RISE 사업단 전화번호 알려줘", "RISE사업단", "담당"),
+    ("rise사업단에 연락하려면?", "RISE사업단", "담당"),
+    ("교양 교육 센터의 연락처가 어떻게 되나요?", "교양교육센터", "담당"),
+    ("인권센터 번호 좀 알려줄 수 있어?", "인권센터", "담당"),
+    ("학생 복지팀 국가 장학금 문의처 알려줘", "학생복지팀", "국가장학금"),
+    ("교무팀 수강신청 문의 전화 알려주세요", "교무팀", "수업"),
+    ("보건실은 어디에 있어요?", "보건실", "담당"),
+    ("보건실 건물 알려줘", "보건실", "담당"),
+    ("보건실 몇 층?", "보건실", "담당"),
+    ("보건실 몇 층에 있어요?", "보건실", "담당"),
+    ("보건실 찾아가려면?", "보건실", "담당"),
+])
+def test_contact_names_override_vector_misses_without_entity_hardcoding(settings, question, organization, duty):
+    target = contact_row(10, organization, duty)
+    db = ContactDatabase([target, contact_row(11, "무관한센터")], [row(i, 0.99) for i in range(5)])
+    found = SearchStore(db, settings, Departments(settings)).search(
+        question, Criteria(), [1.0] * settings.dimensions
+    )
+    assert found[0].chunk_id == target["chunk_id"]
+    assert found[0].score == 0.1  # Keep the real cosine score even below min_score.
+    assert len(found) == settings.top_k
+
+
+@pytest.mark.parametrize("question", [
+    "가짜인권센터 전화번호 알려줘", "다른 교양교육센터 연락처", "전화번호 알려줘", "휴학 신청 방법 알려줘",
+])
+def test_unmatched_or_non_contact_question_retains_vector_results(settings, question):
+    originals = [row(i, 0.99) for i in range(5)]
+    db = ContactDatabase([contact_row(10, "인권센터"), contact_row(11, "교양교육센터")], originals)
+    found = SearchStore(db, settings, Departments(settings)).search(question, Criteria(), [1.0] * settings.dimensions)
+    assert [item.chunk_id for item in found] == [item["chunk_id"] for item in originals]
+
+
+def test_contact_rows_are_deduplicated_and_all_matching_duties_are_kept(settings):
+    targets = [contact_row(i, "새로운사업운영팀", duty, 0.8 - i / 10)
+               for i, duty in enumerate(["담당", "일반연구원", "연구교수"])]
+    db = ContactDatabase(targets, [targets[0], row(20, 0.99), row(21, 0.98)])
+    found = SearchStore(db, settings, Departments(settings)).search(
+        "새로운 사업단 연락처 알려줘", Criteria(), [1.0] * settings.dimensions
+    )
+    assert [item.chunk_id for item in found] == [100, 101, 102, 120, 121]
+
+
+def test_spaced_single_character_team_name_does_not_match_parent_organization(settings):
+    targets = [contact_row(10, "교무혁신처", "수업담당"), contact_row(11, "교무혁신처", "교무팀_수업")]
+    db = ContactDatabase(targets, [row(0, 0.99)])
+    found = SearchStore(db, settings, Departments(settings)).search(
+        "교무 팀 수업 연락처 알려줘", Criteria(), [1.0] * settings.dimensions
+    )
+    assert found[0].chunk_id == 111
+    assert 110 not in [item.chunk_id for item in found]
+
+
+@pytest.mark.parametrize("question", ["수강신청 어디서 해?", "장학금 신청 어디에서 하나요?", "휴학 신청은 어디서 해요?"])
+def test_where_to_perform_procedure_does_not_promote_directory_rows(settings, question):
+    originals = [row(i, 0.99) for i in range(5)]
+    db = ContactDatabase([contact_row(10, "교무팀", "수업"), contact_row(11, "학생복지팀", "장학")], originals)
+    found = SearchStore(db, settings, Departments(settings)).search(question, Criteria(), [1.0] * settings.dimensions)
+    assert [item.chunk_id for item in found] == [item["chunk_id"] for item in originals]

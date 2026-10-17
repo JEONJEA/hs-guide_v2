@@ -133,6 +133,48 @@ def metadata():
     )
 
 
+@pytest.mark.parametrize("kind,question,text,heading", [
+    ("PHONE_DIRECTORY", "미래 사업단 전화번호 알려줘",
+     "소속: 미래사업운영팀\n업무명: 담당\n전화번호: 031-379-1234", "미래사업운영팀 > 담당"),
+    ("GUIDE", "복수 전공 신청 기간 알려줘", "복수전공 신청기간 안내", "복수전공 > 신청 기간"),
+])
+def test_lexical_matching_keeps_document_chunk_and_date_filters(services, search_corpus, kind, question, text, heading):
+    from datetime import date
+    from hsu_guide.api.models import Criteria
+
+    store = services.documents.store
+    common = dict(document_type=kind, category="안내", source_url="https://www.hs.ac.kr/")
+    specs = [
+        ({}, {}),
+        ({"department": "다른학과"}, {}),
+        ({"admission_year_from": 2025}, {}),
+        ({}, {"admissionYearFrom": 2025}),
+        ({"academic_year": 2025}, {}),
+        ({}, {"academicYear": 2025}),
+        ({"effective_to": date(2025, 12, 31)}, {}),
+        ({"effective_from": date(2027, 1, 1)}, {}),
+        ({}, {"searchable": False}),
+    ]
+    valid_id = None
+    for index, (doc_fields, chunk_fields) in enumerate(specs):
+        meta = Metadata(title=f"연락처 필터 {index}", **common, **doc_fields)
+        document = store.claim(meta, "fixture.pdf", sha256(meta.title.encode()).hexdigest())
+        draft = Draft(text, heading, 1, 1, 0, 25, chunk_fields)
+        # Similarity zero: a valid lexical contact survives the vector cutoff.
+        store.complete(document["id"], document["processing_attempt"], 1, [draft], [[0.0, 1.0] + [0.0] * 1534])
+        if index == 0:
+            valid_id = document["id"]
+    criteria = Criteria(department="컴퓨터공학부", admission_year=2024, academic_year=2026,
+                        reference_date=date(2026, 10, 17))
+    found = services.search.search(question, criteria, search_corpus)
+    contacts = [chunk for chunk in found if chunk.document_type == kind]
+    assert [chunk.document_id for chunk in contacts] == [valid_id]
+    assert found[0].score == 0
+    criteria.document_types = ["ACADEMIC_GUIDE"]
+    assert all(chunk.document_type == "ACADEMIC_GUIDE" for chunk in
+               services.search.search(question, criteria, search_corpus))
+
+
 def test_registered_failure_retry_and_atomic_reindex(services):
     pdf = synthetic_pdf(str(uuid4()))
     docs = services.documents
@@ -281,15 +323,15 @@ def test_chunked_request_limit_without_content_length(db_settings, services):
         ("2026학년도 정시 원서접수 기간은 언제야?", "ADMISSION_GUIDE", "원서접수"),
     ],
 )
-def test_cosine_top_five_precedes_topic_bonus(
+def test_topic_evidence_survives_closer_unrelated_vectors(
     services, search_corpus, question, source_kind, phrase
 ):
     criteria = services.resolver.resolve(question)
     chunks = services.search.search(question, criteria, search_corpus)
     assert len(chunks) == services.search.settings.top_k == 5
-    assert all(c.score == pytest.approx(1.0) for c in chunks)
-    assert not any(c.document_type == source_kind and phrase in c.content for c in chunks)
-    assert [c.score for c in chunks] == sorted((c.score for c in chunks), reverse=True)
+    assert chunks[0].document_type == source_kind and phrase in chunks[0].content
+    assert chunks[0].score == pytest.approx(0.8)
+    assert all(c.score == pytest.approx(1.0) for c in chunks[1:])
 
 
 def test_cosine_distance_score_and_chunk_index(services, search_corpus):
