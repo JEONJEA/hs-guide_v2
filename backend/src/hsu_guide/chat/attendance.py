@@ -74,7 +74,12 @@ class Attendance:
         common = dict(sources=[source], retrieval=RetrievalSummary(top_k=1, returned_chunk_count=1))
         if different(text):
             return ChatResponse(
-                answer="수업마다 시간이 다르면 결석 횟수만으로 계산할 수 없어요. 한 학기 총 수업시간의 75% 이상 출석해야 하므로, 결석한 시간의 합이 총 수업시간의 25%를 초과하면 출석 실격에 해당합니다. 강의계획서의 총 수업시간과 실제 결석 시간을 기준으로 확인해 주세요.",
+                answer=(
+                    "수업마다 시간이 다르면 결석 횟수만으로 계산할 수 없습니다.\n\n"
+                    "• 출석 기준: 한 학기 총 수업시간의 75% 이상\n"
+                    "• 출석 실격: 결석한 시간의 합이 총 수업시간의 25%를 초과하는 경우\n\n"
+                    "강의계획서의 총 수업시간과 실제 결석 시간을 기준으로 확인해 주세요."
+                ),
                 status="ANSWERED",
                 **common,
             )
@@ -90,7 +95,10 @@ class Attendance:
         weeks = self.settings.semester_weeks
         if weekly is None:
             return ChatResponse(
-                answer=f"주에 몇 번 수업하나요?\n아래에서 선택해 주세요. {weeks}주 수업이며, 매번 수업시간이 같은 경우를 기준으로 계산합니다.",
+                answer=(
+                    "주에 몇 번 수업하나요? 아래에서 선택해 주세요.\n\n"
+                    f"{weeks}주 동안 매번 수업시간이 같은 경우를 기준으로 계산합니다."
+                ),
                 status="NEEDS_CLARIFICATION",
                 clarification=Clarification(
                     original_question=original,
@@ -105,7 +113,15 @@ class Attendance:
         total = weeks * weekly
         allowed = total // 4
         return ChatResponse(
-            answer=f"주 {weekly}회, {weeks}주 동안 매번 같은 시간으로 진행되는 수업을 기준으로 계산하면, {allowed + 1}회 결석부터 출석 실격(성적 불인정)에 해당합니다.\n\n총 {total}회 중 {total - allowed}회 이상 출석해야 하며, 결석은 최대 {allowed}회까지입니다. 공식 기준은 총 수업시간의 75% 이상 출석입니다. 실제 수업 주수나 회차별 시간이 다르면 결과가 달라질 수 있습니다.",
+            answer=(
+                f"주 {weekly}회, {weeks}주 동안 매번 같은 시간으로 진행되는 수업은 "
+                f"{allowed + 1}회 결석부터 출석 실격(성적 불인정)에 해당합니다.\n\n"
+                f"• 총 수업: {total}회\n"
+                f"• 최소 출석: {total - allowed}회\n"
+                f"• 최대 결석: {allowed}회\n\n"
+                "공식 기준은 총 수업시간의 75% 이상 출석입니다. "
+                "실제 수업 주수나 회차별 시간이 다르면 결과가 달라질 수 있습니다."
+            ),
             status="ANSWERED",
             **common,
         )

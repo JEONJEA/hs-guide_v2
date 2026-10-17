@@ -119,7 +119,7 @@ class OfficialLinks:
         retrieval = RetrievalSummary(top_k=0, returned_chunk_count=0)
         if state == "MATCHED":
             return ChatResponse(
-                answer=rows[0]["title"] + "입니다. 아래 바로가기를 눌러 주세요.",
+                answer=rows[0]["title"] + "입니다.\n\n아래 공식 바로가기를 눌러 주세요.",
                 status="ANSWERED",
                 retrieval=retrieval,
                 links=self.to_links(rows),
@@ -132,7 +132,10 @@ class OfficialLinks:
             )
         choices = [Choice(label=r["title"], value=r["title"]) for r in rows if len(r["title"]) <= 100][:8]
         return ChatResponse(
-            answer="어느 기관이나 페이지의 링크를 찾으시나요? 이름을 알려 주세요.",
+            answer=(
+                "어느 기관이나 페이지의 링크를 찾으시나요?\n\n"
+                + ("이름을 알려 주거나 아래에서 선택해 주세요." if choices else "이름을 알려 주세요.")
+            ),
             status="NEEDS_CLARIFICATION",
             retrieval=retrieval,
             clarification=Clarification(

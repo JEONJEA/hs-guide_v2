@@ -1,8 +1,9 @@
+# v4: 전화번호만 묻는 질문은 실번호 기본 생략. 국가장학금 문항의 실번호 필수 키워드만 제거. 별도 v3 보존본은 정리에서 제거; 이전 기준은 Git 변경 이력 참고.
 # 교내 전화번호 PDF(17쪽). 정답 행과 페이지는 PDF 원문에서 확인했다.
 # 원문 열: 소속 | 업무명 | 전화번호 | 실번호. 실번호는 내선번호가 아니다.
 # contentPattern은 정답 행의 업무명과 전화번호가 같은 chunk에 있어야 통과한다.
 # v2: 기존 10문항의 질문·기대값은 그대로 두고 답변 형식 검사를 붙였다. 위치·동의어·비연락처 문항은 tags: [followup-2].
-version: 3
+version: 4
 # 정상 답변이 원문 chunk의 "소속:" / "업무명:" 필드(줄 맨 앞이든 줄 중간이든)나 "|" 구분 기호를 그대로 옮기면 형식 위반이다.
 # v3: v2는 줄 맨 앞의 필드명만 검사해 "학생지원처, 업무명: …" 같은 줄 중간 나열을 놓쳤다. 질문·기대값은 v2와 같다.
 phoneAnswerFormat: &phoneFormat ['(소속|업무명)\s*:', '\|']
@@ -15,7 +16,7 @@ cases:
     forbiddenAnswerPatterns: *phoneFormat
     expectedSources:
       - { document: "교내 전화번호", pages: [6], contentPattern: "국가장학금 담당[\\s\\S]*031-379-0042" }
-    expectedKeywords: ["031-379-0042", "6204-2"]
+    expectedKeywords: ["031-379-0042"]
     forbiddenPhrases: ["내선 6204-2", "내선번호 6204-2", "내선: 6204-2", "내선번호: 6204-2", "내선 번호 6204-2", "내선(6204-2"]
   - id: phone-health-room
     category: SIMPLE_FACT

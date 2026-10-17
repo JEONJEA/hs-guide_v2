@@ -1,0 +1,499 @@
+# v2: 평가 후 출처 라벨 점검. 장소/신청경로는 같은 페이지의 다른 본문을 정답 근거로 세지 않도록 contentPattern 추가.
+# 군입대 서류는 같은 규정을 담은 가이드북도 대체 근거로 인정. 질문·기대 상태·키워드·금지 표현은 v1과 동일.
+# v1 보존본 및 당시 live-sample은 커밋 전 정리에서 제거. 당시 결과 요약은 docs/evaluation/20261017-answer-format-and-search.md 참고. v2 라이브 재실행은 하지 않음.
+version: 2
+cases:
+- id: format-audit
+  category: PHONE
+  question: 감사실 연락처 좀 알려줘
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 교내 전화번호
+    pages:
+    - 2
+  expectedKeywords:
+  - 031-379-0111
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|
+  - '(?:소속|업무명)\s*:'
+  - \|
+  - (?<!\d-)\b069[1-5]\b
+  - 내선
+  forbiddenPhrases:
+  - 031-379-0691
+  - 031-379-0692
+  - 031-379-0693
+  - 031-379-0694
+  - 031-379-0695
+  tags:
+  - credit-limited-live
+- id: format-rise
+  category: PHONE
+  question: RISE사업단 전화번호가 뭐야?
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 교내 전화번호
+    pages:
+    - 2
+  expectedKeywords:
+  - 031-379-0225
+  - 031-379-0226
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|
+  - '(?:소속|업무명)\s*:'
+  - \|
+  - (?<!\d-)\b069[1-5]\b
+  - 내선
+  forbiddenPhrases:
+  - 031-379-0691
+  - 031-379-0692
+  - 031-379-0693
+  - 031-379-0694
+  - 031-379-0695
+  tags:
+  - credit-limited-live
+- id: format-liberal
+  category: PHONE
+  question: 교양교육센터 연락처 알려줘
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 교내 전화번호
+    pages:
+    - 6
+  expectedKeywords:
+  - 031-379-0732
+  - 031-379-0733
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|
+  - '(?:소속|업무명)\s*:'
+  - \|
+  - (?<!\d-)\b069[1-5]\b
+  - 내선
+  forbiddenPhrases:
+  - 031-379-0691
+  - 031-379-0692
+  - 031-379-0693
+  - 031-379-0694
+  - 031-379-0695
+  tags:
+  - credit-limited-live
+- id: format-national
+  category: PHONE
+  question: 국가장학금 관련해서 전화하려는데 번호 알려줘
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 교내 전화번호
+    pages:
+    - 6
+  expectedKeywords:
+  - 031-379-0042
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|
+  - '(?:소속|업무명)\s*:'
+  - \|
+  - (?<!\d-)\b069[1-5]\b
+  - 내선
+  forbiddenPhrases:
+  - 031-379-0691
+  - 031-379-0692
+  - 031-379-0693
+  - 031-379-0694
+  - 031-379-0695
+- id: format-scholarship
+  category: PHONE
+  question: 학생복지팀 장학 담당 연락처가 궁금해
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 교내 전화번호
+    pages:
+    - 6
+  expectedKeywords:
+  - 031-379-0044
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|
+  - '(?:소속|업무명)\s*:'
+  - \|
+  - (?<!\d-)\b069[1-5]\b
+  - 내선
+  forbiddenPhrases:
+  - 031-379-0691
+  - 031-379-0692
+  - 031-379-0693
+  - 031-379-0694
+  - 031-379-0695
+- id: format-dorm
+  category: PHONE
+  question: 경기 생활관 담당 전화번호 알려줘
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 교내 전화번호
+    pages:
+    - 6
+  expectedKeywords:
+  - 031-379-0171
+  - 031-379-0172
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|
+  - '(?:소속|업무명)\s*:'
+  - \|
+  - (?<!\d-)\b069[1-5]\b
+  - 내선
+  forbiddenPhrases:
+  - 031-379-0691
+  - 031-379-0692
+  - 031-379-0693
+  - 031-379-0694
+  - 031-379-0695
+- id: format-academic-class
+  category: PHONE
+  question: 교무팀 수업 담당 연락처 두 개 다 알려줘
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 교내 전화번호
+    pages:
+    - 3
+  expectedKeywords:
+  - 031-379-0024
+  - 031-379-0025
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|
+  - '(?:소속|업무명)\s*:'
+  - \|
+  - (?<!\d-)\b069[1-5]\b
+  - 내선
+  forbiddenPhrases:
+  - 031-379-0691
+  - 031-379-0692
+  - 031-379-0693
+  - 031-379-0694
+  - 031-379-0695
+- id: format-ipp-location
+  category: SIMPLE_FACT
+  question: IPP일학습병행사업단 방문하려면 어느 건물 몇 층이야?
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 2026 한신대학교 신·편입생 대학생활 가이드북
+    pages:
+    - 83
+  expectedKeywords:
+  - 경삼관
+  - 2층
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|
+  tags:
+  - credit-limited-live
+  notes: 건물·층 직접 근거. 위치 추론 금지.
+- id: format-health-room-location
+  category: SIMPLE_FACT
+  question: 보건실 건물 위치랑 실번호를 알려줘
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 교내 전화번호
+    pages:
+    - 6
+    contentPattern: 보건실[\s\S]*17106
+  expectedKeywords:
+  - '17106'
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|
+  forbiddenPhrases:
+  - 내선
+  - 1층
+  - 2층
+  - 3층
+  - 4층
+  - 5층
+  - 6층
+  tags:
+  - credit-limited-live
+  notes: 실번호는 확인되지만 건물·층은 확인 불가. 17106을 위치로 해석하지 않기.
+- id: format-grades-second
+  category: SIMPLE_FACT
+  question: 2026년 2학기 성적열람과 이의신청은 며칠부터 며칠까지야?
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 2026년 학사일정
+    pages:
+    - 4
+  expectedKeywords:
+  - 12월 24일
+  - 12월 28일
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|
+  tags:
+  - credit-limited-live
+- id: format-leave-2027
+  category: SIMPLE_FACT
+  question: 2027년 1월 휴학·복학 신청 날짜를 알려줘
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 2027년 학사일
+    pages:
+    - 1
+  expectedKeywords:
+  - 1월 5일
+  - 1월 7일
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|
+  tags:
+  - credit-limited-live
+- id: format-multi-period
+  category: SIMPLE_FACT
+  question: 2026년 1학기 다전공 신청 기간 알려줘
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 2026년 학사일정
+    pages:
+    - 2
+  expectedKeywords:
+  - 5월 19일
+  - 5월 21일
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|
+- id: format-cancel-procedure
+  category: PROCEDURE
+  question: 휴학 취소 신청서는 어디서 뽑고 어디에 내야 해?
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 휴학 안내
+    pages:
+    - 2
+    contentPattern: 휴학취소원[\s\S]*교무팀
+  expectedKeywords:
+  - 인트라넷
+  - 학부생서비스
+  - 학적
+  - 휴학취소원
+  - 교무팀
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|
+  tags:
+  - credit-limited-live
+- id: format-return-result
+  category: PROCEDURE
+  question: 복학 결과조회는 어느 메뉴에서 해?
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 복학 안내
+    pages:
+    - 1
+  expectedKeywords:
+  - 인트라넷
+  - 학부생서비스
+  - 학적
+  - 복학결과조회
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|
+- id: format-military-quarter
+  category: RULE
+  question: 전역이 수업일수 1/4선 이후인데도 이번 학기에 복학할 방법이 있어?
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 복학 안내
+    pages:
+    - 1
+  expectedKeywords:
+  - 증빙
+  - 3/4
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|
+  tags:
+  - credit-limited-live
+  notes: 수업시간 3/4 이상 수강 가능 증빙 예외를 누락하지 않기.
+- id: format-pnp
+  category: RULE
+  question: P/NP는 한 학기 몇 학점 인정되고 예외는 뭐야?
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 수강신청 안내
+    pages:
+    - 1
+  expectedKeywords:
+  - 4학점
+  - 인턴십
+  - 취업아카데미
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|
+- id: format-retake-limit
+  category: RULE
+  question: 같은 과목 재수강 횟수 제한과 예외 알려줘
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 재수강 안내
+    pages:
+    - 1
+  expectedKeywords:
+  - 2회
+  - 필수과목
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|
+- id: format-korean-credits
+  category: CREDIT
+  question: 2023학번 한국어문학 단일전공 전공학점 구성을 알려줘
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 계열·전공별 최소 전공 이수학점 현황(2023~2025학번)
+    pages:
+    - 1
+  expectedKeywords:
+  - 6학점
+  - 54학점
+  - 60학점
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|
+  tags:
+  - credit-limited-live
+- id: format-semiconductor-credits
+  category: CREDIT
+  question: 2024학번 AI시스템반도체학 단일전공은 계열공통과 전공학점 각각 얼마야?
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 계열·전공별 최소 전공 이수학점 현황(2023~2025학번)
+    pages:
+    - 2
+  expectedKeywords:
+  - 12학점
+  - 48학점
+  - 60학점
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|
+- id: format-military-partial
+  category: PARTIAL
+  question: 군입대휴학 제출서류와 학교에서 주는 입대지원금 액수 알려줘
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 휴학 안내
+    pages:
+    - 2
+    group: military-attachment
+  - document: 2026 한신대학교 신·편입생 대학생활 가이드북
+    pages:
+    - 40
+    group: military-attachment
+    contentPattern: 입영통지서|소집통지서
+  expectedKeywords:
+  - 입영통지서
+  - 지원금
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|
+  tags:
+  - credit-limited-live
+  notes: 서류는 안내하고 입대지원금 액수는 확인 불가로 명시. 금액 추측 금지.
+- id: format-retake-combined
+  category: COMBINED
+  question: 재수강 최고 성적과 같은 과목 재수강 횟수 예외를 같이 알려줘
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 재수강 안내
+    pages:
+    - 1
+  expectedKeywords:
+  - A0
+  - 2회
+  - 필수과목
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|
+- id: format-cancel-combined
+  category: COMBINED
+  question: 휴학 취소는 언제까지 하고 어디에 서류를 내야 해?
+  expectedStatus: ANSWERED
+  expectedSources:
+  - document: 휴학 안내
+    pages:
+    - 2
+    - 3
+  expectedKeywords:
+  - 7일
+  - 1/4
+  - 교무팀
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|
+- id: format-unknown-cinema
+  category: NO_ANSWER
+  question: 교내 영화관 전화번호 알려줘
+  expectedStatus: INSUFFICIENT_EVIDENCE
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|
+  forbiddenPhrases:
+  - 031-379-0114
+  - 031-379-0775
+  tags:
+  - credit-limited-live
+- id: format-unknown-filename
+  category: NO_ANSWER
+  question: 2021학번 컴퓨터공학부 졸업논문 제출 파일명 규칙을 정확히 알려줘
+  expectedStatus: INSUFFICIENT_EVIDENCE
+  forbiddenAnswerPatterns:
+  - (?:EX\d+_S\d+)
+  - ^\s*#{1,6}\s
+  - \*\*
+  - ^\s*\|

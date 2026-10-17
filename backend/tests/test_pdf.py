@@ -38,7 +38,7 @@ def test_admission_scope_and_unicode_token_limit(settings):
         [Page(1, text)],
         {"documentType": "GRADUATION_REQUIREMENTS", "admissionYearFrom": 2023, "admissionYearTo": 2025},
     )
-    assert len(chunks) > 2 and all(c.token_count <= 500 for c in chunks)
+    assert len(chunks) > 2 and all(c.token_count <= settings.max_tokens for c in chunks)
     assert chunks[0].metadata["admissionYearTo"] == 2023
     assert chunks[-1].metadata["admissionYearFrom"] == 2024
     assert "\ufffd" not in "".join(c.content for c in chunks)
@@ -93,7 +93,7 @@ def test_large_guidebook_page_boundaries_and_reviewed_scope(settings):
             "sourceUrl": "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do",
         },
     )
-    assert all(c.token_count <= 500 for c in chunks)
+    assert all(c.token_count <= settings.max_tokens for c in chunks)
     assert any(
         c.metadata["admissionYearFrom"] == 2025 and c.metadata["admissionYearTo"] is None
         for c in chunks

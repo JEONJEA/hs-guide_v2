@@ -204,7 +204,7 @@ class FilterResolver:
             if other
             else (
                 [DocumentType.GRADUATION_REQUIREMENTS]
-                if "전공학점" in compact or ("졸업" in compact and "학점" in compact)
+                if re.search(r"전공(?:최소)?(?:이수)?학점", compact) or ("졸업" in compact and "학점" in compact)
                 else []
             )
         )
@@ -243,9 +243,7 @@ def clarification_for(question, criteria):
         else "입학 연도(학번)"
     )
     return (
-        f"정확한 졸업요건을 확인하려면 {subject}를 알려주세요."
-        if subject != "학과"
-        else "정확한 졸업요건을 확인하려면 학과를 알려주세요.",
+        f"졸업요건은 학과와 입학 연도에 따라 다릅니다.\n\n{subject}를 알려 주세요.",
         missing,
     )
 
