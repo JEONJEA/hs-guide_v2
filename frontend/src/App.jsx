@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { ChatRequestError, SLOW_ANSWER_MS, requestAnswer } from "./api/chat.js";
+import { PHONE_DIRECTORY_URL, SCHOOL_PHONE, SCHOOL_PHONE_LABEL, contactReason } from "./contact.js";
 
 // Demo answers are for designing the screen without a backend. They are never shown unless this flag
 // is set, because they are not grounded in the registered documents.
@@ -61,6 +62,14 @@ function LinkIcon() {
   );
 }
 
+function PhoneIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20">
+      <path d="M4.2 2.8h3l1.5 3.7-1.9 1.3a9.3 9.3 0 0 0 5.4 5.4l1.3-1.9 3.7 1.5v3a1.6 1.6 0 0 1-1.7 1.6A14.4 14.4 0 0 1 2.6 4.5a1.6 1.6 0 0 1 1.6-1.7Z" />
+    </svg>
+  );
+}
+
 function BotAvatar({ small = false }) {
   return (
     <span className={`bot-avatar${small ? " bot-avatar--small" : ""}`} aria-hidden="true">
@@ -104,6 +113,29 @@ function OfficialLinkCard({ link }) {
       <span><strong>{link.title}</strong><small>공식 페이지 · 바로가기</small></span>
       <span className="source-card__arrow" aria-hidden="true">↗</span>
     </a>
+  );
+}
+
+const CONTACT_LEADS = {
+  insufficient: "학교에 직접 문의해 보세요.",
+  repeated: "원하는 답을 찾지 못하셨나요? 학교에 직접 문의해 주세요.",
+};
+
+function ContactFallback({ reason }) {
+  return (
+    <div className="sources contact-fallback" role="note">
+      <span className="contact-fallback__lead">{CONTACT_LEADS[reason]}</span>
+      <a className="source-card contact-card" href={`tel:${SCHOOL_PHONE.replaceAll("-", "")}`}>
+        <span className="source-card__icon"><PhoneIcon /></span>
+        <span><strong>{SCHOOL_PHONE}</strong><small>{SCHOOL_PHONE_LABEL} · 전화 걸기</small></span>
+        <span className="source-card__arrow" aria-hidden="true">↗</span>
+      </a>
+      <a className="source-card official-link-card" href={PHONE_DIRECTORY_URL} target="_blank" rel="noopener noreferrer">
+        <span className="source-card__icon"><LinkIcon /></span>
+        <span><strong>교내 전화번호 바로가기</strong><small>담당 부서 번호 · 공식 페이지</small></span>
+        <span className="source-card__arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
   );
 }
 
@@ -195,6 +227,7 @@ function Message({ message, isActiveClarification, isLoading, onChoose, onRetry,
             {message.links.map((link) => <OfficialLinkCard key={link.id} link={link} />)}
           </div>
         )}
+        {message.contact && <ContactFallback reason={message.contact} />}
       </div>
     </div>
   );
@@ -289,7 +322,8 @@ export default function App() {
       setInput("");
       setMessages((current) => [
         ...current,
-        { id: createMessageId(), role: "user", text: cleanQuestion },
+        // followUp marks an answer to a clarification, so repeat detection compares only real questions.
+        { id: createMessageId(), role: "user", text: cleanQuestion, followUp: Boolean(clarification) },
       ]);
     }
     setIsLoading(true);
@@ -311,6 +345,8 @@ export default function App() {
           links: result.links ?? [],
           missingFields: result.clarification?.missingFields ?? [],
           choices: result.clarification?.choices ?? [],
+          // Offer a person to call when the documents had no answer or the student keeps re-asking.
+          contact: contactReason(current, result),
         },
       ]);
     } catch (error) {
