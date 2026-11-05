@@ -1,6 +1,6 @@
 # 교내 전화번호 검색·답변 개선 (2026-10-01)
 
-대상 문서: `교내 전화번호`(문서 ID 50, `docs/교내 전화번호.pdf`, 17쪽, 텍스트 레이어 있음). 데이터셋은 [`hsu-rag-phone-directory.yaml`](../../backend/src/evaluation/resources/hsu-rag-phone-directory.yaml)(10문항)이다.
+대상 문서: `교내 전화번호`(문서 ID 50, `docs/교내 전화번호.pdf`, 17쪽, 텍스트 레이어 있음). 데이터셋은 [`hsu-rag-phone-directory.yaml`](../../backend/evaluation/datasets/hsu-rag-phone-directory.yaml)(10문항)이다.
 
 ## 확인한 원인
 

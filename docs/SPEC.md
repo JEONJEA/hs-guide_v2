@@ -1,9 +1,10 @@
 # Specification: HS Guide MVP
 
 - 상태: Draft
-- 최종 수정일: 2026-10-05
+- 최종 수정일: 2026-11-02
 - 상위 의도: [INTENT.md](./INTENT.md)
-- 구현 계획: [PLAN.md](./PLAN.md)
+- Python 적용 계약: [SPEC_V2.md](./SPEC_V2.md)
+- 구현 계획: [MIGRATION_PLAN.md](./MIGRATION_PLAN.md) (v1 Spring 계획은 [archive/v1-spring/PLAN.md](./archive/v1-spring/PLAN.md))
 
 ## 1. 목적과 계약 범위
 
@@ -48,13 +49,13 @@ MVP는 다음 사용자 흐름을 완성한다.
 | Document API | PDF와 필수 metadata를 받고 등록 결과 및 문서 목록을 반환한다. |
 | PDF extractor | 페이지 경계를 보존하여 PDF 텍스트를 추출한다. |
 | Chunker | 제목·조항·문단 경계를 우선하고 크기 제한과 overlap을 적용한다. |
-| Embedding adapter | Spring AI를 통해 OpenAI embedding을 호출한다. |
+| Embedding adapter | LangChain(`langchain-openai`)을 통해 OpenAI embedding을 호출한다. |
 | Document store | 원본 문서의 식별정보, hash, 상태와 metadata를 저장한다. |
 | Vector store | chunk 본문, metadata와 embedding을 pgvector에 저장하고 검색한다. |
 | Query filter resolver | 요청 필드와 질문에 명시된 조건을 정규화한다. |
 | Retriever | metadata filter·유사도 하한을 적용한 뒤 제도명·질문 항목·학과 일치와 유사도로 Top-K chunk를 반환한다. |
 | Prompt builder | 검색 결과에 식별자를 부여하고 system/context/question을 분리한다. |
-| Answer generator | Spring AI를 통해 구조화된 답변 초안을 생성한다. |
+| Answer generator | LangChain을 통해 구조화된 답변 초안을 생성한다. 분기와 실행 순서는 LangGraph가 담당한다. |
 | Citation validator | 모델이 참조한 chunk 식별자가 실제 검색 집합 안에 있는지 검증한다. |
 | Response assembler | 검증된 답변과 실제 chunk metadata로 sources를 구성한다. |
 | Evaluation runner | 고정 질문 세트에 대한 retrieval, generation과 성능 지표를 기록한다. |
@@ -68,8 +69,8 @@ MVP는 다음 사용자 흐름을 완성한다.
 
 ### 3.3 기술 버전 계약
 
-- 현재 백엔드 기준은 Java 25와 Spring Boot 4.1.1이다.
-- Spring AI 버전은 Spring Boot 4.1.1 및 Java 25와의 호환성을 먼저 검증한 뒤 정확한 버전을 고정한다.
+- 현재 백엔드 기준은 Python 3.12~3.14, FastAPI, LangChain 1.x, LangGraph 1.x, psycopg 3, Alembic이다. 정확한 버전은 `backend/pyproject.toml`과 `uv.lock`으로 고정한다.
+- 초기 구현(2026-09-30~10-05)은 Java 25·Spring Boot 4.1.1·Spring AI 2.0.1이었다. 당시 기준은 [archive/v1-spring/PLAN.md](./archive/v1-spring/PLAN.md)에 보존한다.
 - 의존성 버전은 동적 범위로 선언하지 않는다.
 - embedding 모델을 변경할 때는 vector 차원 호환성을 검사하고 기존 chunk의 재색인 여부를 명시한다.
 
@@ -274,7 +275,7 @@ Content-Type: application/json
 - 명시적인 `filters`가 질문 본문에서 추출한 조건보다 우선한다.
 - MVP의 질문 본문 조건 추출은 학과 사전, 4자리 연도와 `학번` 같은 결정적 규칙부터 시작한다. 별도의 Agent를 사용하지 않는다.
 - 두 자리 연도(`21학번`, `21년도 입학`, `26학년도`)는 00~79를 2000년대, 80~99를 1900년대로 해석한다.
-- 학과 사전은 설정의 별칭(`hsu.retrieval.department-aliases`)으로 학생들이 쓰는 이름을 정식 학과명에 연결한다(예: `컴공` → `컴퓨터공학부`). 다른 단어 안에 흔히 들어가는 짧은 별칭은 쓰지 않는다. 명시 filter의 별칭과 질문의 정식 이름은 같은 학과로 본다.
+- 학과 사전은 설정의 별칭(`backend/src/hsu_guide/config/defaults.yaml`의 `hsu.retrieval.department-aliases`)으로 학생들이 쓰는 이름을 정식 학과명에 연결한다(예: `컴공` → `컴퓨터공학부`). 다른 단어 안에 흔히 들어가는 짧은 별칭은 쓰지 않는다. 명시 filter의 별칭과 질문의 정식 이름은 같은 학과로 본다.
 
 성공 응답:
 
@@ -632,7 +633,7 @@ V9는 사용자가 제공한 SW중심대학사업단 `https://swuniv.hs.ac.kr/`�
 
 ### 요청 분기와 응답
 
-`OfficialLinkQueryParser`는 홈페이지·사이트·URL·링크 등 이동 표현과 신청 방법·마감일·위치 등 내용 표현을 함께 검사한다. `ChatService.answer()`는 순수 링크 질문을 기존 조건 해석과 임베딩 전에 `OfficialLinkService`로 처리한다. 제목과 별칭의 공백·대소문자를 정규화하고 이름 경계를 확인한다. 사용자 입력 URL이나 생성 모델 출력에서 반환 URL을 만들지 않는다.
+`links/service.py`의 `intent()`는 홈페이지·사이트·URL·링크 등 이동 표현과 신청 방법·마감일·위치 등 내용 표현을 함께 검사한다. `chat/graph.py`의 `ChatGraph`는 순수 링크 질문을 기존 조건 해석과 임베딩 전에 `OfficialLinks`로 처리한다. 제목과 별칭의 공백·대소문자를 정규화하고 이름 경계를 확인한다. 사용자 입력 URL이나 생성 모델 출력에서 반환 URL을 만들지 않는다.
 
 - 단일 후보: `ANSWERED`, `sources=[]`, `links=[{id,title,url}]`, 검색 요약은 두 값 모두 0.
 - 대상 미지정 또는 복수 후보: `NEEDS_CLARIFICATION`, `missingFields=["linkTarget"]`, DB 후보 제목을 선택지로 제공.
@@ -644,8 +645,7 @@ V9는 사용자가 제공한 SW중심대학사업단 `https://swuniv.hs.ac.kr/`�
 
 ### 후속 질문
 
-`FollowUp`은 `missingFields`를 보존한다. 링크 대상 후속 질문은 원래 질문이 순수 링크 요청인지 다시 확인하고, 새 대상 이름이나 선택지 제목으로 활성 DB 데이터를 재조회한다. 비활성화되거나 허용 호스트를 벗어난 링크를 반환하지 않는다. 클라이언트가 보낸 `choices`는 조회 근거가 아니다. 학사 조건이나 새로운 내용 질문으로 전환하면 기존 처리 흐름으로 진행한다.
+후속 요청의 `clarification`은 `missingFields`를 보존한다. 링크 대상 후속 질문은 원래 질문이 순수 링크 요청인지 다시 확인하고, 새 대상 이름이나 선택지 제목으로 활성 DB 데이터를 재조회한다. 비활성화되거나 허용 호스트를 벗어난 링크를 반환하지 않는다. 클라이언트가 보낸 `choices`는 조회 근거가 아니다. 학사 조건이나 새로운 내용 질문으로 전환하면 기존 처리 흐름으로 진행한다.
 
 이 분류는 로컬 규칙 기반이며 문장의 모든 의미를 이해하는 분류기는 아니다. 혼합 질문에서 대상이 모호하면 관련 링크를 붙이지 않는다. 웹 크롤링, 실시간 링크 상태 점검, 링크 관리 API는 이번 범위에 포함하지 않는다.
 - 평가 사례의 `forbiddenAnswerPatterns`(정규식)는 답변 형식 위반을 검사하며 `forbiddenPhrases`(내용 금지 문구)와 따로 집계한다. 전화번호 데이터셋은 `소속:`/`업무명:` 필드 줄과 `|`를 형식 위반으로 본다.
-- 실행 중인 `bootRun`은 `backend/build/classes`를 읽으므로, 서버를 띄운 채 하는 테스트·평가는 `-PhsuBuildDir=build-verify`로 빌드 출력을 분리한다.

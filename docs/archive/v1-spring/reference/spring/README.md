@@ -1,8 +1,8 @@
 # HS Guide
 
-한신대학교 공식 문서를 근거로 학사 질문에 답하고, 답변에 사용한 문서와 페이지를 함께 보여주는 RAG MVP입니다. 등록된 공식 홈페이지는 PDF 없이 바로 안내합니다. 구현 범위와 단계는 [`docs/PLAN.md`](docs/PLAN.md), 계약은 [`docs/SPEC.md`](docs/SPEC.md)를 기준으로 합니다.
+한신대학교 공식 문서를 근거로 학사 질문에 답하고, 답변에 사용한 문서와 페이지를 함께 보여주는 RAG MVP입니다. 등록된 공식 홈페이지는 PDF 없이 바로 안내합니다. 구현 범위와 단계는 [`docs/PLAN.md`](../../PLAN.md), 계약은 [`docs/SPEC.md`](../../../../SPEC.md)를 기준으로 합니다.
 
-현재 초기 등록 대상 PDF 9개의 적용 범위와 공식 출처는 [`docs/INITIAL_DOCUMENTS.md`](docs/INITIAL_DOCUMENTS.md), 기계 판독용 값은 [`docs/document-metadata.yaml`](docs/document-metadata.yaml)에 정리되어 있습니다.
+현재 초기 등록 대상 PDF 9개의 적용 범위와 공식 출처는 [`docs/INITIAL_DOCUMENTS.md`](../../../../INITIAL_DOCUMENTS.md), 기계 판독용 값은 [`docs/document-metadata.yaml`](../../../../document-metadata.yaml)에 정리되어 있습니다.
 
 ## 기술 기준선
 
@@ -174,9 +174,9 @@ $env:GRADLE_USER_HOME = Join-Path (Resolve-Path ..) '.gradle-local'
 .\gradlew.bat ragEvaluation -Pmode=full '-Pdataset=src/evaluation/resources/hsu-rag-holdout.yaml'
 ```
 
-결과는 `docs/evaluation/results/`에 JSON과 Markdown으로 저장됩니다. 데이터셋 형식, 지표 정의, 현재 기준선과 발견한 문제는 [`docs/evaluation/README.md`](docs/evaluation/README.md)를 참고하세요.
+결과는 `docs/evaluation/results/`에 JSON과 Markdown으로 저장됩니다. 데이터셋 형식, 지표 정의, 현재 기준선과 발견한 문제는 [`docs/evaluation/README.md`](../../../../evaluation/README.md)를 참고하세요.
 
-마지막 코드 기준의 55문항 전체 평가와 실제 브라우저 등록·재처리 검증은 [`최종 검증 기록`](docs/evaluation/20261001-final-validation.md)에 있습니다. 자동 지표는 통과했지만 실제 화면의 일시적 잘못된 거부와 계열 전체 질문의 표 행 누락도 기록했습니다.
+마지막 코드 기준의 55문항 전체 평가와 실제 브라우저 등록·재처리 검증은 [`최종 검증 기록`](../../../../evaluation/20261001-final-validation.md)에 있습니다. 자동 지표는 통과했지만 실제 화면의 일시적 잘못된 거부와 계열 전체 질문의 표 행 누락도 기록했습니다.
 
 ## 프런트엔드 (챗봇·문서 관리)
 

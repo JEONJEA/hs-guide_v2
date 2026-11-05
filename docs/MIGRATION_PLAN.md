@@ -29,12 +29,12 @@ API의 경로, JSON 필드, 상태, 오류, 문서 처리 규칙과 검색·답�
 
 - backend/evaluation/datasets/: 평가 데이터 YAML 8개.
 - backend/migrations/sql/: 기존 Flyway SQL V1~V9 원문.
-- docs/reference/spring/application.yaml: Spring 설정 원문.
-- docs/reference/spring/README.md: 기존 실행·기능 설명 원문.
+- docs/archive/v1-spring/reference/spring/application.yaml: Spring 설정 원문.
+- docs/archive/v1-spring/reference/spring/README.md: 기존 실행·기능 설명 원문.
 - docs/의 기존 Markdown 문서 및 평가 결과 JSON:
   명세, 의도, 구현 계획, PDF 추출·문서 범위 검토와 평가 증거를 보존한다.
 
-docs/PLAN.md와 docs/SPEC.md에는 기존 Spring 구현 기준이 남아 있다.
+기존 Spring 구현 계획(PLAN.md)과 당시 기록은 docs/archive/v1-spring/에 보존했고, docs/SPEC.md와 docs/INTENT.md는 Python 기준으로 갱신했다.
 이전 작업은 이 MIGRATION_PLAN.md를 기준으로 수행하고,
 Python 구현에 따라 현재 명세와 실행 안내를 별도로 갱신한다.
 복사한 자료의 과거 경로와 Gradle 실행 예시는 참고 자료이며 현재 실행 명령이 아니다.

@@ -42,7 +42,7 @@ V7 적용 전후 문서 50의 본문+embedding md5는 `4abbd697…`로 같았다
 
 ## 4. 전화번호 평가
 
-데이터셋 [`hsu-rag-phone-directory.yaml`](../../backend/src/evaluation/resources/hsu-rag-phone-directory.yaml)은 21문항이다. 처음 10문항은 앞선 작업과 같고, `followup-2` 태그 11문항이 추가 문항이다(위치 5, 동의어 4, 비연락처 가드 2). 앞선 10문항 중 `보건실 실번호 알려줘`는 원래 있던 문항이다. v2(sha `8c9bb22a1e35`)는 형식 검사가 줄 맨 앞만 봤다. v3(sha `9bd83e034757`)는 줄 중간 필드명도 잡는다. 아래 형식 위반 수는 모든 실행을 v3 기준으로 다시 집계한 값이다.
+데이터셋 [`hsu-rag-phone-directory.yaml`](../../backend/evaluation/datasets/hsu-rag-phone-directory.yaml)은 21문항이다. 처음 10문항은 앞선 작업과 같고, `followup-2` 태그 11문항이 추가 문항이다(위치 5, 동의어 4, 비연락처 가드 2). 앞선 10문항 중 `보건실 실번호 알려줘`는 원래 있던 문항이다. v2(sha `8c9bb22a1e35`)는 형식 검사가 줄 맨 앞만 봤다. v3(sha `9bd83e034757`)는 줄 중간 필드명도 잡는다. 아래 형식 위반 수는 모든 실행을 v3 기준으로 다시 집계한 값이다.
 
 ### 실행 구분
 

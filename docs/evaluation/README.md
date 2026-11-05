@@ -5,9 +5,11 @@ Python Chunk Size / Overlap 비교 실험은 [CHUNK_EXPERIMENT.md](CHUNK_EXPERIM
 
 고정된 질문 세트로 HS Guide의 조건 해석, 검색, 답변 생성을 측정한다. 계약은 [SPEC.md 9장](../SPEC.md#9-evaluation-계약)을 따른다.
 
-최신 보완은 [교내 전화번호 후속 보완](20261001-phone-directory-followup.md)(위치·동의어·답변 형식·재색인 화면·출처 URL)이다. 그 앞은 [교내 전화번호 검색·답변 개선](20261001-phone-directory.md), 그 직전은 [제도 시작 시점·적용 연도 구분](20261001-policy-start-year.md)이다. 직전 전체 실행은 [수정 후 55문항 재평가](20261001-full-reevaluation.md), 표 보완은 [표 행 구분·답변 표현 검증](20261001-answer-presentation.md)을 본다. 앞선 전체 실행은 [55문항·실제 화면 검증](20261001-final-validation.md), 검색 보완 내역은 [검색 문맥·내용 오답 보완](20261001-context-fix.md)을 본다. 아래의 기존 결과 요약 표는 단계별 과거 기록이다.
+Python 전환(2026-10-06) 이후 기록은 [Python 전환 검증](V2_VALIDATION.md), [로컬 재색인 800/80 검색 평가](local-reindex-800-80/README.md), [답변 형식·검색 개선 검증 요약](20261017-answer-format-and-search.md), [청킹 설정 비교 실험](chunk-experiment/analysis.md)을 본다. 아래 문단부터 이어지는 `20261001-*` 보고서와 `results/`의 원자료는 Java·Spring 백엔드(v1) 시절 기록이다.
 
-추가 데이터셋 `hsu-rag-context-regression.yaml`(7문항), `hsu-rag-context-holdout.yaml`(6문항), `hsu-rag-table-regression.yaml`(3문항)은 본문 근거를 검사한다. PowerShell에서는 `'-Pdataset=src/evaluation/resources/hsu-rag-context-regression.yaml'`처럼 전체 옵션을 인용한다.
+v1 시절 최신 보완은 [교내 전화번호 후속 보완](20261001-phone-directory-followup.md)(위치·동의어·답변 형식·재색인 화면·출처 URL)이다. 그 앞은 [교내 전화번호 검색·답변 개선](20261001-phone-directory.md), 그 직전은 [제도 시작 시점·적용 연도 구분](20261001-policy-start-year.md)이다. 직전 전체 실행은 [수정 후 55문항 재평가](20261001-full-reevaluation.md), 표 보완은 [표 행 구분·답변 표현 검증](20261001-answer-presentation.md)을 본다. 앞선 전체 실행은 [55문항·실제 화면 검증](20261001-final-validation.md), 검색 보완 내역은 [검색 문맥·내용 오답 보완](20261001-context-fix.md)을 본다. 아래의 기존 결과 요약 표는 단계별 과거 기록이다.
+
+추가 데이터셋 `hsu-rag-context-regression.yaml`(7문항), `hsu-rag-context-holdout.yaml`(6문항), `hsu-rag-table-regression.yaml`(3문항)은 본문 근거를 검사한다. 개별 실행은 `--dataset evaluation/datasets/hsu-rag-context-regression.yaml`처럼 파일을 지정한다.
 
 `hsu-rag-answer-presentation.yaml`(6문항)은 계열 전체 질문의 별도 전공 행 누락과 답변의 내부 용어 노출을 검사한다. 특정 전공, 3턴 학과 정정, 명시 조건의 회귀 사례도 포함한다.
 
@@ -19,35 +21,38 @@ Python Chunk Size / Overlap 비교 실험은 [CHUNK_EXPERIMENT.md](CHUNK_EXPERIM
 
 ## 실행
 
-로컬 PostgreSQL(`docker compose up -d`)에 문서가 등록되어 있어야 한다. `OPENAI_API_KEY` 등은 셸 환경변수나 저장소 루트의 `.env`에서 읽는다.
+로컬 PostgreSQL(`docker compose up -d`)에 문서와 임베딩이 등록되어 있어야 한다. `OPENAI_API_KEY` 등은 셸 환경변수나 저장소 루트의 `.env`에서 읽는다. `backend/`에서 실행한다.
 
 ```powershell
 Set-Location backend
-$env:GRADLE_USER_HOME = Join-Path (Resolve-Path ..) '.gradle-local'
+
+# 모델 호출 없는 조건 해석 평가
+.\.venv\Scripts\python.exe -m hsu_guide.cli evaluate --mode rules --all
 
 # 조건 해석 + 질문 embedding + pgvector 검색 (OpenAI embedding 호출)
-.\gradlew.bat ragEvaluation
+.\.venv\Scripts\python.exe -m hsu_guide.cli evaluate --mode retrieval --all
 
-# 검색 지표 + ChatService 전체 흐름(LLM 포함)
-.\gradlew.bat ragEvaluation -Pmode=full
+# 검색 지표 + 답변 생성까지 전체 흐름 (LLM 포함)
+.\.venv\Scripts\python.exe -m hsu_guide.cli evaluate --mode full --all
 
-# bootRun 서버를 띄운 채 실행할 때는 빌드 출력을 분리한다(서버가 읽는 build/classes를 덮어쓰지 않음)
-.\gradlew.bat ragEvaluation -Pmode=full -PhsuBuildDir=build-verify
+# 데이터셋 하나만 실행
+.\.venv\Scripts\python.exe -m hsu_guide.cli evaluate --mode full --dataset evaluation/datasets/hsu-rag-holdout.yaml
 ```
 
 | 옵션 | 기본값 | 설명 |
 |---|---|---|
-| `-Pmode` | `retrieval` | `retrieval` 또는 `full` |
-| `-Pdataset` | 번들된 `hsu-rag-eval.yaml` | 다른 데이터셋 파일 경로 |
-| `-Poutput` | `../docs/evaluation/results` | 보고서 출력 폴더 |
+| `--mode` | `retrieval` | `rules`, `retrieval` 또는 `full` |
+| `--dataset` | `evaluation/datasets/hsu-rag-eval.yaml` | 다른 데이터셋 파일 경로 |
+| `--all` | 없음 | `evaluation/datasets/`의 YAML 전체를 순서대로 실행 |
+| `--output` | `../docs/evaluation/v2-results` | 보고서 출력 폴더 |
 
-결과는 `results/<실행시각>-<mode>.json`(전체 원자료)과 `.md`(사람이 읽는 요약)로 저장된다. 두 파일에는 커밋 해시, 데이터셋 sha256, 모델, embedding 차원, Top-K, 최소 점수, chunking 설정과 등록 문서 목록이 함께 기록된다.
+결과는 `v2-results/<실행시각>-<데이터셋>-<mode>.json`(전체 원자료)과 `.md`(사람이 읽는 요약)로 저장된다. 두 파일에는 실행 시각, 데이터셋 sha256, chat·embedding 모델, embedding 차원, Top-K, 최소 점수, chunking 설정이 함께 기록된다. v1(Gradle `ragEvaluation`) 시절 결과는 `results/`에 그대로 보존한다.
 
-`full` 모드는 조건이 충분하고 검색 근거가 있는 문항에서 chat model을 호출한다. 기본 회귀 데이터는 45문항이며, 별도 홀드아웃은 10문항이다. 생성 결과는 실행마다 달라질 수 있으므로 모델이나 prompt를 비교할 때는 같은 데이터셋으로 여러 번 실행해 비교한다.
+`full` 모드는 조건이 충분하고 검색 근거가 있는 문항에서 chat model을 호출한다. 생성 결과는 실행마다 달라질 수 있으므로 모델이나 prompt를 비교할 때는 같은 데이터셋으로 여러 번 실행해 비교한다. 청킹 설정 비교는 `hsu_guide.cli chunk-experiment`로 별도 실행하며 [CHUNK_EXPERIMENT.md](CHUNK_EXPERIMENT.md)에 설명한다.
 
 ## 데이터셋
 
-[`backend/src/evaluation/resources/hsu-rag-eval.yaml`](../../backend/src/evaluation/resources/hsu-rag-eval.yaml). 정답 페이지는 PDF 원문을 사람이 확인해 지정했다.
+기본 데이터셋은 [`backend/evaluation/datasets/hsu-rag-eval.yaml`](../../backend/evaluation/datasets/hsu-rag-eval.yaml)이며 같은 폴더의 YAML 9개를 `--all`로 함께 실행한다. 정답 페이지는 PDF 원문을 사람이 확인해 지정했다.
 
 ```yaml
 - id: grad-korean-literature-2025
@@ -92,7 +97,11 @@ $env:GRADLE_USER_HOME = Join-Path (Resolve-Path ..) '.gradle-local'
 
 핵심어 충족은 숫자가 **어느 열의 값인지**까지는 판정하지 못한다. 표 문항은 `.md` 상세의 답변과 출처를 사람이 함께 확인한다(SPEC 9.3 source support 수동 판정).
 
-## 결과 요약
+## v1(Spring) 시절 기록
+
+아래 결과 요약부터 2026-10-01 보완 상태까지는 Java·Spring 백엔드 시절의 기록이며 내용은 당시 그대로 둔다. `PdfBoxTextExtractor`, `JdbcVectorSearchStore` 같은 클래스명과 Gradle 명령은 현재 Python 코드에 없다. 같은 문제를 Python에서 어떻게 다루는지는 [SPEC_V2.md](../SPEC_V2.md)와 [Python 전환 검증](V2_VALIDATION.md)을 본다.
+
+### 결과 요약
 
 | 지표 | 기준선 (수정 전) | 1차 수정 | 판독성·모집요강 | 현재 (정규화·후속 대화) |
 |---|---|---|---|---|
@@ -129,21 +138,21 @@ SPEC 9.5 품질 게이트 4개는 모든 실행에서 통과했다. 그러나 �
 
 새 문서가 들어오면서 생긴 좋은 변화도 있다. 리스타트장학금은 장학제도 안내·가이드북과 모집요강이 대상을 다르게 적었는데, 현재 답변은 두 정의를 모두 제시한다(SPEC 8.1 충돌 규정 명시).
 
-## 수정한 문제
+### 수정한 문제
 
-### 1. 가이드북 32쪽에서 이전 쪽 텍스트가 중복 추출됨
+#### 1. 가이드북 32쪽에서 이전 쪽 텍스트가 중복 추출됨
 
 `2026 신·편입생 대학생활 가이드북`은 펼침면 구조라 32/112쪽이 옆 페이지의 글자를 페이지 밖(x < 0)에 함께 담고 있다. PDFBox `PDFTextStripper`가 이 글자까지 추출해 **N쪽 내용이 N+1쪽 번호로 한 번 더 저장됐다**(중복 chunk 94개). 출처 페이지가 어긋날 수 있었고, 같은 내용이 Top-5 두 자리를 차지했다.
 
 수정: `PdfBoxTextExtractor`가 CropBox 밖에 중심이 있는 글자를 버린다. 가이드북 chunk는 444개에서 319개로 줄었고, 남은 중복 1건은 원문 한 페이지에 같은 일정 문구가 두 번 나오는 경우다.
 
-### 2. 문서 유형 키워드가 정답 문서를 걸러냄
+#### 2. 문서 유형 키워드가 정답 문서를 걸러냄
 
 "규정"은 `REGULATION`, "복수전공"·"다전공"은 `MAJOR_GUIDE` 강제 필터로 바뀌었다. 그런데 `REGULATION` 문서는 없고, `MAJOR_GUIDE` 문서는 텍스트가 깨져 있어 답할 수 있는 질문 3개가 거부됐다.
 
 수정: 질문 키워드로 거는 문서 유형 필터는 졸업요건만 남겼다. 명시적 `filters.documentTypes`는 그대로 필터로 쓴다. 장학금 문항은 가이드북 p60도 같은 내용을 담고 있어 대체 정답으로 추가했다.
 
-### 3. 졸업학점 표에서 다른 학번 표로 답함
+#### 3. 졸업학점 표에서 다른 학번 표로 답함
 
 수정 전에는 `full` 모드 세 번의 실행에서 졸업요건 5문항 중 정답 숫자를 정답 학번 페이지만 인용해 답한 경우가 한 번도 없었다. 원인은 셋이었다.
 
@@ -159,25 +168,25 @@ SPEC 9.5 품질 게이트 4개는 모든 실행에서 통과했다. 그러나 �
 
 chunking 규칙이 바뀌어 알고리즘 버전을 `heading-paragraph-v2`로 올리고 9개 문서를 모두 재색인했다. 재색인 전 DB는 `tmp/db-backups/`에 백업했다.
 
-### 4. 판독 불가 PDF가 READY로 등록됨
+#### 4. 판독 불가 PDF가 READY로 등록됨
 
 `2025 전공소개 책자 - 다전공 길잡이`는 글꼴에 유니코드 매핑이 없어 chunk 233개의 한글 비율이 0.1%였다. 공식 게시글에서 다시 받은 파일도 해시가 같아서 해결되지 않았고, 문서를 제외했다. 기존 `NO_TEXT` 검사는 글자가 하나라도 있으면 통과시켰다.
 
 수정: 추출 원문에서 깨진 문자(공백이 아닌 제어문자, `·`을 뺀 Latin-1 기호, 사용자 정의 영역, `U+FFFD`)의 비율이 20%를 넘으면 `UNREADABLE_TEXT`로 거부한다. 문서 상태는 `FAILED`, 실패 사유는 `PDF_TEXT_UNREADABLE`, 응답은 422다. 이 문서의 깨진 문자 비율은 61%였고, 등록된 정상 문서 9개는 모두 0.3% 이하였다. 한글 비율 대신 깨진 문자 비율을 쓰기 때문에 영어 문서는 거부하지 않는다.
 
-### 5. 모집요강 등록이 503으로 실패함
+#### 5. 모집요강 등록이 503으로 실패함
 
 2026 정시 모집요강 p7의 글머리 기호(심볼 글꼴)가 PDFBox에서 NUL(`U+0000`)로 추출됐다. PostgreSQL `text` 컬럼은 NUL을 저장하지 못해 chunk 저장이 `DataIntegrityViolationException`으로 실패했고, 이 오류가 DB 장애(503)로 분류됐다.
 
 수정: 텍스트 정규화에서 줄바꿈과 탭을 제외한 제어문자를 공백으로 바꾼다. 판독성 검사는 정규화 전 원문으로 계산한다.
 
-### 6. 날짜 줄을 제목으로 오인식함
+#### 6. 날짜 줄을 제목으로 오인식함
 
 `12. 31(수) 18:00까지` 같은 날짜 줄이 번호 목록 제목 패턴에 걸려, 원서접수 기간이 chunk 경계에서 쪼개졌다. 쪼개진 뒤쪽 chunk마다 날짜 조각이 제목처럼 붙었다.
 
 수정: 목록 번호는 1~2자리이고 번호 바로 뒤에 숫자가 오지 않을 때만 제목으로 본다. 알고리즘 버전을 `heading-paragraph-v3`로 올려 전체를 재색인했다.
 
-### 7. 줄임말과 두 자리 학번을 해석하지 못함
+#### 7. 줄임말과 두 자리 학번을 해석하지 못함
 
 "21학번 컴공"은 학과와 입학년도를 모두 인식하지 못해 추가 질문으로 빠졌다(`abbreviation-cs-21`).
 
@@ -189,42 +198,43 @@ chunking 규칙이 바뀌어 알고리즘 버전을 `heading-paragraph-v2`로 �
 
 평가에 줄임말 문항 4개를 추가했다. 줄임말 5문항이 모두 정답 학번 페이지를 1위로 찾고 정답 숫자로 답했다. "졸업요건"이라는 단어가 없는 질문(`abbreviation-cs-20-without-keyword`)도 chunk 단위 입학년도 필터로 2020학번 표를 찾았다.
 
-### 운영 메모: 재색인 후 인덱스 비대화
+#### 운영 메모: 재색인 후 인덱스 비대화
 
 문서 삭제·재등록을 반복하자 chunk 510개에 HNSW 인덱스가 31MB, 테이블이 40MB까지 커졌고, vector search p50이 28ms에서 401ms로 느려졌다. `REINDEX TABLE document_chunks; VACUUM ANALYZE document_chunks;` 후 인덱스는 4MB, p50은 49ms로 돌아왔다. 대량 재색인 뒤에는 이 명령을 함께 실행한다. 위 표의 판독성·모집요강 열 지연 시간은 REINDEX 전에 측정한 값이다.
 
-## 남은 문제
+### 남은 문제
 
-### 답이 여러 페이지에 나뉜 질문 — 중간
+#### 답이 여러 페이지에 나뉜 질문 — 중간
 
 "정시 실기고사는 언제, 어디서 봐?"는 일시가 p8·p11에, 장소(한울관)가 p8 전형일정 표에만 있다. p11 실기고사 안내 chunk 세 개가 Top-5를 차지해 장소가 답변에서 빠진다(`admission-practical-exam-venue`). Top-K 확대나 같은 문서의 인접 페이지 보강을 평가로 비교해 볼 수 있다.
 
-### 학과 사전에 없는 학과 — 2026-10-04 보완
+#### 학과 사전에 없는 학과 — 2026-10-04 보완
 
 기존 27개 이름의 사전에서는 `독일어문화학`, `IT경영학`, `한중문화콘텐츠학과`를 인식하지 못했고 `IT경영학과`를 `경영학`으로 오인식했다. 2019~2025학번 졸업학점표 7쪽에 나온 이름을 대조해 사전을 보강하고, 이름 앞뒤 문맥을 검사해 미등록 이름의 부분 문자열 매칭을 제한했다. 개편 전후 이름은 별도로 보존한다. 이 수정은 조건 해석의 보완이며 새 학과 질문의 생성 답변 정확도까지 검증했다는 뜻은 아니다.
 
-### 표 헤더 선택이 학번 범위에 하드코딩됨 — 낮음
+#### 표 헤더 선택이 학번 범위에 하드코딩됨 — 낮음
 
 `JdbcVectorSearchStore`는 문서의 입학년도 범위(2019~2022, 2023~2025)로 표 열 설명을 고른다. 2026학번 이후 졸업학점 문서를 추가하면 설명이 붙지 않는다. 설명을 문서 metadata로 옮기는 방안을 검토한다.
 
-### 관련도 임계값 — 정보
+#### 관련도 임계값 — 정보
 
-첫 정답 chunk 점수의 최솟값(0.391)이 근거 없음 문항의 최고 점수(0.424)보다 낮아, 임계값으로 둘을 나눌 수 없다. 근거 없음 3문항은 모두 LLM 단계에서 올바르게 거부됐으므로 `HSU_RETRIEVAL_MIN_SCORE=0.0`을 유지한다.
+첫 정답 chunk 점수의 최솟값(0.391)이 근거 없음 문항의 최고 점수(0.424)보다 낮아, 임계값으로 둘을 나눌 수 없다. 근거 없음 3문항은 모두 LLM 단계에서 올바르게 거부됐으므로 `HSU_RETRIEVAL_MIN_SCORE=0.0`을 유지한다. (현재 Python 기본값은 0.3이며 근거는 [청킹 실험 보고서](chunk-experiment/analysis.md)에 있다.)
 
-## 알려진 한계
+### 알려진 한계
 
-- Token 사용량은 아직 수집하지 않는다(PLAN Phase 10).
+- Token 사용량은 아직 수집하지 않는다([v1 PLAN](../archive/v1-spring/PLAN.md) Phase 10).
 - 생성 결과는 실행마다 달라진다. 수정 후 결과는 두 번 실행해 확인했다.
 - 회귀 45문항과 홀드아웃 10문항은 SPEC의 시작 규모(20~30개)를 넘는다. 유형별 문항 수가 적어 문항 하나에 비율이 크게 움직인다.
 
-## 2026-10-01 보완 및 재평가 상태
+### 2026-10-01 보완 및 재평가 상태
 
 수정 전 비교 기준은 [45문항 보고서](results/20261001-002356-full.md)다. 사용자 승인 후 수정된 코드로 [회귀 45문항](results/20261001-102206-full.md)과 [별도 검증 10문항](results/20261001-102421-full.md)을 실행했다. 조건 해석은 모두 일치했지만 기대 상태는 50/55이며, 별도로 내용 오답도 발견했다. [원문 대조 기록](20261001-manual-review.md)에 검색 회귀와 다음 수정 순서를 정리했다. 자동 게이트 통과는 답변 의미 정확도 통과가 아니다.
 
-홀드아웃은 `backend/src/evaluation/resources/hsu-rag-holdout.yaml`에 별도로 고정했다. 학과 정정 3턴, 중간 학번 보존, 명시 filters, 띄어쓰기 없는 부전공, 이전 학번 공통 안내, 미등록 학번, 잘못된 전제를 포함한다.
+홀드아웃은 `backend/evaluation/datasets/hsu-rag-holdout.yaml`에 별도로 고정했다. 학과 정정 3턴, 중간 학번 보존, 명시 filters, 띄어쓰기 없는 부전공, 이전 학번 공통 안내, 미등록 학번, 잘못된 전제를 포함한다.
 
 ```powershell
-.\gradlew.bat ragEvaluation -Pmode=full '-Pdataset=src/evaluation/resources/hsu-rag-holdout.yaml'
+# 당시 명령: .\gradlew.bat ragEvaluation -Pmode=full '-Pdataset=src/evaluation/resources/hsu-rag-holdout.yaml'
+.\.venv\Scripts\python.exe -m hsu_guide.cli evaluate --mode full --dataset evaluation/datasets/hsu-rag-holdout.yaml
 ```
 
 `followUpAnswers: ["아니 사복이요", "23학번"]`으로 여러 턴을 표현한다. `expectedFacts` 예시는 다음과 같다.

@@ -146,7 +146,7 @@ hs-guide_v2/
 ├── docs/
 │   ├── pdf/                # 원본 PDF
 │   ├── evaluation/         # 평가 및 실험 보고서
-│   └── reference/spring/   # 이전 Spring 설정과 실행 안내
+│   └── archive/v1-spring/  # 초기 Spring 구현 시절의 계획·설정·기록
 ├── ops/                    # 개발 서버 실행 및 운영 스크립트
 └── compose.yaml            # 로컬 PostgreSQL·pgvector 구성
 ```
@@ -241,7 +241,7 @@ Set-Location backend
 
 ### 단계별 평가
 
-`backend/`에서 다음 명령을 실행합니다. 평가 데이터셋은 8개, 총 102문항입니다.
+`backend/`에서 다음 명령을 실행합니다. 평가 데이터셋은 9개, 총 126문항입니다. 이 중 `hsu-rag-answer-format.yaml`(24문항)은 2026-10-17 답변 형식 검증용으로 추가한 것이며, 아래 대표 평가 기록은 그 이전 8개·102문항 기준입니다.
 
 ```powershell
 # 모델 호출 없는 조건 해석 평가

@@ -2,8 +2,9 @@
 
 - 작성자: HS Guide 프로젝트 팀
 - 상태: Draft
-- 최종 수정일: 2026-10-05
-- 후속 문서: [SPEC.md](./SPEC.md), [PLAN.md](./PLAN.md)
+- 최종 수정일: 2026-11-02
+- 후속 문서: [SPEC.md](./SPEC.md), [SPEC_V2.md](./SPEC_V2.md), [MIGRATION_PLAN.md](./MIGRATION_PLAN.md)
+- v1(Spring) 구현 계획: [archive/v1-spring/PLAN.md](./archive/v1-spring/PLAN.md)
 
 ## 1. 문제 (Problem)
 
@@ -41,7 +42,7 @@
 
 ### 영향을 받는 시스템
 
-- Spring Boot 백엔드
+- Python 백엔드 (FastAPI, LangChain, LangGraph)
   - 문서 등록 및 목록 API
   - PDF 텍스트 추출과 chunking
   - embedding 생성과 vector 저장
@@ -74,13 +75,13 @@
 
 ### 기술 제약
 
-- 백엔드는 Java 25, Spring Boot, Spring AI를 사용한다.
+- 백엔드는 Python 3.12~3.14, FastAPI, LangChain, LangGraph를 사용한다. 초기 구현(2026-09-30~10-05)은 Java 25·Spring Boot·Spring AI였으며 2026-10-06 Python으로 전환했다.
 - LLM과 embedding은 OpenAI 모델을 사용한다.
 - 저장소는 PostgreSQL과 pgvector를 사용한다.
 - 로컬 인프라는 Docker 및 Docker Compose로 실행한다.
-- 테스트는 JUnit과 Mockito를 기본으로 하며 API 문서는 Swagger/OpenAPI로 확인한다.
+- 테스트는 pytest를 기본으로 하며 API 문서는 Swagger/OpenAPI로 확인한다.
 - 프런트엔드는 React를 사용하되 RAG 동작 확인에 필요한 최소 화면만 구현한다.
-- LangChain 또는 LangChain4j를 중복 도입하지 않는다.
+- 모델 호출은 LangChain, 질문 처리 흐름은 LangGraph로 통일하고 다른 LLM 프레임워크를 중복 도입하지 않는다.
 - API 키와 비밀정보를 저장소에 커밋하지 않는다.
 
 ### 명시적인 비범위
@@ -113,7 +114,7 @@
 
 ## 문서 작성 기준
 
-이 문서는 구현 세부사항보다 문제와 의도를 보존한다. 기술 계약은 `SPEC.md`, 파일과 작업 순서는 `PLAN.md`에서 관리한다. 프로젝트의 목표나 범위가 바뀔 때 이 문서를 먼저 갱신한다.
+이 문서는 구현 세부사항보다 문제와 의도를 보존한다. 기술 계약은 `SPEC.md`와 `SPEC_V2.md`, Python 전환 작업 순서는 `MIGRATION_PLAN.md`에서 관리한다. v1(Spring) 시절 작업 순서는 `archive/v1-spring/PLAN.md`에 보존한다. 프로젝트의 목표나 범위가 바뀔 때 이 문서를 먼저 갱신한다.
 
 참고한 문서 체계:
 

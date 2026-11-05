@@ -195,4 +195,4 @@ PDF 출처 응답 `ChatSourceResponse`는 유지한다. 링크 전용 응답은 
 - `compileJava`, `compileTestJava`, `bootJar`와 프런트엔드 `npm run build`가 성공했다. Gradle과 Vite가 샌드박스에서 파일 접근에 실패해 권한을 조정한 실행으로 컴파일을 확인했다.
 - 구현 당시 자동 테스트는 의존성 접근 오류로 중단됐다. 이후 사용자의 테스트 요청에 따라 권한을 조정해 전체 368개 테스트를 실행했으며 실패·오류·건너뜀 없이 통과했다.
 - 기존 로컬 DB `hsu-guide-postgres-1`에 Spring Boot의 Flyway로 V8·V9를 적용했다. 적용 전후 문서 13개, 청크 787개를 확인했고 두 링크가 활성 상태로 저장됐다. 애플리케이션 시작도 완료됐다. DB 적용용 임시 서버는 종료했다.
-- 후속 검증에서 실제 로컬 서버 HTTP 요청 9개와 프런트엔드 빌드가 통과했다. 브라우저 조작과 실제 OpenAI 호출은 수행하지 않았다. 상세 결과는 [공식 링크 검증 기록](../evaluation/20261005-official-links-validation.md)을 따른다.
+- 후속 검증에서 실제 로컬 서버 HTTP 요청 9개와 프런트엔드 빌드가 통과했다. 브라우저 조작과 실제 OpenAI 호출은 수행하지 않았다. 상세 결과는 [공식 링크 검증 기록](../../../evaluation/20261005-official-links-validation.md)을 따른다.
