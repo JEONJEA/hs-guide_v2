@@ -11,7 +11,7 @@ import psycopg
 from psycopg_pool import PoolTimeout
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from pydantic import ValidationError
 from starlette.datastructures import UploadFile
 from starlette.exceptions import HTTPException
@@ -24,11 +24,14 @@ from hsu_guide.api.models import (
     DocumentRegistration,
     DocumentSummary,
 )
-from hsu_guide.config.settings import Settings
+from hsu_guide.config.settings import PROJECT_ROOT, Settings
 from hsu_guide.services import build_services
 
 logger = logging.getLogger(__name__)
 MAX_REQUEST = 21 * 1024 * 1024
+STUDENT_LIFE_GUIDE_PDF = (
+    PROJECT_ROOT / "docs" / "pdf" / "2026 신편입생 대학생활 가이드북 - 내지(최종) 게시.pdf"
+)
 
 
 def multipart_schema(metadata=False, document_type=False):
@@ -258,6 +261,19 @@ def create_app(settings=None, services=None):
     @app.get("/api/documents", response_model=list[DocumentSummary])
     def documents():
         return services.documents.store.list()
+
+    @app.api_route(
+        "/api/documents/2026-student-life-guide.pdf", methods=["GET", "HEAD"], include_in_schema=False
+    )
+    def student_life_guide_pdf():
+        if not STUDENT_LIFE_GUIDE_PDF.is_file():
+            raise ApiError(404, "NOT_FOUND", "대학생활 가이드북 PDF를 찾을 수 없습니다.")
+        return FileResponse(
+            STUDENT_LIFE_GUIDE_PDF,
+            media_type="application/pdf",
+            filename=STUDENT_LIFE_GUIDE_PDF.name,
+            content_disposition_type="inline",
+        )
 
     async def read_form(request, require_metadata=False):
         if not request.headers.get("content-type", "").lower().startswith("multipart/form-data"):

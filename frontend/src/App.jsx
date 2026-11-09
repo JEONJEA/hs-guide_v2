@@ -27,6 +27,7 @@ const EXAMPLE_QUESTIONS = [
   "성적 이의신청은 어떻게 하나요?",
 ];
 
+const STUDENT_LIFE_GUIDE_SOURCE_URL = "https://www.hs.ac.kr/bbs/kor/24/153131/artclView.do";
 
 function SparkleIcon() {
   return (
@@ -79,6 +80,10 @@ function BotAvatar({ small = false }) {
 }
 
 function SourceCard({ source }) {
+  const guidePdf = source.sourceUrl === STUDENT_LIFE_GUIDE_SOURCE_URL;
+  const href = guidePdf
+    ? `/api/documents/2026-student-life-guide.pdf#page=${source.pageStart}`
+    : source.sourceUrl;
   const pageLabel =
     source.pageStart === source.pageEnd
       ? `${source.pageStart}쪽`
@@ -91,14 +96,14 @@ function SourceCard({ source }) {
       </span>
       <span>
         <strong>{source.document}</strong>
-        <small>{pageLabel}에서 확인</small>
+        <small>{guidePdf ? `PDF · ${pageLabel}에서 확인` : `${pageLabel}에서 확인`}</small>
       </span>
       <span className="source-card__arrow" aria-hidden="true">↗</span>
     </>
   );
 
-  return source.sourceUrl ? (
-    <a className="source-card" href={source.sourceUrl} target="_blank" rel="noreferrer">
+  return href ? (
+    <a className="source-card" href={href} target="_blank" rel="noreferrer">
       {content}
     </a>
   ) : (
