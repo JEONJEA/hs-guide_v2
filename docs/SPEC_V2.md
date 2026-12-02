@@ -110,3 +110,26 @@ SQL READY/searchable·학과·문서 및 청크 연도·시행일·명시 문서
 
 2026-10-17 후속 보완에서 비교할 독립 항목이 2개 이상이면 `• 항목명: 값 또는 설명`을 각 줄로 표시하도록 작성 규칙과 few-shot을 강화했다. 구성과 합계, 학기별 일정, 조건·예외·서류·미확인 항목에도 적용하며 단일 사실은 짧은 문장을 유지한다. 절차는 단계별 번호 목록을 쓴다. 날짜 범위·조건 연결을 보존하고 사실을 바꾸지 않는다.
 예시 10개 중 일정·절차·예외·학점·부분 확인 예시를 보완했고, 소프트웨어 전용 정답이나 후처리는 추가하지 않았다. 런타임 스키마와 호출 수는 유지한다. 평가는 사실 검사 외에 필수 항목의 목록 줄 분리를 확인한다. 실제 검증과 범위는 [답변 형식·검색 개선 검증 요약](evaluation/20261017-answer-format-and-search.md)에 기록한다.
+
+## PDF 폴더 자동 등록
+
+2026-12-02 추가. 기능 계약은 [SPEC.md의 PDF 폴더 자동 등록](SPEC.md#pdf-폴더-자동-등록-2026-12-02), 작업 순서는 [계획 문서](plans/2026-12-02-pdf-auto-ingest.md)를 따른다.
+
+- `documents/folder_sync.py`의 `FolderSync`가 manifest 읽기, 파일별 동작 결정, manifest 덧붙이기, 결과 요약을 맡는다. 등록은 기존 `Documents.register`를 그대로 호출한다. 등록 API와 같은 검증·임대·실패 기록을 쓰기 위해서다.
+- manifest 항목은 기존 `Metadata` 모델(camelCase 별칭)로 검증한다. `originalFileName`은 파일 연결에만 쓴다.
+- 재처리는 `Documents`에 메서드를 추가해 처리한다. `prepare`로 chunk와 embedding을 먼저 만든 뒤 `DocumentStore`에서 문서 metadata 갱신과 chunk 교체를 한 transaction으로 수행한다. 기존 `replace`는 `documentType`만 바꾸므로 전체 metadata를 받도록 확장하거나 별도 메서드를 둔다.
+- metadata 추출은 `infrastructure/ai.py`의 `Models`에 메서드를 추가한다. 답변 생성처럼 `ChatOpenAI.with_structured_output`과 설정된 chat model을 쓰고, 새 LLM 프레임워크나 의존성은 추가하지 않는다. 추출 프롬프트는 시스템 지시문과 PDF 본문을 분리하고, 본문 안의 지시문을 따르지 않도록 한다.
+- manifest 덧붙이기는 `yaml.safe_dump(..., allow_unicode=True, sort_keys=False)`로 새 항목만 직렬화해 파일 끝에 추가한다. 기존 파일을 읽어 다시 쓰지 않으므로 주석과 순서가 보존된다.
+- 서버 시작: `create_app`의 lifespan이 DB 연결·검증 뒤 자동 등록 설정이 켜져 있으면 동기화를 백그라운드 task로 시작한다. 동기화는 별도 daemon 스레드에서 실행하고 파일 사이마다 종료 신호를 확인한다. 종료 시 lifespan은 신호를 보내고 진행 중인 파일을 기다리지 않는다. 남은 `PROCESSING`은 30분 임대 규칙으로 복구된다.
+- CLI: `hsu-guide ingest`는 같은 동기화를 전경에서 한 번 실행하고, `--dry-run`은 SPEC의 점검 모드다. 처음 기능을 켜기 전 manifest와 DB 차이를 확인하는 데 쓴다.
+- 설정은 `config/defaults.yaml`의 `hsu.ingestion` 아래에 둔다.
+
+| 키 | 환경변수 | 기본값 |
+|---|---|---|
+| `auto-sync-enabled` | `HSU_INGESTION_AUTO_SYNC_ENABLED` | `true` |
+| `pdf-dir` | `HSU_INGESTION_PDF_DIR` | `docs/pdf` |
+| `metadata-manifest` | `HSU_INGESTION_METADATA_MANIFEST` | `docs/document-metadata.yaml` |
+| `auto-metadata-enabled` | `HSU_INGESTION_AUTO_METADATA_ENABLED` | `true` |
+| `default-source-url` | `HSU_INGESTION_DEFAULT_SOURCE_URL` | `https://www.hs.ac.kr/` |
+
+- `Settings` dataclass의 자동 등록 기본값은 `False`다. 테스트가 `Settings(...)`를 직접 만들 때 동기화가 돌지 않게 하기 위해서다. `Settings.load()`만 위 기본값 `true`를 적용한다.

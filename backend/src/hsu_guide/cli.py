@@ -21,6 +21,11 @@ def main():
     evaluate.add_argument("--dataset", default=str(BACKEND_ROOT / "evaluation/datasets/hsu-rag-eval.yaml"))
     evaluate.add_argument("--output", default=str(PROJECT_ROOT / "docs/evaluation/v2-results"))
     evaluate.add_argument("--all", action="store_true")
+    ingest = sub.add_parser("ingest", help="Register new PDFs from the configured folder once")
+    ingest.add_argument(
+        "--dry-run", action="store_true",
+        help="Show what would happen; no DB/manifest writes and no model calls",
+    )
     experiment = sub.add_parser("chunk-experiment", help="Isolated 15-setting / 60-row chunk retrieval grid")
     experiment.add_argument("--datasets", default=str(BACKEND_ROOT / "evaluation/datasets"))
     experiment.add_argument("--pdf-dir", default=str(PROJECT_ROOT / "docs/pdf"))
@@ -35,6 +40,21 @@ def main():
         import uvicorn
 
         uvicorn.run("hsu_guide.api.app:create_app", factory=True, host=args.host, port=args.port)
+        return
+    if args.command == "ingest":
+        from hsu_guide.services import build_services
+
+        services = build_services(Settings.load())
+        services.db.open()
+        try:
+            report = services.folder_sync.run(dry_run=args.dry_run)
+        finally:
+            services.db.close()
+        for r in report.results:
+            print(f"{r.action:<12} {r.reason:<28} {r.file}" + (f"  [{r.detail}]" if r.detail else ""))
+        print(json.dumps({"dryRun": report.dry_run, **report.counts()}))
+        if report.failed:
+            raise SystemExit(1)
         return
     if args.command == "chunk-experiment":
         from hsu_guide.evaluation.runner import evaluate_chunk_grid

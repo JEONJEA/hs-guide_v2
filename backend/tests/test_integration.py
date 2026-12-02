@@ -415,3 +415,32 @@ def test_app_opens_its_own_pool_with_either_startup_validation_option(db_setting
         assert client.get("/health").json() == {"status": "UP"}
         assert client.get("/api/documents").json() == []
     assert db.pool.closed
+
+
+def test_folder_reprocess_swaps_metadata_and_chunks_or_keeps_old_on_failure(services):
+    pdf = synthetic_pdf(str(uuid4()))
+    docs = services.documents
+    m = metadata()
+    ready = docs.register(pdf, "folder.pdf", "application/pdf", m)
+    file_hash = sha256(pdf).hexdigest()
+    assert docs.store.find_by_hash(file_hash)["id"] == ready["id"]
+    assert docs.store.find_by_hash("0" * 64) is None
+
+    def chunk_meta():
+        return services.db.query(
+            "SELECT metadata FROM document_chunks WHERE document_id=%(id)s ORDER BY chunk_index",
+            {"id": ready["id"]},
+        )
+
+    before = chunk_meta()
+    changed = m.model_copy(update={"category": "변경", "academic_year": 2027})
+    docs.models.fail = True
+    with pytest.raises(ApiError):
+        docs.reprocess(ready["id"], pdf, changed)
+    assert docs.store.find(ready["id"])["category"] == m.category and chunk_meta() == before
+
+    docs.models.fail = False
+    assert docs.reprocess(ready["id"], pdf, changed)["status"] == "READY"
+    row = docs.store.find(ready["id"])
+    assert (row["category"], row["academic_year"]) == ("변경", 2027)
+    assert all(c["metadata"]["category"] == "변경" for c in chunk_meta())

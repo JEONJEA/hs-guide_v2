@@ -2,6 +2,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 import os
 import re
+from urllib.parse import urlsplit
 import yaml
 from dotenv import load_dotenv
 
@@ -46,12 +47,22 @@ class Settings:
     department_aliases: list = field(default_factory=list)
     allowed_hosts: set = field(default_factory=set)
     db_validate_on_start: bool = True
+    # Off unless loaded from configuration, so directly constructed test settings never scan docs/pdf.
+    auto_sync_enabled: bool = False
+    pdf_dir: Path = PROJECT_ROOT / "docs/pdf"
+    metadata_manifest: Path = PROJECT_ROOT / "docs/document-metadata.yaml"
+    auto_metadata_enabled: bool = True
+    default_source_url: str = "https://www.hs.ac.kr/"
 
     @classmethod
     def load(cls, env_file=None):
         load_dotenv(env_file or PROJECT_ROOT / ".env", override=False)
         raw = expand(yaml.safe_load(Path(__file__).with_name("defaults.yaml").read_text(encoding="utf-8")))
         h = raw["hsu"]
+
+        def project_path(value):
+            path = Path(str(value))
+            return path if path.is_absolute() else PROJECT_ROOT / path
 
         def seconds(value):
             s = str(value)
@@ -81,6 +92,11 @@ class Settings:
             department_aliases=h["retrieval"]["department-aliases"],
             allowed_hosts={x.strip().lower() for x in h["links"]["allowed-hosts"].split(",")},
             db_validate_on_start=os.getenv("HSU_DB_VALIDATE_ON_START", "true").lower() == "true",
+            auto_sync_enabled=bool(h["ingestion"]["auto-sync-enabled"]),
+            pdf_dir=project_path(h["ingestion"]["pdf-dir"]),
+            metadata_manifest=project_path(h["ingestion"]["metadata-manifest"]),
+            auto_metadata_enabled=bool(h["ingestion"]["auto-metadata-enabled"]),
+            default_source_url=str(h["ingestion"]["default-source-url"]).strip(),
         )
         if not 1 <= obj.top_k <= 100 or not -1 <= obj.min_score <= 1:
             raise ValueError("Invalid retrieval limits")
@@ -92,4 +108,7 @@ class Settings:
             raise ValueError("Invalid attendance or chunk configuration")
         if obj.embedding_batch_size < 1 or obj.embedding_max_attempts < 1:
             raise ValueError("Invalid embedding batch/retry configuration")
+        url = urlsplit(obj.default_source_url)
+        if url.scheme.lower() not in ("http", "https") or not url.hostname:
+            raise ValueError("Invalid default source URL for extracted document metadata")
         return obj

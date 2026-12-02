@@ -4,11 +4,15 @@ import logging
 import math
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from langchain_core.messages import SystemMessage, HumanMessage
-from hsu_guide.api.models import AnswerDraft
+from pathlib import Path
+from hsu_guide.api.models import AnswerDraft, ExtractedMetadata
 from hsu_guide.api.errors import ApiError
 from hsu_guide.chat.prompts import SYSTEM
 
 logger = logging.getLogger(__name__)
+METADATA_PROMPT = (
+    (Path(__file__).resolve().parents[1] / "ingestion/metadata_prompt.txt").read_text(encoding="utf-8").strip()
+)
 
 
 class Models:
@@ -16,6 +20,7 @@ class Models:
         self.settings = settings
         self._embeddings = None
         self._answer = None
+        self._metadata = None
 
     def embeddings(self):
         if not self.settings.api_key:
@@ -73,6 +78,38 @@ class Models:
                         )
                     )
         return vectors
+
+    def extract_metadata(self, text, filename):
+        """Draft document metadata from the first pages of a PDF (folder ingestion only)."""
+        if not self.settings.api_key:
+            raise ApiError(
+                503, "METADATA_EXTRACTION_UNAVAILABLE", "문서 metadata 추출 서비스를 사용할 수 없습니다."
+            )
+        if self._metadata is None:
+            model = ChatOpenAI(
+                model=self.settings.chat_model,
+                api_key=self.settings.api_key,
+                max_completion_tokens=self.settings.max_completion_tokens,
+                max_retries=0,
+                timeout=55,
+            )
+            self._metadata = model.with_structured_output(ExtractedMetadata, method="json_schema", strict=True)
+        payload = {"fileName": filename, "text": text}
+        try:
+            result = self._metadata.invoke(
+                [
+                    SystemMessage(content=METADATA_PROMPT),
+                    HumanMessage(content=json.dumps(payload, ensure_ascii=False)),
+                ]
+            )
+        except Exception as error:
+            logger.warning("Metadata extraction failed: %s", type(error).__name__)
+            raise ApiError(
+                503, "METADATA_EXTRACTION_UNAVAILABLE", "문서 metadata 추출 서비스를 사용할 수 없습니다."
+            ) from error
+        if not isinstance(result, ExtractedMetadata):
+            raise ApiError(503, "METADATA_EXTRACTION_UNAVAILABLE", "문서 metadata 추출 결과가 없습니다.")
+        return result
 
     def generate(self, question, criteria, chunks):
         if not self.settings.api_key:

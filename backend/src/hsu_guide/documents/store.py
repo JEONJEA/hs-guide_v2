@@ -21,6 +21,7 @@ KEYS = (
     "source_url",
     "file_hash",
 )
+METADATA_KEYS = tuple(k for k in KEYS if k not in ("original_file_name", "file_hash"))
 
 
 def camel(name):
@@ -51,6 +52,10 @@ class DocumentStore:
         if not rows:
             raise ApiError(404, "NOT_FOUND", "문서를 찾을 수 없습니다.")
         return rows[0]
+
+    def find_by_hash(self, file_hash):
+        rows = self.db.query("SELECT * FROM documents WHERE file_hash = %(hash)s", {"hash": file_hash})
+        return rows[0] if rows else None
 
     def claim(self, metadata, filename, file_hash):
         data = metadata.model_dump() | {"original_file_name": filename, "file_hash": file_hash}
@@ -98,7 +103,9 @@ class DocumentStore:
             ).fetchone()
             return registration(row, len(chunks))
 
-    def replace(self, id, kind, page_count, chunks, vectors):
+    def replace(self, id, metadata, page_count, chunks, vectors):
+        """Swap a READY document's metadata and chunks in one transaction."""
+        data = metadata.model_dump()
         with self.db.connection() as conn:
             row = conn.execute(
                 "SELECT id FROM documents WHERE id=%s AND status='READY' FOR UPDATE", (id,)
@@ -108,8 +115,10 @@ class DocumentStore:
             conn.execute("DELETE FROM document_chunks WHERE document_id=%s", (id,))
             self.insert(conn, id, chunks, vectors)
             row = conn.execute(
-                "UPDATE documents SET document_type=%s,page_count=%s WHERE id=%s RETURNING *",
-                (kind, page_count, id),
+                "UPDATE documents SET "
+                + ",".join(f"{k}=%s" for k in METADATA_KEYS)
+                + ",page_count=%s WHERE id=%s RETURNING *",
+                (*(data[k] for k in METADATA_KEYS), page_count, id),
             ).fetchone()
             return registration(row, len(chunks))
 

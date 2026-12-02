@@ -13,7 +13,8 @@ from hsu_guide.retrieval.rules import Departments, FilterResolver
 
 @pytest.fixture
 def settings():
-    return Settings.load()
+    # Tests must never scan docs/pdf or append to the real manifest at app start-up.
+    return replace(Settings.load(), auto_sync_enabled=False)
 
 
 @pytest.fixture

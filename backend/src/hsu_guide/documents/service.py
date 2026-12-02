@@ -68,5 +68,9 @@ class Documents:
         metadata = Metadata.model_validate(saved)
         if kind:
             metadata.document_type = kind
+        return self.reprocess(id, content, metadata)
+
+    def reprocess(self, id, content, metadata):
+        """Rebuild a READY document's chunks with new metadata; on failure the old data stays."""
         count, chunks, vectors = self.prepare(content, metadata)
-        return self.store.replace(id, metadata.document_type, count, chunks, vectors)
+        return self.store.replace(id, metadata, count, chunks, vectors)

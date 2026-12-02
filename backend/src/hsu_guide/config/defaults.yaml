@@ -11,6 +11,11 @@ hsu:
     embedding-retry-initial-interval: ${HSU_EMBEDDING_RETRY_INITIAL_INTERVAL:500ms}
     embedding-retry-multiplier: ${HSU_EMBEDDING_RETRY_MULTIPLIER:2.0}
     embedding-retry-max-interval: ${HSU_EMBEDDING_RETRY_MAX_INTERVAL:3s}
+    auto-sync-enabled: ${HSU_INGESTION_AUTO_SYNC_ENABLED:true}
+    pdf-dir: ${HSU_INGESTION_PDF_DIR:docs/pdf}
+    metadata-manifest: ${HSU_INGESTION_METADATA_MANIFEST:docs/document-metadata.yaml}
+    auto-metadata-enabled: ${HSU_INGESTION_AUTO_METADATA_ENABLED:true}
+    default-source-url: ${HSU_INGESTION_DEFAULT_SOURCE_URL:https://www.hs.ac.kr/}
   chunking:
     max-tokens: ${HSU_CHUNKING_MAX_TOKENS:800}
     overlap-tokens: ${HSU_CHUNKING_OVERLAP_TOKENS:80}

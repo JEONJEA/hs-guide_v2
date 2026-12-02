@@ -9,6 +9,7 @@ from hsu_guide.chat.graph import ChatGraph
 from hsu_guide.ingestion.chunking import Chunker
 from hsu_guide.documents.store import DocumentStore
 from hsu_guide.documents.service import Documents
+from hsu_guide.documents.folder_sync import FolderSync
 
 
 @dataclass
@@ -19,6 +20,7 @@ class Services:
     models: object
     search: object
     resolver: object
+    folder_sync: object = None
 
 
 def build_services(settings):
@@ -31,4 +33,4 @@ def build_services(settings):
         settings, resolver, search, models, OfficialLinks(db, settings), Attendance(db, settings)
     )
     documents = Documents(DocumentStore(db), Chunker(settings), models)
-    return Services(db, chat, documents, models, search, resolver)
+    return Services(db, chat, documents, models, search, resolver, FolderSync(documents, models, settings))

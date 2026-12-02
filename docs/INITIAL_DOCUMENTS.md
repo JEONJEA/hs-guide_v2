@@ -1,7 +1,7 @@
 # 초기 등록 문서 목록
 
 - 검증일: 2026-09-30
-- 대상: `docs/` 아래 PDF 9개 (2026 정시 모집요강은 2026-09-30 추가)
+- 대상: `docs/` 아래 PDF 9개 (2026 정시 모집요강은 2026-09-30 추가). 이후 추가된 PDF는 `docs/pdf/`와 manifest를 기준으로 한다.
 - 제외: `2025 한신대학교 다전공길잡이(전공소개 책자) - 최종.pdf`. 글꼴에 유니코드 매핑이 없어 추출 텍스트가 깨지므로 저장소와 manifest에서 뺐다([평가 결과](./evaluation/README.md#남은-문제)). 텍스트 레이어가 정상인 원본을 구하면 다시 등록한다.
 - 기계 판독용 manifest: [`document-metadata.yaml`](./document-metadata.yaml)
 
@@ -11,6 +11,7 @@
 - PDF나 공식 게시 페이지에서 확인할 수 없는 연도와 시행일은 `null`로 둔다.
 - `academicYear`와 `admissionYearFrom`/`admissionYearTo`를 서로 대신 사용하지 않는다.
 - `department: null`은 전교 공통 문서뿐 아니라 한 문서에 여러 학과가 함께 실려 단일 학과를 지정할 수 없는 경우에도 사용한다.
+- `# auto-generated` 주석이 붙은 항목은 서버가 LLM으로 추출해 덧붙인 초안이다. 위 원칙에 맞게 값을 확인하고 `sourceUrl`을 공식 원본으로 고친 뒤 주석을 지운다([자동 등록 계약](SPEC.md#pdf-폴더-자동-등록-2026-12-02)).
 - 졸업학점 PDF는 전 학부·전공의 표를 함께 담고 있다. 문서 전체를 `컴퓨터공학부`로 표시하지 않고, 이후 chunking 단계에서 표의 학과별 chunk에 학과 metadata를 부여한다.
 
 ## 문서별 적용 범위

@@ -1,6 +1,11 @@
 # Initial ingestion manifest verified on 2026-09-30.
 # null means the source does not state a reliable value, or the document is not
 # limited to one department. Do not replace null values with inferred dates.
+#
+# The server registers docs/pdf/*.pdf at start-up using these entries (matched by originalFileName).
+# A PDF without an entry gets an LLM-drafted entry appended below with an "# auto-generated" comment.
+# Review it (especially sourceUrl, which is a placeholder), fix values, and delete the comment.
+# Editing an entry of a READY document reprocesses that document on the next start.
 
 - title: 휴학 안내
   originalFileName: 휴학.pdf
@@ -136,3 +141,15 @@
   effectiveFrom: null
   effectiveTo: null
   sourceUrl: https://www.hs.ac.kr/kor/4986/subview.do
+
+- title: 조기졸업
+  originalFileName: 조기졸업.pdf
+  documentType: ACADEMIC_GUIDE
+  category: 졸업
+  department: null
+  academicYear: null
+  admissionYearFrom: null
+  admissionYearTo: null
+  effectiveFrom: null
+  effectiveTo: null
+  sourceUrl: https://www.hs.ac.kr/kor/4937/subview.do

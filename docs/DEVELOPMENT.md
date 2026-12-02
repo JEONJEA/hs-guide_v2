@@ -51,6 +51,10 @@
 | `HSU_CHAT_MAX_COMPLETION_TOKENS` | `3000` |
 | `HSU_ATTENDANCE_SEMESTER_WEEKS` | `15` |
 | `HSU_CHUNKING_MAX_TOKENS` / `HSU_CHUNKING_OVERLAP_TOKENS` | `800` / `80` |
+| `HSU_INGESTION_AUTO_SYNC_ENABLED` | `true`. 서버 시작 시 PDF 폴더 자동 등록 |
+| `HSU_INGESTION_PDF_DIR` / `HSU_INGESTION_METADATA_MANIFEST` | `docs/pdf` / `docs/document-metadata.yaml` (프로젝트 루트 기준) |
+| `HSU_INGESTION_AUTO_METADATA_ENABLED` | `true`. manifest에 없는 PDF의 metadata를 LLM으로 추출 |
+| `HSU_INGESTION_DEFAULT_SOURCE_URL` | `https://www.hs.ac.kr/`. 추출 항목에 넣는 임시 출처 URL |
 
 청킹 등 `.env.example`에 없는 선택 설정도 루트 `.env`에 추가할 수 있습니다. 기본값과 학과 사전·별칭·링크 허용 호스트는 [config/defaults.yaml](../backend/src/hsu_guide/config/defaults.yaml), 설정 로딩과 검증은 [config/settings.py](../backend/src/hsu_guide/config/settings.py)에 있습니다.
 
@@ -79,6 +83,24 @@
 페이지·제목·문단, 전화번호 행, 학사일정 이벤트와 적용 연도 보정을 유지합니다. 큰 PDF는 PDFium, 작은 표·안내 PDF는 pdfplumber로 추출하며 페이지 범위를 보존합니다. 추출기 차이로 재색인 후 청크 경계가 원본 Java 구현과 완전히 같지는 않습니다.
 
 재색인은 등록된 원본 PDF와 동일한 파일을 사용합니다. 새 청크와 임베딩을 모두 준비한 뒤 교체하며 실패 시 기존 청크를 보존합니다. 메타데이터 기준은 [document-metadata.yaml](document-metadata.yaml)을 참고하세요.
+
+### PDF 폴더 자동 등록
+
+서버를 시작하면 `docs/pdf/`의 PDF를 백그라운드에서 한 번 확인합니다. 계약은 [SPEC.md](SPEC.md#pdf-폴더-자동-등록-2026-12-02)를 따릅니다.
+
+- [document-metadata.yaml](document-metadata.yaml)에 `originalFileName`이 같은 항목이 있으면 그 값으로 등록합니다. 이미 `READY`이고 값이 같으면 건너뜁니다.
+- 항목이 없고 DB에도 없으면 LLM이 앞 3페이지에서 metadata를 추출해 manifest 끝에 `# auto-generated` 주석과 함께 덧붙인 뒤 등록합니다. `sourceUrl`은 임시 기본값이므로 공식 원본 URL로 고치고, 값을 확인한 뒤 주석을 지웁니다.
+- 항목은 없지만 DB에 같은 PDF가 있으면(문서 화면으로 등록한 경우) DB 값을 그대로 둡니다.
+- `READY` 문서의 manifest 값을 고치고 서버를 다시 시작하면 그 문서의 청크와 임베딩을 다시 만듭니다.
+- 결과는 문서 목록 화면의 상태와 서버 로그의 `PDF folder sync done: registered=… extracted=… reprocessed=… skipped=… failed=…`로 확인합니다.
+
+같은 동기화를 수동으로 실행하거나, DB·manifest를 바꾸지 않고 결과만 미리 볼 수 있습니다. 기능을 처음 켜기 전에는 점검 모드로 manifest와 DB 차이를 확인하세요. `reprocessed`로 나오는 문서는 다음 시작 때 재처리됩니다.
+
+```powershell
+cd backend
+uv run hsu-guide ingest --dry-run
+uv run hsu-guide ingest
+```
 
 ## 검색과 로그
 
