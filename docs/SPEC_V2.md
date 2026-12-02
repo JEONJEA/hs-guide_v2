@@ -120,7 +120,7 @@ SQL READY/searchable·학과·문서 및 청크 연도·시행일·명시 문서
 - 재처리는 `Documents`에 메서드를 추가해 처리한다. `prepare`로 chunk와 embedding을 먼저 만든 뒤 `DocumentStore`에서 문서 metadata 갱신과 chunk 교체를 한 transaction으로 수행한다. 기존 `replace`는 `documentType`만 바꾸므로 전체 metadata를 받도록 확장하거나 별도 메서드를 둔다.
 - metadata 추출은 `infrastructure/ai.py`의 `Models`에 메서드를 추가한다. 답변 생성처럼 `ChatOpenAI.with_structured_output`과 설정된 chat model을 쓰고, 새 LLM 프레임워크나 의존성은 추가하지 않는다. 추출 프롬프트는 시스템 지시문과 PDF 본문을 분리하고, 본문 안의 지시문을 따르지 않도록 한다.
 - manifest 덧붙이기는 `yaml.safe_dump(..., allow_unicode=True, sort_keys=False)`로 새 항목만 직렬화해 파일 끝에 추가한다. 기존 파일을 읽어 다시 쓰지 않으므로 주석과 순서가 보존된다.
-- 서버 시작: `create_app`의 lifespan이 DB 연결·검증 뒤 자동 등록 설정이 켜져 있으면 동기화를 백그라운드 task로 시작한다. 동기화는 `anyio.to_thread`에서 실행하고 파일 사이마다 종료 신호를 확인한다. 종료 시 lifespan은 신호를 보내고 진행 중인 파일을 기다리지 않는다. 남은 `PROCESSING`은 30분 임대 규칙으로 복구된다.
+- 서버 시작: `create_app`의 lifespan이 DB 연결·검증 뒤 자동 등록 설정이 켜져 있으면 동기화를 백그라운드 task로 시작한다. 동기화는 별도 daemon 스레드에서 실행하고 파일 사이마다 종료 신호를 확인한다. 종료 시 lifespan은 신호를 보내고 진행 중인 파일을 기다리지 않는다. 남은 `PROCESSING`은 30분 임대 규칙으로 복구된다.
 - CLI: `hsu-guide ingest`는 같은 동기화를 전경에서 한 번 실행하고, `--dry-run`은 SPEC의 점검 모드다. 처음 기능을 켜기 전 manifest와 DB 차이를 확인하는 데 쓴다.
 - 설정은 `config/defaults.yaml`의 `hsu.ingestion` 아래에 둔다.
 

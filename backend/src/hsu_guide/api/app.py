@@ -5,6 +5,7 @@ from http import HTTPStatus
 from uuid import uuid4
 import logging
 import json
+import threading
 from time import perf_counter
 import anyio
 import psycopg
@@ -168,12 +169,21 @@ def create_app(settings=None, services=None):
 
     @asynccontextmanager
     async def lifespan(app):
+        stop = threading.Event()
         try:
             await anyio.to_thread.run_sync(partial(services.db.open, validate=False))
             if settings.db_validate_on_start:
                 await anyio.to_thread.run_sync(services.db.validate)
+            folder_sync = getattr(services, "folder_sync", None)
+            if settings.auto_sync_enabled and folder_sync is not None:
+                # Background so requests are served while new PDFs are embedded. Shutdown does not wait for
+                # the file in progress; an interrupted PROCESSING row is retried after its 30-minute lease.
+                threading.Thread(
+                    target=folder_sync.run, kwargs={"stop": stop}, name="pdf-folder-sync", daemon=True
+                ).start()
             yield
         finally:
+            stop.set()
             await anyio.to_thread.run_sync(services.db.close)
 
     app = FastAPI(

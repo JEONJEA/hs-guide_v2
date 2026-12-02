@@ -156,6 +156,22 @@ class Metadata(Model):
         return self
 
 
+class ExtractedMetadata(Model):
+    """LLM output for folder ingestion. Every field is required-but-nullable for strict JSON schema;
+    the values are validated again through Metadata before use."""
+
+    title: str
+    document_type: DocumentType
+    category: str
+    department: str | None
+    academic_year: int | None
+    admission_year_from: int | None
+    admission_year_to: int | None
+    effective_from: str | None
+    effective_to: str | None
+    revision: str | None
+
+
 class DocumentRegistration(Model):
     id: int
     title: str

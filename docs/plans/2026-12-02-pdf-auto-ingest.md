@@ -113,4 +113,20 @@
 
 ## 10. 구현 및 확인 상태
 
-구현 후 기록한다.
+2026-12-02 구현.
+
+- 3·4절 코드를 모두 반영했다. 계획과 다른 점은 다음과 같다.
+  - 백그라운드 실행은 `anyio.to_thread` 대신 daemon 스레드를 쓴다. 종료 시 진행 중인 파일을 기다리지 않기 위해서다.
+  - 기존 `DocumentStore.replace`가 `documentType` 대신 전체 metadata를 받도록 바꿨다. 재색인도 같은 메서드를 쓰며, 저장된 metadata에 새 유형만 바꿔 넘긴다.
+- 테스트
+  - `tests/test_folder_sync.py` 16개: 파일별 처리 표, manifest 덧붙이기(CRLF/LF·주석 보존), 점검 모드, 중단 신호, lifespan 연결
+  - `tests/test_integration.py`에 재처리 테스트 1개 추가: metadata·chunk 동시 교체, 실패 시 유지
+  - DB 없이 실행하는 단위 테스트 242개 통과
+- 실제 manifest 11개 항목은 모두 검증을 통과하고, `docs/pdf`의 PDF 14개는 모두 파일 검사를 통과한다. `출결.pdf`, `학사일정_2026년.pdf`, `학사일정_2027년.pdf`는 manifest 항목이 없다. DB에 이미 있으면 건너뛰고, 없으면 LLM 추출 대상이다.
+- 통합 테스트 21개 통과(PostgreSQL 실행 후)
+- 7절 1단계 점검(`ingest --dry-run`, 실제 DB): PDF 14개가 모두 `skipped`다.
+  - manifest가 있는 11개는 `UP_TO_DATE`다. manifest와 DB metadata가 일치해 재처리 대상이 없다.
+  - `출결.pdf`, 학사일정 2개는 `REGISTERED_WITHOUT_MANIFEST`다. 화면으로 등록된 문서라 DB 값을 유지하고 LLM을 호출하지 않는다.
+- 미확인
+  - 7절 7단계: 실제 DB에 새 PDF를 넣고 등록·추출·재처리를 확인하는 단계. 서비스 DB와 manifest에 시험 데이터를 남기지 않도록 실행하지 않았다. 같은 흐름은 단위·통합 테스트로 확인했다.
+  - 회귀 평가: 검색·청킹 코드는 바꾸지 않았고 재처리 대상도 없어서 실행하지 않았다.
