@@ -1,10 +1,11 @@
 # Specification: HS Guide MVP
 
 - 상태: Draft
-- 최종 수정일: 2026-11-02
+- 최종 수정일: 2026-12-02
 - 상위 의도: [INTENT.md](./INTENT.md)
 - Python 적용 계약: [SPEC_V2.md](./SPEC_V2.md)
 - 구현 계획: [MIGRATION_PLAN.md](./MIGRATION_PLAN.md) (v1 Spring 계획은 [archive/v1-spring/PLAN.md](./archive/v1-spring/PLAN.md))
+- 기능 계획: [PDF 폴더 자동 등록](./plans/2026-12-02-pdf-auto-ingest.md)
 
 ## 1. 목적과 계약 범위
 
@@ -51,6 +52,8 @@ MVP는 다음 사용자 흐름을 완성한다.
 | Chunker | 제목·조항·문단 경계를 우선하고 크기 제한과 overlap을 적용한다. |
 | Embedding adapter | LangChain(`langchain-openai`)을 통해 OpenAI embedding을 호출한다. |
 | Document store | 원본 문서의 식별정보, hash, 상태와 metadata를 저장한다. |
+| Folder sync | 서버 시작 시 PDF 폴더와 metadata manifest를 대조해 새 문서를 등록하고, manifest가 바뀐 문서를 재처리한다. |
+| Metadata extractor | manifest에 항목이 없는 PDF의 앞부분에서 구조화된 metadata 초안을 추출한다. |
 | Vector store | chunk 본문, metadata와 embedding을 pgvector에 저장하고 검색한다. |
 | Query filter resolver | 요청 필드와 질문에 명시된 조건을 정규화한다. |
 | Retriever | metadata filter·유사도 하한을 적용한 뒤 제도명·질문 항목·학과 일치와 유사도로 Top-K chunk를 반환한다. |
@@ -134,6 +137,7 @@ MVP는 다음 사용자 흐름을 완성한다.
 - PDF가 아니거나, 비어 있거나, 암호화되어 읽을 수 없거나, 설정된 최대 크기를 초과하면 등록을 거부한다.
 - 파일명만으로 PDF 여부를 판단하지 않고 content type과 실제 파싱 가능 여부를 함께 확인한다.
 - 원본 바이너리의 영구 보관 여부는 설정으로 분리한다. 보관하지 않더라도 file hash와 공식 URL은 남긴다.
+- PDF는 문서 등록 API와 설정된 PDF 폴더(기본 `docs/pdf/`) 두 경로로 들어온다. 두 경로는 같은 검증·추출·chunking·저장 규칙을 따른다([PDF 폴더 자동 등록](#pdf-폴더-자동-등록-2026-12-02)).
 
 ### 5.2 텍스트 추출
 
@@ -560,6 +564,7 @@ Context는 다음처럼 경계를 명확히 한다.
 - prompt context escaping과 경계 구성
 - 인용 id 검증, 중복 출처 제거와 근거 부족 fallback
 - API 요청 검증과 오류 매핑
+- 폴더 자동 등록의 metadata 결정 순서, manifest 덧붙이기(기존 주석 보존), 재처리 판정, 파일 단위 실패 격리
 
 ### 12.2 통합 테스트
 
@@ -609,6 +614,7 @@ MVP 화면은 두 흐름만 제공한다.
 - 20~30개 평가 세트를 실행하고 설정과 지표가 기록된다.
 - Swagger/OpenAPI에서 핵심 API를 시험할 수 있다.
 - React 화면에서 등록, 목록, 질문, 답변과 출처를 확인할 수 있다.
+- `docs/pdf/`에 넣은 PDF가 화면 입력 없이 서버 재시작 후 `READY`가 된다.
 - API key나 실제 비밀정보가 저장소에 포함되지 않는다.
 
 ## 15. 미결정 사항과 변경 절차
@@ -649,3 +655,84 @@ V9는 사용자가 제공한 SW중심대학사업단 `https://swuniv.hs.ac.kr/`�
 
 이 분류는 로컬 규칙 기반이며 문장의 모든 의미를 이해하는 분류기는 아니다. 혼합 질문에서 대상이 모호하면 관련 링크를 붙이지 않는다. 웹 크롤링, 실시간 링크 상태 점검, 링크 관리 API는 이번 범위에 포함하지 않는다.
 - 평가 사례의 `forbiddenAnswerPatterns`(정규식)는 답변 형식 위반을 검사하며 `forbiddenPhrases`(내용 금지 문구)와 따로 집계한다. 전화번호 데이터셋은 `소속:`/`업무명:` 필드 줄과 `|`를 형식 위반으로 본다.
+
+## PDF 폴더 자동 등록 (2026-12-02)
+
+운영자가 PDF마다 문서 등록 화면에서 metadata를 입력하지 않도록, 서버 시작 시 PDF 폴더를 읽어 자동으로 등록한다. 문서 등록 API와 화면은 그대로 유지한다.
+
+### 입력
+
+- PDF 폴더: 기본 `docs/pdf/`. 하위 폴더는 읽지 않고, 확장자가 `.pdf`인 파일만 대상으로 한다.
+- metadata manifest: 기본 `docs/document-metadata.yaml`. 항목은 `originalFileName`으로 PDF 파일과 연결하고, 나머지 필드는 4.1의 metadata 필드(`title`~`sourceUrl`)와 같은 이름·검증 규칙을 따른다.
+- 같은 `originalFileName`의 항목이 두 개 이상이거나 항목 검증에 실패하면 그 파일만 건너뛰고 경고를 남긴다.
+
+### 실행 시점
+
+- 서버 시작 시 DB 연결이 끝난 뒤 한 번 실행한다. 백그라운드에서 처리하므로 서버는 동기화 완료를 기다리지 않고 요청을 받는다.
+- 동기화 중 들어온 질문은 그 시점까지 `READY`인 문서만 검색한다.
+- 서버를 실행하는 동안 폴더를 다시 읽지 않는다. 새 PDF는 다음 시작 때 반영된다.
+- 서버 종료 시 진행 중인 작업을 중단한다. 남은 `PROCESSING` 문서는 기존 30분 처리 임대가 끝난 뒤 다음 시작 때 다시 처리된다.
+
+### 파일별 처리
+
+파일마다 SHA-256 hash를 계산하고 manifest 항목과 같은 hash의 DB 문서를 확인한다. 파일은 이름 순서로 하나씩 처리한다.
+
+| manifest 항목 | 같은 hash의 DB 문서 | 동작 |
+|---|---|---|
+| 있음 | 없음 | manifest metadata로 등록한다. |
+| 있음 | `READY`, metadata 같음 | 건너뛴다. |
+| 있음 | `READY`, metadata 다름 | manifest metadata로 재처리한다(아래). |
+| 있음 | `FAILED` 또는 임대가 끝난 `PROCESSING` | 기존 재처리 규칙으로 다시 등록한다. |
+| 있음 | 임대 중인 `PROCESSING` | 건너뛴다. |
+| 없음 | 있음 | 건너뛰고 DB metadata를 유지한다. 화면으로 등록한 문서이므로 LLM을 호출하지 않는다. |
+| 없음 | 없음 | metadata를 추출해 manifest에 기록한 뒤 등록한다. 추출이 꺼져 있으면 건너뛴다. |
+
+metadata 비교는 문서 행의 4.1 metadata 필드를 정규화한 값으로 한다. chunk 단위로 좁힌 적용 입학년도(5.3)는 비교하지 않는다.
+
+### metadata 추출
+
+- PDF 추출기(5.2)로 얻은 앞쪽 최대 3페이지의 텍스트를 생성 모델에 보내고, 구조화된 출력으로 `title`, `documentType`, `category`, `department`, `academicYear`, `admissionYearFrom`, `admissionYearTo`, `effectiveFrom`, `effectiveTo`, `revision`을 받는다.
+- `documentType`은 서버의 enum 값 중 하나여야 한다. 출력이 4.1 검증을 통과하지 못하면 등록하지 않는다.
+- 원문에서 확실히 확인할 수 없는 값은 `null`로 둔다. PDF 생성일이나 파일명의 연도를 시행일이나 적용 입학년도로 쓰지 않는다([INITIAL_DOCUMENTS.md](INITIAL_DOCUMENTS.md) 정리 원칙과 같음).
+- `sourceUrl`은 본문에서 알 수 없으므로 설정된 기본 URL(학교 대표 홈페이지)을 넣는다. 이 값은 원문 위치가 아니므로, 사람이 공식 원본 URL로 고치기 전에는 evaluation 대상 문서로 쓰지 않는다(4.1). 답변 출처를 누르면 이 기본 URL이 열린다.
+- 텍스트를 추출할 수 없는 PDF(5.1)는 LLM을 호출하지 않고 실패로 로그에 남긴다. 등록에 필요한 metadata가 없으므로 DB에는 기록하지 않는다.
+- `documentType`은 chunking 방식에도 영향을 준다(5.4). 추출 결과는 사람이 확인해야 한다.
+
+### manifest 기록
+
+- 추출한 metadata는 등록 전에 manifest 끝에 새 항목으로 덧붙인다. 이후 시작에서 같은 파일을 다시 추출하지 않게 하기 위해서다.
+- 기존 항목과 주석은 바꾸지 않는다. 파일 전체를 다시 쓰지 않고 끝에만 덧붙인다.
+- 새 항목 위에 `# auto-generated <날짜>: 확인 필요` 주석을 붙여 사람이 작성한 항목과 구분한다. 사람이 값을 확인한 뒤 이 주석을 지운다.
+- manifest 기록에 실패하면 그 파일을 등록하지 않는다.
+
+### metadata 수정과 재처리
+
+- 등록된 문서의 metadata를 고치려면 manifest 항목을 고치고 서버를 다시 시작한다. 범용 metadata 편집 화면·API는 만들지 않는다(2026-10-01 보완 계약과 같음).
+- 재처리는 고친 metadata로 chunk와 embedding을 새로 만든다. metadata는 chunk metadata에 복사되고 `documentType`이 chunking 방식을 바꾸기 때문이다.
+- 재처리는 재색인과 같이 새 chunk와 embedding을 모두 준비한 뒤 문서 metadata와 chunk를 한 transaction에서 교체한다. 실패하면 기존 metadata와 chunk를 유지하고 문서는 `READY`로 남는다.
+- 재처리는 chunk 경계를 현재 chunker 기준으로 다시 만든다. 기존 chunk를 쓰던 문서는 검색 결과가 달라질 수 있으므로, 기능을 처음 켜기 전에 manifest와 DB의 차이를 점검 모드로 확인하고 의도하지 않은 차이를 먼저 맞춘다.
+
+### 실패와 관찰
+
+- 한 파일의 실패(추출·LLM 호출·manifest 기록·등록 오류)는 그 파일만 건너뛰고 다음 파일을 처리한다. 서버 시작을 막지 않는다.
+- 등록 단계 실패는 기존 규칙대로 문서를 `FAILED`로 남긴다. LLM 추출 실패는 DB에 기록하지 않으며 다음 시작 때 다시 시도한다.
+- 끝나면 `registered`, `reprocessed`, `skipped`, `failed`, `extracted` 건수와 실패 파일명·사유 코드를 한 번 로그로 남긴다. PDF 본문과 API key는 로그에 남기지 않는다.
+- 점검 모드는 DB와 manifest를 바꾸지 않고, LLM과 embedding을 호출하지 않으며, 파일별로 어떤 동작을 할지만 출력한다.
+
+### 설정
+
+| 설정 | 기본값 | 의미 |
+|---|---|---|
+| 자동 등록 사용 | 사용 | 끄면 서버 시작 시 폴더를 읽지 않는다. 테스트에서는 끈다. |
+| PDF 폴더 | `docs/pdf` | 프로젝트 루트 기준 상대 경로 또는 절대 경로 |
+| manifest 경로 | `docs/document-metadata.yaml` | 같은 기준 |
+| metadata 추출 사용 | 사용 | 끄면 manifest 항목이 없는 새 PDF는 건너뛴다. |
+| 기본 출처 URL | 학교 대표 홈페이지 | 추출 항목의 `sourceUrl` |
+
+### 비범위와 후속 과제
+
+- 서버 실행 중 폴더 감시와 주기적 재확인
+- 폴더에서 지운 PDF를 DB에서 내리는 동기화
+- 같은 파일명의 새 버전으로 기존 문서를 자동 교체
+- 문서 삭제 API: 후속 과제로 둔다. 문서를 삭제해도 PDF가 폴더에 남아 있으면 다음 시작 때 다시 등록되므로, 삭제 API를 만들 때 이 충돌을 처리하는 방법을 함께 정한다([계획 문서 9절](./plans/2026-12-02-pdf-auto-ingest.md#9-후속-작업-문서-삭제-api)).
+- 프런트엔드 변경. 자동 등록 결과는 기존 문서 목록 화면에서 상태로 확인한다.
